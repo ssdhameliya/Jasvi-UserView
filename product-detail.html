@@ -154,10 +154,7 @@
 
             <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
               <a id="btn-inquire-form" href="contact.html" class="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
-                Contact Us for This Valve
-              </a>
-              <a id="btn-inquire-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm border border-emerald-400 shadow-sm transition">
-                Inquire via WhatsApp
+                Request Technical Quotation
               </a>
             </div>
           </div>
@@ -503,7 +500,6 @@
       }
 
       document.getElementById('btn-inquire-form').href = `contact.html?product=${encodeURIComponent(activeProduct.name)}&nps=${encodeURIComponent(activeProduct.sizeRange)}&class=${encodeURIComponent(activeProduct.pressureClasses.join('/'))}&material=${encodeURIComponent(activeProduct.materials.join('/'))}&source=product-detail`;
-      document.getElementById('btn-inquire-whatsapp').href = buildWhatsAppQuoteUrl(activeProduct);
 
       // Features Checklist
       const featList = document.getElementById('product-features-list');

@@ -280,11 +280,8 @@
                 <div id="contact-ref-banner" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800"></div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
-                  <button type="submit" id="btn-contact-submit" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
+                  <button type="submit" id="btn-contact-submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
                     Submit Contact Details
-                  </button>
-                  <button type="button" id="btn-contact-whatsapp" onclick="sendFormOnWhatsApp()" class="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm text-center border border-emerald-400 shadow-sm transition">
-                    Send Details on WhatsApp
                   </button>
                 </div>
               </form>
@@ -632,7 +629,7 @@
         showToast(refNo ? `Submitted • ${refNo}` : 'Details Submitted', res?.message || `Thank you, ${payload.name}! Your request has been logged.`, 'success');
         form.reset();
       } catch (err) {
-        showToast('Unable to Submit Online', err?.message || 'Could not reach ERP server right now. Please try Send Details on WhatsApp.', 'error');
+        showToast('Unable to Submit Online', err?.message || 'Could not reach ERP server right now. Please retry shortly or call our engineering desk.', 'error');
       } finally {
         if (btn) {
           btn.disabled = false;
