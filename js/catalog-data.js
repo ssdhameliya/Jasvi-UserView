@@ -16,7 +16,7 @@ const SITE_CONFIG = {
   googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Nikol%20Naroda%20Ahmedabad%20382345&t=&z=14&ie=UTF8&iwloc=&output=embed',
   socials: {
     linkedin: 'https://www.linkedin.com/company/ds-industries-india',
-    whatsapp: 'https://wa.me/919512690771?text=Hello%20DS%20Industries%2C%20I%20would%20like%20to%20inquire%20about%20industrial%20valves.'
+    directInquiryLabel: 'Instant Admin WhatsApp & Email Alert'
   },
   heroSlides: [
     {
@@ -1815,22 +1815,142 @@ function renderSocialIconsHTML(sizeClass = 'w-9 h-9') {
        class="${sizeClass} rounded-xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 flex items-center justify-center text-slate-600 hover:text-sky-700 shadow-sm transition">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
     </a>
-    <a href="${SITE_CONFIG.socials.whatsapp}" target="_blank" rel="noopener noreferrer" title="WhatsApp (${SITE_CONFIG.phoneDisplay})"
-       class="${sizeClass} rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-center text-slate-600 hover:text-emerald-600 shadow-sm transition">
+    <button type="button" onclick="openDirectAdminInquiryModal()" title="Instant Inquiry (Direct WhatsApp & Email Alert to Admin)" aria-label="Open direct admin inquiry form"
+       class="${sizeClass} rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-center text-slate-600 hover:text-emerald-600 shadow-sm transition cursor-pointer">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-    </a>
+    </button>
   `;
 }
 
-function buildWhatsAppQuoteUrl(singleProduct = null) {
-  let text = 'Hello DS Industries,%0A%0AI would like to inquire about your industrial valves:%0A';
-  if (singleProduct) {
-    text += '• ' + singleProduct.name + ' | Size: ' + singleProduct.sizeRange + ' | Class: ' + singleProduct.pressureClasses.join('/') + ' | Material: ' + singleProduct.materials.join('/') + '%0A';
+function ensureDirectAdminInquiryDialog() {
+  let dlg = document.getElementById('direct-admin-inquiry-dialog');
+  if (dlg) return dlg;
+
+  dlg = document.createElement('dialog');
+  dlg.id = 'direct-admin-inquiry-dialog';
+  dlg.setAttribute('aria-labelledby', 'direct-admin-inquiry-title');
+  dlg.className = 'p-0 rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl w-[92vw] max-w-lg backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm m-auto';
+  dlg.innerHTML = `
+    <div class="p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-emerald-700 font-bold">Direct ERP &amp; Admin WhatsApp Alert</p>
+          <h3 id="direct-admin-inquiry-title" class="text-lg font-extrabold text-slate-900 mt-0.5">Instant Engineering &amp; Sales Connect</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Your message is logged in our ERP and sent straight to our admin WhatsApp &amp; email desk — no external WhatsApp Web redirect required.</p>
+        </div>
+        <button type="button" id="direct-inq-close" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">&times;</button>
+      </div>
+      <div id="direct-inq-banner" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800 font-medium"></div>
+      <form id="direct-inq-form" class="space-y-3">
+        <input type="text" id="direct-inq-hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="direct-inq-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="direct-inq-name" type="text" required autocomplete="name" placeholder="Your name"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="direct-inq-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile / WhatsApp No *</label>
+            <input id="direct-inq-phone" type="tel" required autocomplete="tel" placeholder="+91 98XXXXXXXX"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="direct-inq-company" class="block text-xs font-semibold text-slate-700 mb-1">Company</label>
+            <input id="direct-inq-company" type="text" autocomplete="organization" placeholder="Company name"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="direct-inq-email" class="block text-xs font-semibold text-slate-700 mb-1">Email (optional)</label>
+            <input id="direct-inq-email" type="email" autocomplete="email" placeholder="name@company.com"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label for="direct-inq-msg" class="block text-xs font-semibold text-slate-700 mb-1">Requirement / Message *</label>
+          <textarea id="direct-inq-msg" rows="3" required placeholder="Tell us the valve type, NPS size, pressure class, quantity, or question..."
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button type="button" id="direct-inq-cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Cancel</button>
+          <button type="submit" id="direct-inq-submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm">Send Instant Alert to Admin</button>
+        </div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+
+  const closeDlg = () => { if (typeof dlg.close === 'function') dlg.close(); };
+  dlg.querySelector('#direct-inq-close')?.addEventListener('click', closeDlg);
+  dlg.querySelector('#direct-inq-cancel')?.addEventListener('click', closeDlg);
+  dlg.addEventListener('click', evt => {
+    if (evt.target === dlg) closeDlg();
+  });
+
+  const form = dlg.querySelector('#direct-inq-form');
+  form?.addEventListener('submit', async evt => {
+    evt.preventDefault();
+    const btn = dlg.querySelector('#direct-inq-submit');
+    const banner = dlg.querySelector('#direct-inq-banner');
+    const orig = btn ? btn.textContent : '';
+    const name = (dlg.querySelector('#direct-inq-name')?.value || '').trim();
+    const phone = (dlg.querySelector('#direct-inq-phone')?.value || '').trim();
+    const company = (dlg.querySelector('#direct-inq-company')?.value || '').trim();
+    const email = (dlg.querySelector('#direct-inq-email')?.value || '').trim();
+    const message = (dlg.querySelector('#direct-inq-msg')?.value || '').trim();
+    const hp = dlg.querySelector('#direct-inq-hp')?.value || '';
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending Alert...'; }
+    if (banner) banner.classList.add('hidden');
+    try {
+      const pageSlug = (window.location.pathname || '').split('/').pop() || 'home';
+      const res = await submitPublicEnquiry('/api/public/showcase/rfq', {
+        name,
+        company,
+        email,
+        phone,
+        cityState: '',
+        productSeries: 'Direct Instant Inquiry',
+        npsSize: '',
+        pressureClass: '',
+        bodyMaterial: '',
+        quantity: '',
+        subject: `Instant Inquiry (${pageSlug})`,
+        message,
+        sourcePage: pageSlug,
+        whatsappInitiated: true,
+        websiteUrl: hp
+      });
+      const refNo = res?.enquiryNo || '';
+      if (banner) {
+        banner.textContent = refNo
+          ? `Delivered to Admin WhatsApp & Email • Reference: ${refNo}. Our sales engineer will contact ${phone} shortly.`
+          : 'Alert sent directly to our Admin team.';
+        banner.classList.remove('hidden');
+      }
+      showToast(refNo ? `Alert Sent • ${refNo}` : 'Alert Sent', 'Your message was delivered directly to Admin WhatsApp & Email.', 'success');
+      form.reset();
+    } catch (err) {
+      showToast('Unable to Send Right Now', err?.message || 'Could not reach ERP server right now. Please try again or call our desk.', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+  });
+
+  return dlg;
+}
+
+function openDirectAdminInquiryModal() {
+  const dlg = ensureDirectAdminInquiryDialog();
+  const banner = dlg.querySelector('#direct-inq-banner');
+  if (banner) banner.classList.add('hidden');
+  if (typeof dlg.showModal === 'function') {
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector('#direct-inq-name')?.focus();
   } else {
-    text += '• Industrial Valves & Filtration Equipment%0A';
+    window.location.href = 'contact.html';
   }
-  text += '%0APlease connect with me for technical specifications and details.';
-  return 'https://wa.me/' + SITE_CONFIG.phoneRaw.replace('+', '') + '?text=' + text;
 }
 
 let currentModalRating = 5;
@@ -1888,7 +2008,7 @@ async function handleQuickFeedbackSubmit(e) {
     showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been sent to our ERP team.`, 'success');
     if (form) form.reset();
   } catch (err) {
-    showToast('Submission Delayed', err?.message || 'Unable to reach server right now. Please try WhatsApp or Contact page.', 'error');
+    showToast('Submission Delayed', err?.message || 'Unable to reach server right now. Please try again or visit the Contact page.', 'error');
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -1908,7 +2028,16 @@ function initializeSharedPageElements() {
   if (footerIcons) footerIcons.innerHTML = renderSocialIconsHTML('w-9 h-9');
 
   const floatingWa = document.getElementById('floating-whatsapp-btn');
-  if (floatingWa) floatingWa.href = SITE_CONFIG.socials.whatsapp;
+  if (floatingWa) {
+    floatingWa.href = '#';
+    floatingWa.removeAttribute('target');
+    floatingWa.removeAttribute('rel');
+    floatingWa.title = 'Instant Inquiry — Direct WhatsApp & Email Alert to Admin';
+    floatingWa.addEventListener('click', evt => {
+      evt.preventDefault();
+      openDirectAdminInquiryModal();
+    });
+  }
 
   const footerMap = document.getElementById('footer-map-link');
   if (footerMap) footerMap.href = SITE_CONFIG.googleMapsUrl;
