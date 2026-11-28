@@ -228,6 +228,49 @@
                   </div>
                 </div>
 
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Size / NPS</label>
+                    <input type="text" id="contact-size" placeholder="e.g. 2&quot;, 4&quot;, 50 NB" class="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Pressure Class</label>
+                    <select id="contact-pressure" class="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm">
+                      <option value="">Select Rating...</option>
+                      <option value="Class 150#">Class 150#</option>
+                      <option value="Class 300#">Class 300#</option>
+                      <option value="Class 600#">Class 600#</option>
+                      <option value="Class 800#">Class 800#</option>
+                      <option value="Class 900#">Class 900#</option>
+                      <option value="Class 1500#">Class 1500#</option>
+                      <option value="Class 2500#">Class 2500#</option>
+                      <option value="PN10 / PN16">PN10 / PN16</option>
+                      <option value="PN25 / PN40">PN25 / PN40</option>
+                      <option value="PN64 / PN100">PN64 / PN100</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">MOC / Material</label>
+                    <select id="contact-material" class="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm">
+                      <option value="">Select Metallurgy...</option>
+                      <option value="Cast Carbon Steel (WCB)">Cast Carbon Steel (WCB)</option>
+                      <option value="Forged Carbon Steel (A105)">Forged Carbon Steel (A105)</option>
+                      <option value="Stainless Steel 316 (CF8M)">Stainless Steel 316 (CF8M)</option>
+                      <option value="Stainless Steel 304 (CF8)">Stainless Steel 304 (CF8)</option>
+                      <option value="Forged SS 316 (F316)">Forged SS 316 (F316)</option>
+                      <option value="Low Temp Steel (LCB/LF2)">Low Temp Steel (LCB/LF2)</option>
+                      <option value="Duplex / Super Duplex">Duplex / Super Duplex</option>
+                      <option value="Alloy 20 / Hastelloy">Alloy 20 / Hastelloy</option>
+                      <option value="Cast Iron (CI / DI)">Cast Iron (CI / DI)</option>
+                      <option value="Other / As per Spec">Other / As per Spec</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Qty (Nos)</label>
+                    <input type="number" id="contact-qty" min="1" placeholder="e.g. 10" class="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm" />
+                  </div>
+                </div>
+
                 <div class="flex-1 flex flex-col">
                   <label class="block text-xs font-medium text-slate-700 mb-1">Your Message / Technical Specifications *</label>
                   <textarea id="contact-message" rows="4" required placeholder="Share required valve sizes, ASME class (150#–2500#), material grade (WCB/CF8/CF8M), quantity, or questions..." class="w-full flex-1 min-h-[120px] px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
@@ -462,6 +505,39 @@
         if (reqProd) prodSelect.value = reqProd;
       }
 
+      if (enquiryContext.npsSize) {
+        const sizeEl = document.getElementById('contact-size');
+        if (sizeEl) sizeEl.value = enquiryContext.npsSize;
+      }
+      if (enquiryContext.pressureClass) {
+        const pressEl = document.getElementById('contact-pressure');
+        if (pressEl) {
+          const match = Array.from(pressEl.options).find(o => o.value.toLowerCase().includes(enquiryContext.pressureClass.toLowerCase()));
+          if (match) pressEl.value = match.value;
+          else {
+            const opt = document.createElement('option');
+            opt.value = enquiryContext.pressureClass;
+            opt.textContent = enquiryContext.pressureClass;
+            opt.selected = true;
+            pressEl.appendChild(opt);
+          }
+        }
+      }
+      if (enquiryContext.bodyMaterial) {
+        const matEl = document.getElementById('contact-material');
+        if (matEl) {
+          const match = Array.from(matEl.options).find(o => o.value.toLowerCase().includes(enquiryContext.bodyMaterial.toLowerCase()));
+          if (match) matEl.value = match.value;
+          else {
+            const opt = document.createElement('option');
+            opt.value = enquiryContext.bodyMaterial;
+            opt.textContent = enquiryContext.bodyMaterial;
+            opt.selected = true;
+            matEl.appendChild(opt);
+          }
+        }
+      }
+
       const msgEl = document.getElementById('contact-message');
       if (msgEl && !msgEl.value.trim() && (enquiryContext.npsSize || enquiryContext.pressureClass || enquiryContext.cv)) {
         const pre = [];
@@ -520,10 +596,10 @@
         phone: (document.getElementById('contact-phone')?.value || '').trim(),
         cityState: (document.getElementById('contact-location')?.value || '').trim(),
         productSeries: (document.getElementById('contact-product')?.value || '').trim(),
-        npsSize: enquiryContext.npsSize,
-        pressureClass: enquiryContext.pressureClass,
-        bodyMaterial: enquiryContext.bodyMaterial,
-        quantity: '',
+        npsSize: (document.getElementById('contact-size')?.value || enquiryContext.npsSize || '').trim(),
+        pressureClass: (document.getElementById('contact-pressure')?.value || enquiryContext.pressureClass || '').trim(),
+        bodyMaterial: (document.getElementById('contact-material')?.value || enquiryContext.bodyMaterial || '').trim(),
+        quantity: (document.getElementById('contact-qty')?.value || '').trim(),
         subject: '',
         message: (document.getElementById('contact-message')?.value || '').trim(),
         sourcePage: enquiryContext.sourcePage || 'contact',
@@ -594,6 +670,10 @@
       if (payload.email) text += '• Email: ' + encodeURIComponent(payload.email) + '%0A';
       if (payload.cityState) text += '• Location: ' + encodeURIComponent(payload.cityState) + '%0A';
       text += '• Product Interest: ' + encodeURIComponent(payload.productSeries || 'General Inquiry') + '%0A';
+      if (payload.npsSize) text += '• Size / NPS: ' + encodeURIComponent(payload.npsSize) + '%0A';
+      if (payload.pressureClass) text += '• Pressure Rating: ' + encodeURIComponent(payload.pressureClass) + '%0A';
+      if (payload.bodyMaterial) text += '• Body Material: ' + encodeURIComponent(payload.bodyMaterial) + '%0A';
+      if (payload.quantity) text += '• Quantity: ' + encodeURIComponent(payload.quantity) + '%0A';
       if (payload.message) text += '• Requirement Details: ' + encodeURIComponent(payload.message) + '%0A';
 
       window.open('https://wa.me/' + SITE_CONFIG.phoneRaw.replace('+', '') + '?text=' + text, '_blank', 'noopener,noreferrer');
