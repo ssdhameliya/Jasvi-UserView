@@ -233,11 +233,14 @@
                   <textarea id="contact-message" rows="4" required placeholder="Share required valve sizes, ASME class (150#–2500#), material grade (WCB/CF8/CF8M), quantity, or questions..." class="w-full flex-1 min-h-[120px] px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
                 </div>
 
+                <input type="text" id="contact-website-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+                <div id="contact-ref-banner" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800"></div>
+
                 <div class="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
-                  <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
+                  <button type="submit" id="btn-contact-submit" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
                     Submit Contact Details
                   </button>
-                  <button type="button" onclick="sendFormOnWhatsApp()" class="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm text-center border border-emerald-400 shadow-sm transition">
+                  <button type="button" id="btn-contact-whatsapp" onclick="sendFormOnWhatsApp()" class="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm text-center border border-emerald-400 shadow-sm transition">
                     Send Details on WhatsApp
                   </button>
                 </div>
@@ -270,7 +273,7 @@
                   </div>
                   <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Industry Sector</label>
-                    <select class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
+                    <select id="fb-industry" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
                       <option>Oil &amp; Gas / Petrochemical</option>
                       <option>Power &amp; Energy</option>
                       <option>Chemical &amp; Pharmaceutical</option>
@@ -283,10 +286,10 @@
 
                 <div class="flex-1 flex flex-col">
                   <label class="block text-xs font-medium text-slate-700 mb-1">Your Feedback / Suggestion *</label>
-                  <textarea rows="4" required placeholder="Share your experience with DS Industries..." class="w-full flex-1 min-h-[140px] px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
+                  <textarea id="fb-message" rows="4" required placeholder="Share your experience with DS Industries..." class="w-full flex-1 min-h-[140px] px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
                 </div>
 
-                <button type="submit" class="w-full py-3 mt-auto rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
+                <button type="submit" id="btn-feedback-submit" class="w-full py-3 mt-auto rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
                   Submit Feedback
                 </button>
               </form>
@@ -435,10 +438,19 @@
   <script>
     let activeTab = 'contact';
     let currentFeedbackRating = 5;
+    let enquiryContext = { npsSize: '', pressureClass: '', bodyMaterial: '', sourcePage: 'contact', cv: '' };
 
     function initContactPage() {
-      // Populate Products Selector
       const prodSelect = document.getElementById('contact-product');
+      const params = new URLSearchParams(window.location.search);
+      enquiryContext = {
+        npsSize: (params.get('nps') || '').trim(),
+        pressureClass: (params.get('class') || '').trim(),
+        bodyMaterial: (params.get('material') || '').trim(),
+        sourcePage: (params.get('source') || 'contact').trim(),
+        cv: (params.get('cv') || '').trim()
+      };
+
       if (prodSelect) {
         CATALOG_DATA.products.forEach(p => {
           const opt = document.createElement('option');
@@ -446,18 +458,22 @@
           opt.textContent = `${p.name} (${p.sizeRange})`;
           prodSelect.appendChild(opt);
         });
-
-        // Pre-select if URL parameter passed
-        const params = new URLSearchParams(window.location.search);
         const reqProd = params.get('product');
-        if (reqProd) {
-          prodSelect.value = reqProd;
-        }
+        if (reqProd) prodSelect.value = reqProd;
+      }
 
-        const tabParam = params.get('tab');
-        if (tabParam === 'feedback') {
-          switchTab('feedback');
-        }
+      const msgEl = document.getElementById('contact-message');
+      if (msgEl && !msgEl.value.trim() && (enquiryContext.npsSize || enquiryContext.pressureClass || enquiryContext.cv)) {
+        const pre = [];
+        if (enquiryContext.cv) pre.push(`Calculated Cv: ${enquiryContext.cv}`);
+        if (enquiryContext.npsSize) pre.push(`Size: ${enquiryContext.npsSize}`);
+        if (enquiryContext.pressureClass) pre.push(`Class: ${enquiryContext.pressureClass}`);
+        if (enquiryContext.bodyMaterial) pre.push(`Material: ${enquiryContext.bodyMaterial}`);
+        msgEl.value = `Technical Reference (${pre.join(' | ')}):\nPlease share quotation and availability.`;
+      }
+
+      if (params.get('tab') === 'feedback') {
+        switchTab('feedback');
       }
     }
 
@@ -496,39 +512,121 @@
       });
     }
 
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name')?.value || 'Client';
-      showToast('Details Submitted', `Thank you, ${name}! Your contact and RFQ details have been received. Our team will contact you directly.`, 'success');
-      e.target.reset();
+    function collectContactPayload(whatsappInitiated) {
+      return {
+        name: (document.getElementById('contact-name')?.value || '').trim(),
+        company: (document.getElementById('contact-company')?.value || '').trim(),
+        email: (document.getElementById('contact-email')?.value || '').trim(),
+        phone: (document.getElementById('contact-phone')?.value || '').trim(),
+        cityState: (document.getElementById('contact-location')?.value || '').trim(),
+        productSeries: (document.getElementById('contact-product')?.value || '').trim(),
+        npsSize: enquiryContext.npsSize,
+        pressureClass: enquiryContext.pressureClass,
+        bodyMaterial: enquiryContext.bodyMaterial,
+        quantity: '',
+        subject: '',
+        message: (document.getElementById('contact-message')?.value || '').trim(),
+        sourcePage: enquiryContext.sourcePage || 'contact',
+        whatsappInitiated: !!whatsappInitiated,
+        websiteUrl: document.getElementById('contact-website-hp')?.value || ''
+      };
     }
 
-    function sendFormOnWhatsApp() {
-      const name = document.getElementById('contact-name')?.value || '';
-      const company = document.getElementById('contact-company')?.value || '';
-      const email = document.getElementById('contact-email')?.value || '';
-      const phone = document.getElementById('contact-phone')?.value || '';
-      const product = document.getElementById('contact-product')?.value || 'General Inquiry';
-      const loc = document.getElementById('contact-location')?.value || '';
-      const msg = document.getElementById('contact-message')?.value || '';
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('btn-contact-submit');
+      const banner = document.getElementById('contact-ref-banner');
+      const original = btn ? btn.textContent : '';
+      const payload = collectContactPayload(false);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Submitting to ERP...';
+      }
+      if (banner) banner.classList.add('hidden');
+      try {
+        const res = await submitPublicEnquiry('/api/public/showcase/rfq', payload);
+        const refNo = res?.enquiryNo || '';
+        if (banner) {
+          banner.textContent = refNo
+            ? `Enquiry Registered • Reference No: ${refNo}. Our engineering team has been alerted and will send your quotation shortly.`
+            : (res?.message || 'Your enquiry has been received.');
+          banner.classList.remove('hidden');
+        }
+        showToast(refNo ? `Submitted • ${refNo}` : 'Details Submitted', res?.message || `Thank you, ${payload.name}! Your request has been logged.`, 'success');
+        form.reset();
+      } catch (err) {
+        showToast('Unable to Submit Online', err?.message || 'Could not reach ERP server right now. Please try Send Details on WhatsApp.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      }
+    }
+
+    async function sendFormOnWhatsApp() {
+      const payload = collectContactPayload(true);
+      const waBtn = document.getElementById('btn-contact-whatsapp');
+      const orig = waBtn ? waBtn.textContent : '';
+      let savedRef = '';
+
+      if (payload.name && (payload.phone || payload.email)) {
+        if (waBtn) { waBtn.disabled = true; waBtn.textContent = 'Logging Enquiry...'; }
+        try {
+          const res = await submitPublicEnquiry('/api/public/showcase/rfq', payload);
+          savedRef = res?.enquiryNo || '';
+          if (savedRef) {
+            showToast(`Logged • ${savedRef}`, 'Saved in ERP and opening WhatsApp.', 'success');
+          }
+        } catch (_) {
+          // Allow direct WhatsApp handoff even if ERP endpoint is temporarily unreachable
+        } finally {
+          if (waBtn) { waBtn.disabled = false; waBtn.textContent = orig; }
+        }
+      }
 
       let text = 'Hello DS Industries,%0A%0APlease find my contact and requirement details:%0A';
-      if (name) text += '• Name: ' + encodeURIComponent(name) + '%0A';
-      if (company) text += '• Company: ' + encodeURIComponent(company) + '%0A';
-      if (phone) text += '• Phone: ' + encodeURIComponent(phone) + '%0A';
-      if (email) text += '• Email: ' + encodeURIComponent(email) + '%0A';
-      if (loc) text += '• Location: ' + encodeURIComponent(loc) + '%0A';
-      text += '• Product Interest: ' + encodeURIComponent(product) + '%0A';
-      if (msg) text += '• Requirement Details: ' + encodeURIComponent(msg) + '%0A';
+      if (savedRef) text += '• ERP Reference: ' + encodeURIComponent(savedRef) + '%0A';
+      if (payload.name) text += '• Name: ' + encodeURIComponent(payload.name) + '%0A';
+      if (payload.company) text += '• Company: ' + encodeURIComponent(payload.company) + '%0A';
+      if (payload.phone) text += '• Phone: ' + encodeURIComponent(payload.phone) + '%0A';
+      if (payload.email) text += '• Email: ' + encodeURIComponent(payload.email) + '%0A';
+      if (payload.cityState) text += '• Location: ' + encodeURIComponent(payload.cityState) + '%0A';
+      text += '• Product Interest: ' + encodeURIComponent(payload.productSeries || 'General Inquiry') + '%0A';
+      if (payload.message) text += '• Requirement Details: ' + encodeURIComponent(payload.message) + '%0A';
 
       window.open('https://wa.me/' + SITE_CONFIG.phoneRaw.replace('+', '') + '?text=' + text, '_blank', 'noopener,noreferrer');
     }
 
-    function handleFeedbackFormSubmit(e) {
+    async function handleFeedbackFormSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('fb-author-name')?.value || 'Client';
-      showToast('Feedback Recorded', `Thank you, ${name}! Your ${currentFeedbackRating}/5 rating has been logged.`, 'success');
-      e.target.reset();
+      const form = e.target;
+      const btn = document.getElementById('btn-feedback-submit');
+      const orig = btn ? btn.textContent : '';
+      const name = (document.getElementById('fb-author-name')?.value || 'Client').trim();
+      const company = (document.getElementById('fb-industry')?.value || '').trim();
+      const message = (document.getElementById('fb-message')?.value || '').trim();
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+      try {
+        const res = await submitPublicEnquiry('/api/public/showcase/feedback', {
+          name,
+          company,
+          email: '',
+          rating: currentFeedbackRating,
+          message,
+          sourcePage: 'contact-feedback',
+          websiteUrl: document.getElementById('contact-website-hp')?.value || ''
+        });
+        const refTag = res?.enquiryNo ? ` • ${res.enquiryNo}` : '';
+        showToast('Feedback Recorded' + refTag, res?.message || `Thank you, ${name}! Your ${currentFeedbackRating}/5 rating has been logged.`, 'success');
+        form.reset();
+      } catch (err) {
+        showToast('Submission Delayed', err?.message || 'Unable to submit feedback right now.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

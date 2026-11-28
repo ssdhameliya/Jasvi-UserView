@@ -1738,6 +1738,45 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
   return svgs[type] || svgs.ball;
 }
 
+function escapeHtmlText(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getErpApiBase() {
+  if (window.JASVI_API_BASE) return String(window.JASVI_API_BASE).replace(/\/+$/, '');
+  const h = (window.location.hostname || '').toLowerCase();
+  if (h === 'web-uat.jasviindustries.in' || h.includes('-uat')) return 'https://api-uat.jasviindustries.in';
+  if (h === 'jasviindustries.in' || h === 'www.jasviindustries.in') return 'https://api.jasviindustries.in';
+  if (h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:8081';
+  return 'https://api.jasviindustries.in';
+}
+
+async function submitPublicEnquiry(endpointPath, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(getErpApiBase() + endpointPath, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const text = await res.text();
+    let data = {};
+    try { data = text ? JSON.parse(text) : {}; } catch (_) {}
+    if (!res.ok) {
+      throw new Error(data.message || ('Server returned HTTP ' + res.status));
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function showToast(title, message, type = 'info') {
   let container = document.getElementById('toast-container');
   if (!container) {
@@ -1747,15 +1786,15 @@ function showToast(title, message, type = 'info') {
     document.body.appendChild(container);
   }
   const toast = document.createElement('div');
-  const borderClass = type === 'success' ? 'border-emerald-400/50' : 'border-cyan-400/50';
-  const badgeColor = type === 'success' ? 'text-emerald-700' : 'text-teal-700';
+  const borderClass = type === 'error' ? 'border-rose-400/60' : (type === 'success' ? 'border-emerald-400/50' : 'border-cyan-400/50');
+  const badgeColor = type === 'error' ? 'text-rose-700' : (type === 'success' ? 'text-emerald-700' : 'text-teal-700');
 
   toast.className = 'pointer-events-auto glass-panel ' + borderClass + ' rounded-2xl p-4 max-w-xs shadow-2xl transform transition-all duration-300 translate-x-4 opacity-0';
   toast.innerHTML = `
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider ${badgeColor}">${title}</p>
-        <p class="text-xs text-slate-700 mt-1 leading-relaxed">${message}</p>
+        <p class="text-xs font-bold uppercase tracking-wider ${badgeColor}">${escapeHtmlText(title)}</p>
+        <p class="text-xs text-slate-700 mt-1 leading-relaxed">${escapeHtmlText(message)}</p>
       </div>
       <button onclick="this.parentElement.parentElement.remove()" class="text-slate-400 hover:text-slate-800 text-xs">&#10005;</button>
     </div>
@@ -1823,13 +1862,39 @@ function setModalRating(num) {
   });
 }
 
-function handleQuickFeedbackSubmit(e) {
+async function handleQuickFeedbackSubmit(e) {
   e.preventDefault();
-  const nameInp = document.getElementById('modal-fb-name');
-  const name = nameInp ? nameInp.value : 'Valued Client';
-  closeFeedbackModal();
-  showToast('Feedback Received', `Thank you, ${name}! Your ${currentModalRating}-star feedback has been logged.`, 'success');
-  e.target.reset();
+  const form = e.target;
+  const name = (document.getElementById('modal-fb-name')?.value || 'Valued Client').trim();
+  const msg = (document.getElementById('modal-fb-msg')?.value || '').trim();
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  const originalText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+  }
+  try {
+    const res = await submitPublicEnquiry('/api/public/showcase/feedback', {
+      name,
+      company: '',
+      email: '',
+      rating: currentModalRating,
+      message: msg,
+      sourcePage: (window.location.pathname || '').split('/').pop() || 'quick-feedback',
+      websiteUrl: ''
+    });
+    closeFeedbackModal();
+    const refTag = res && res.enquiryNo ? ` (${res.enquiryNo})` : '';
+    showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been sent to our ERP team.`, 'success');
+    if (form) form.reset();
+  } catch (err) {
+    showToast('Submission Delayed', err?.message || 'Unable to reach server right now. Please try WhatsApp or Contact page.', 'error');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
 }
 
 function initializeSharedPageElements() {

@@ -502,7 +502,7 @@
         else accBox.classList.add('hidden');
       }
 
-      document.getElementById('btn-inquire-form').href = `contact.html?product=${encodeURIComponent(activeProduct.name)}`;
+      document.getElementById('btn-inquire-form').href = `contact.html?product=${encodeURIComponent(activeProduct.name)}&nps=${encodeURIComponent(activeProduct.sizeRange)}&class=${encodeURIComponent(activeProduct.pressureClasses.join('/'))}&material=${encodeURIComponent(activeProduct.materials.join('/'))}&source=product-detail`;
       document.getElementById('btn-inquire-whatsapp').href = buildWhatsAppQuoteUrl(activeProduct);
 
       // Features Checklist
