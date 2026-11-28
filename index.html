@@ -441,6 +441,7 @@
   <script>
     let heroCurrentIndex = 0;
     let heroTimer = null;
+    let isHeroPaused = false;
 
     function renderHeroSlides() {
       const container = document.getElementById('hero-3d-container');
@@ -514,6 +515,7 @@
       `).join('');
 
       initSliderSwipe();
+      initSliderPauseControls();
       resetHeroTimer();
     }
 
@@ -557,10 +559,23 @@
     function resetHeroTimer() {
       if (heroTimer) clearInterval(heroTimer);
       heroTimer = setInterval(() => {
+        if (isHeroPaused || document.hidden) return;
         const total = SITE_CONFIG.heroSlides.length;
         heroCurrentIndex = (heroCurrentIndex + 1) % total;
         updateSlideClasses();
-      }, 6000);
+      }, 3500);
+    }
+
+    function initSliderPauseControls() {
+      const stage = document.getElementById('hero-3d-container');
+      if (!stage) return;
+      stage.addEventListener('mouseenter', () => { isHeroPaused = true; });
+      stage.addEventListener('mouseleave', () => { isHeroPaused = false; });
+      stage.addEventListener('focusin', () => { isHeroPaused = true; });
+      stage.addEventListener('focusout', () => { isHeroPaused = false; });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) resetHeroTimer();
+      });
     }
 
     function initSliderSwipe() {
