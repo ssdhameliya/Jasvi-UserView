@@ -73,7 +73,7 @@
         <!-- Navigation Links -->
         <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none py-1.5 px-2 bg-slate-100/90 rounded-2xl border border-slate-200/90">
           <a href="index.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Home</a>
-          <a href="products.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-bold whitespace-nowrap bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-600 text-white shadow-md shadow-teal-700/20 border border-teal-500/30 backdrop-blur-md transition">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/20 text-white font-bold">14</span></a>
+          <a href="products.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-bold whitespace-nowrap bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-600 text-white shadow-md shadow-teal-700/20 border border-teal-500/30 backdrop-blur-md transition">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/20 text-white font-bold">18</span></a>
           <a href="engineering-lab.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Engineering Lab</a>
           <a href="about.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">About Us</a>
           <a href="contact.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Contact &amp; Feedback</a>
@@ -114,14 +114,15 @@
       <!-- Product Hero Panel -->
       <div class="glass-panel rounded-3xl p-6 sm:p-9 border border-slate-200/90 mb-8 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left CAD Schematic Preview -->
-          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center">
+          <!-- Left Hardware Photo & CAD Blueprint Studio Stage -->
+          <div id="product-visual-stage" class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col items-center">
             <div class="w-full flex items-center justify-between text-[11px] font-mono text-slate-500 mb-3">
-              <span>DS INDUSTRIES // DATASHEET</span>
+              <span id="product-visual-caption">DS INDUSTRIES // HARDWARE</span>
               <span id="product-badge-cad" class="text-teal-700 font-bold">API 6D</span>
             </div>
-            <div id="product-schematic-large" class="w-full flex items-center justify-center"></div>
-            <div class="w-full grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-200 text-xs font-mono">
+            <div id="product-schematic-large" class="w-full h-56 sm:h-64 rounded-xl bg-white/90 border border-slate-200/80 p-4 flex items-center justify-center shadow-inner overflow-hidden"></div>
+            <div id="product-thumbnails" class="w-full flex flex-wrap items-center justify-center gap-2 mt-3 no-print"></div>
+            <div class="w-full grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-200/80 text-xs font-mono">
               <div><span class="text-slate-500 block text-[10px]">SIZE RANGE</span><span id="product-size-range" class="text-slate-900 font-bold">2" – 12"</span></div>
               <div><span class="text-slate-500 block text-[10px]">PRESSURE CLASS</span><span id="product-classes" class="text-teal-700 font-bold">150# – 600#</span></div>
             </div>
@@ -190,6 +191,35 @@
                 <!-- Injected via JavaScript -->
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Accessories & Spares (Shown for Filtration Lines) -->
+      <div id="filtration-accessories-box" class="hidden glass-panel rounded-3xl p-6 sm:p-8 mb-8 border border-emerald-200 bg-gradient-to-r from-emerald-50/60 to-teal-50/40 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-bold">Filtration Add-Ons // Page 21 Catalog</span>
+            <h2 class="text-lg font-bold text-slate-900">Optional Accessories &amp; Spares</h2>
+          </div>
+          <span class="text-xs font-mono text-emerald-800 bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-200">Custom Mesh &amp; Instrumentation</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
+          <div class="p-3.5 rounded-2xl bg-white border border-emerald-200/70 shadow-sm">
+            <strong class="block text-emerald-800 mb-1">DP Indicators &amp; Gauges</strong>
+            Differential pressure indicator / inlet &amp; outlet pressure gauges to indicate clogged screen (time for cleaning).
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-emerald-200/70 shadow-sm">
+            <strong class="block text-emerald-800 mb-1">Special Cover Arrangement</strong>
+            Quick-release swing bolts, davit arms, and ergonomic cover designs to ease maintenance operation.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-emerald-200/70 shadow-sm">
+            <strong class="block text-emerald-800 mb-1">Spare Screens &amp; Gaskets</strong>
+            Ready replacement screens, gaskets, and fasteners stocked to reduce plant process downtime.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-emerald-200/70 shadow-sm">
+            <strong class="block text-emerald-800 mb-1">Custom Micron Mesh</strong>
+            Perforated SS sheets, wire mesh, or wedge wire screens tailored to customer micron requirements.
           </div>
         </div>
       </div>
@@ -384,16 +414,54 @@
   <script>
     let activeProduct = null;
     let activeDimIndex = 0;
+    let visualGalleryItems = [];
+    let activeVisualIndex = 0;
+
+    function selectProductVisual(idx) {
+      activeVisualIndex = idx;
+      const item = visualGalleryItems[idx];
+      if (!item) return;
+
+      const stage = document.getElementById('product-schematic-large');
+      const caption = document.getElementById('product-visual-caption');
+      if (caption) caption.textContent = item.kind === 'cad' ? `CAD BLUEPRINT // ${item.label}` : `HARDWARE // ${item.label}`;
+
+      if (stage) {
+        if (item.type === 'svg') {
+          stage.innerHTML = getValveSchematicSVG(activeProduct.schematic, 'w-full h-44');
+        } else {
+          stage.innerHTML = `<img src="${item.src}" alt="${activeProduct.name} - ${item.label}" class="max-h-56 w-auto object-contain drop-shadow-md transition duration-300" />`;
+        }
+      }
+
+      document.querySelectorAll('.visual-thumb-btn').forEach((btn, bIdx) => {
+        if (bIdx === idx) {
+          btn.className = 'visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition bg-teal-700 text-white border-teal-600 shadow-sm flex items-center gap-1.5';
+        } else {
+          btn.className = 'visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition bg-white text-slate-700 hover:text-teal-700 border-slate-200 flex items-center gap-1.5';
+        }
+      });
+    }
 
     function initProductDetails() {
       const params = new URLSearchParams(window.location.search);
-      const slug = params.get('slug') || 'ball-valves';
+      let slug = params.get('slug') || 'ball-valves';
+      if (slug === 'strainers-bag-filters') slug = 'y-type-strainers';
       activeProduct = CATALOG_DATA.products.find(p => p.slug === slug) || CATALOG_DATA.products[0];
+      const theme = getCategoryTheme(activeProduct.category);
 
       document.title = `${activeProduct.name} - Technical Specs & Dimensions | DS Industries`;
       document.getElementById('breadcrumb-product-name').textContent = activeProduct.name;
       document.getElementById('product-badge-cad').textContent = activeProduct.standardsBadge;
-      document.getElementById('product-badge').textContent = activeProduct.standardsBadge;
+      const badgeEl = document.getElementById('product-badge');
+      badgeEl.textContent = activeProduct.standardsBadge;
+      badgeEl.className = `inline-block text-xs font-mono px-3 py-1 rounded-full ${theme.badgeClass} border font-semibold`;
+
+      const visualStage = document.getElementById('product-visual-stage');
+      if (visualStage) {
+        visualStage.className = `lg:col-span-5 ${theme.stageBg} rounded-2xl p-5 sm:p-6 border ${theme.stageBorder} flex flex-col items-center`;
+      }
+
       document.getElementById('product-title').textContent = activeProduct.name;
       document.getElementById('product-subtitle').textContent = activeProduct.subtitle;
       document.getElementById('product-summary').textContent = activeProduct.summary;
@@ -405,7 +473,34 @@
       document.getElementById('metric-materials').textContent = activeProduct.materials.join(', ');
       document.getElementById('metric-ends').textContent = activeProduct.endConnections.join(', ');
 
-      document.getElementById('product-schematic-large').innerHTML = getValveSchematicSVG(activeProduct.schematic, 'w-full h-44');
+      // Build Visual Gallery (Hardware Photos + CAD Drawings / Schematic)
+      visualGalleryItems = [];
+      if (Array.isArray(activeProduct.images) && activeProduct.images.length) {
+        activeProduct.images.forEach(img => visualGalleryItems.push({ type: 'img', kind: 'photo', src: img.src, label: img.label }));
+      } else if (activeProduct.image) {
+        visualGalleryItems.push({ type: 'img', kind: 'photo', src: activeProduct.image, label: activeProduct.name });
+      }
+      if (Array.isArray(activeProduct.cadImages) && activeProduct.cadImages.length) {
+        activeProduct.cadImages.forEach(cad => visualGalleryItems.push({ type: 'img', kind: 'cad', src: cad.src, label: cad.label }));
+      } else {
+        visualGalleryItems.push({ type: 'svg', kind: 'cad', label: 'Schematic Blueprint' });
+      }
+
+      const thumbsEl = document.getElementById('product-thumbnails');
+      if (thumbsEl) {
+        thumbsEl.innerHTML = visualGalleryItems.map((item, idx) => `
+          <button type="button" onclick="selectProductVisual(${idx})" class="visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition">
+            <span>${item.kind === 'cad' ? 'CAD' : 'Photo'} ${idx + 1}</span>
+          </button>
+        `).join('');
+      }
+      selectProductVisual(0);
+
+      const accBox = document.getElementById('filtration-accessories-box');
+      if (accBox) {
+        if (activeProduct.category === 'filtration') accBox.classList.remove('hidden');
+        else accBox.classList.add('hidden');
+      }
 
       document.getElementById('btn-inquire-form').href = `contact.html?product=${encodeURIComponent(activeProduct.name)}`;
       document.getElementById('btn-inquire-whatsapp').href = buildWhatsAppQuoteUrl(activeProduct);

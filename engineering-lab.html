@@ -73,7 +73,7 @@
         <!-- Navigation Links -->
         <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none py-1.5 px-2 bg-slate-100/90 rounded-2xl border border-slate-200/90">
           <a href="index.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Home</a>
-          <a href="products.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-teal-600/15 text-teal-800 font-bold">14</span></a>
+          <a href="products.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-teal-600/15 text-teal-800 font-bold">18</span></a>
           <a href="engineering-lab.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-bold whitespace-nowrap bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-600 text-white shadow-md shadow-teal-700/20 border border-teal-500/30 backdrop-blur-md transition">Engineering Lab</a>
           <a href="about.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">About Us</a>
           <a href="contact.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Contact &amp; Feedback</a>
@@ -105,62 +105,111 @@
 
       <!-- Tools 01 & 02 Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
-        <!-- Tool 01: ASME B16.5 CAD Matrix -->
-        <div id="cad-matrix" class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm scroll-mt-24">
-          <div class="flex items-center justify-between mb-4">
+        <!-- Tool 01: ASME B16.5 CAD Matrix & Product Dimensional Filter -->
+        <div id="cad-matrix" class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm scroll-mt-24 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-4">
             <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 font-bold">TOOL 01 // CAD MATRIX</span>
-            <span class="text-xs font-mono text-slate-500 font-medium">ASME B16.5</span>
-          </div>
-          <h2 class="text-xl font-bold text-slate-900 mb-2">ASME B16.5 Flange Dimension Lookup</h2>
-          <p class="text-xs text-slate-600 mb-5">Select nominal pipe size and pressure rating to retrieve standard flange bolting &amp; face dimensions.</p>
-
-          <div class="grid grid-cols-2 gap-3 mb-6">
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Nominal Pipe Size (NPS)</label>
-              <select id="lab-flange-size" onchange="updateFlangeMatrixUI()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono">
-                <!-- Injected via JavaScript -->
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">ASME Pressure Class</label>
-              <select id="lab-flange-class" onchange="updateFlangeMatrixUI()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono">
-                <option value="150#">Class 150# (2mm RF)</option>
-                <option value="300#">Class 300# (2mm RF)</option>
-                <option value="600#">Class 600# (7mm RF)</option>
-              </select>
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+              <button type="button" id="unit-mm-btn" onclick="setMatrixUnit('mm')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-teal-700 text-white transition">mm</button>
+              <button type="button" id="unit-in-btn" onclick="setMatrixUnit('in')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-600 hover:text-slate-900 transition">inch</button>
             </div>
           </div>
 
-          <div id="lab-flange-output" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <!-- Injected via JavaScript -->
+          <div class="flex items-center gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-4">
+            <button type="button" id="lab-mode-flange" onclick="setMatrixMode('flange')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm transition">ASME B16.5 Flange (18 Sizes)</button>
+            <button type="button" id="lab-mode-valve" onclick="setMatrixMode('valve')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Valve Series Dimensions (18 Lines)</button>
+          </div>
+
+          <div id="lab-flange-controls">
+            <h2 class="text-xl font-bold text-slate-900 mb-1.5">ASME B16.5 Flange Dimension Lookup</h2>
+            <p class="text-xs text-slate-600 mb-4">Select any nominal pipe size (1/2&quot; – 24&quot;) and pressure class to inspect flange bolting &amp; face dimensions.</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Nominal Pipe Size (NPS)</label>
+                <select id="lab-flange-size" onchange="updateFlangeMatrixUI()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono">
+                  <!-- Injected via JavaScript -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">ASME Pressure Class</label>
+                <select id="lab-flange-class" onchange="updateFlangeMatrixUI()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono">
+                  <option value="150#">Class 150# (2mm RF)</option>
+                  <option value="300#">Class 300# (2mm RF)</option>
+                  <option value="600#">Class 600# (7mm RF)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="lab-flange-output" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <div id="lab-valve-controls" class="hidden">
+            <h2 class="text-xl font-bold text-slate-900 mb-1.5">Valve Series Dimensional Filter</h2>
+            <p class="text-xs text-slate-600 mb-4">Filter exact DS Industries catalog F-to-F, Bore, Height &amp; Weight values across all 18 lines.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Valve / Strainer Line</label>
+                <select id="lab-valve-select" onchange="onLabValveChange()" class="w-full px-3 py-2.5 rounded-xl glass-input text-xs font-semibold"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Class / Series Table</label>
+                <select id="lab-valve-table" onchange="onLabTableChange()" class="w-full px-3 py-2.5 rounded-xl glass-input text-xs font-mono"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Size / Configuration</label>
+                <select id="lab-valve-row" onchange="updateValveMatrixUI()" class="w-full px-3 py-2.5 rounded-xl glass-input text-xs font-mono"></select>
+              </div>
+            </div>
+
+            <div id="lab-valve-output" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+              <span id="lab-valve-std-badge" class="font-mono text-slate-500"></span>
+              <a id="lab-valve-detail-link" href="product-detail.html" class="font-semibold text-teal-700 hover:underline">Open Full Datasheet &rarr;</a>
+            </div>
           </div>
         </div>
 
         <!-- Tool 02: Valve Flow Coefficient (Cv) Calculator -->
-        <div id="sizing-lab" class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm scroll-mt-24">
+        <div id="sizing-lab" class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm scroll-mt-24 flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 font-bold">TOOL 02 // FLOW SIZING</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-bold">TOOL 02 // FLOW SIZING</span>
             <span class="text-xs font-mono text-slate-500 font-medium">ISA S75.01</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 mb-2">Valve Flow Coefficient (Cv) Calculator</h2>
-          <p class="text-xs text-slate-600 mb-5">Calculate required liquid Cv and receive instant recommended DS Industries valve sizes and types.</p>
+          <p class="text-xs text-slate-600 mb-5">Calculate required liquid Cv in GPM or m&sup3;/hr and jump straight to the recommended DS Industries valve.</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Flow Rate Q (GPM)</label>
-              <input type="number" id="cv-flow" value="250" min="1" oninput="calculateValveCv()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono" />
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-medium text-slate-700">Flow Rate (Q)</label>
+                <select id="cv-flow-unit" onchange="calculateValveCv()" class="text-[11px] font-mono bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 text-teal-800 font-bold">
+                  <option value="gpm">GPM</option>
+                  <option value="m3h">m&sup3;/hr</option>
+                </select>
+              </div>
+              <input type="number" id="cv-flow" value="250" min="0.1" step="any" oninput="calculateValveCv()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">Specific Gravity (SG)</label>
               <input type="number" id="cv-sg" value="1.0" step="0.05" min="0.1" oninput="calculateValveCv()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Pressure Drop &Delta;P (PSI)</label>
-              <input type="number" id="cv-dp" value="10" min="0.5" step="0.5" oninput="calculateValveCv()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono" />
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-medium text-slate-700">Pressure Drop (&Delta;P)</label>
+                <select id="cv-dp-unit" onchange="calculateValveCv()" class="text-[11px] font-mono bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 text-teal-800 font-bold">
+                  <option value="psi">PSI</option>
+                  <option value="bar">bar</option>
+                </select>
+              </div>
+              <input type="number" id="cv-dp" value="10" min="0.1" step="0.5" oninput="calculateValveCv()" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-mono" />
             </div>
           </div>
 
-          <div id="cv-result-box" class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+          <div id="cv-result-box" class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex-1 flex flex-col justify-between">
             <!-- Injected via JavaScript -->
           </div>
         </div>
@@ -168,12 +217,27 @@
 
       <!-- Tool 03: API 598 Test Pressure Reference Table -->
       <div id="testing" class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm scroll-mt-24">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-teal-700 font-bold">TOOL 03 // QUALITY ASSURANCE</span>
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-bold">TOOL 03 // QUALITY ASSURANCE</span>
             <h2 class="text-xl font-bold text-slate-900">API 598 Hydrostatic &amp; Pneumatic Test Reference</h2>
           </div>
-          <span class="text-xs font-mono text-slate-500 font-semibold">100% Factory Tested Before Dispatch</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="test-class-filter" onchange="renderApi598Table()" class="px-3 py-2 rounded-xl glass-input text-xs font-mono font-semibold">
+              <option value="all">All Classes (150# – 2500#)</option>
+              <option value="Class 150#">Class 150#</option>
+              <option value="Class 300#">Class 300#</option>
+              <option value="Class 600#">Class 600#</option>
+              <option value="Class 800#">Class 800#</option>
+              <option value="Class 1500#">Class 1500#</option>
+              <option value="Class 2500#">Class 2500#</option>
+            </select>
+            <select id="test-unit-filter" onchange="renderApi598Table()" class="px-3 py-2 rounded-xl glass-input text-xs font-mono font-semibold">
+              <option value="both">Show bar &amp; psi</option>
+              <option value="bar">bar only</option>
+              <option value="psi">psi only</option>
+            </select>
+          </div>
         </div>
 
         <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
@@ -187,12 +251,8 @@
                 <th class="px-4 py-3.5">Pneumatic Seat Test</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 bg-white font-mono">
-              <tr class="hover:bg-slate-50 transition"><td class="px-4 py-3 font-bold text-slate-900">Class 150#</td><td class="px-4 py-3 text-slate-700">19.6 bar (285 psi)</td><td class="px-4 py-3 text-teal-700 font-bold">30.0 bar (450 psi)</td><td class="px-4 py-3 text-slate-700">22.0 bar (315 psi)</td><td class="px-4 py-3 text-slate-600">6.0 bar (80–100 psi)</td></tr>
-              <tr class="hover:bg-slate-50 transition"><td class="px-4 py-3 font-bold text-slate-900">Class 300#</td><td class="px-4 py-3 text-slate-700">51.1 bar (740 psi)</td><td class="px-4 py-3 text-teal-700 font-bold">77.5 bar (1125 psi)</td><td class="px-4 py-3 text-slate-700">56.5 bar (815 psi)</td><td class="px-4 py-3 text-slate-600">6.0 bar (80–100 psi)</td></tr>
-              <tr class="hover:bg-slate-50 transition"><td class="px-4 py-3 font-bold text-slate-900">Class 600#</td><td class="px-4 py-3 text-slate-700">102.1 bar (1480 psi)</td><td class="px-4 py-3 text-teal-700 font-bold">153.5 bar (2225 psi)</td><td class="px-4 py-3 text-slate-700">112.5 bar (1630 psi)</td><td class="px-4 py-3 text-slate-600">6.0 bar (80–100 psi)</td></tr>
-              <tr class="hover:bg-slate-50 transition"><td class="px-4 py-3 font-bold text-slate-900">Class 800#</td><td class="px-4 py-3 text-slate-700">136.2 bar (1975 psi)</td><td class="px-4 py-3 text-teal-700 font-bold">205.0 bar (2975 psi)</td><td class="px-4 py-3 text-slate-700">150.0 bar (2175 psi)</td><td class="px-4 py-3 text-slate-600">6.0 bar (80–100 psi)</td></tr>
-              <tr class="hover:bg-slate-50 transition"><td class="px-4 py-3 font-bold text-slate-900">Class 1500#</td><td class="px-4 py-3 text-slate-700">255.3 bar (3705 psi)</td><td class="px-4 py-3 text-teal-700 font-bold">383.5 bar (5575 psi)</td><td class="px-4 py-3 text-slate-700">281.0 bar (4080 psi)</td><td class="px-4 py-3 text-slate-600">6.0 bar (80–100 psi)</td></tr>
+            <tbody id="api598-tbody" class="divide-y divide-slate-200 bg-white font-mono">
+              <!-- Injected via JavaScript -->
             </tbody>
           </table>
         </div>
@@ -336,6 +396,56 @@
 
   <script src="js/catalog-data.js"></script>
   <script>
+    let matrixUnit = 'mm';
+    let matrixMode = 'flange';
+
+    const API598_TESTS = [
+      { cls: 'Class 150#', cwpBar: '19.6', cwpPsi: '285', shellBar: '30.0', shellPsi: '450', seatBar: '22.0', seatPsi: '315', airBar: '6.0', airPsi: '80–100' },
+      { cls: 'Class 300#', cwpBar: '51.1', cwpPsi: '740', shellBar: '77.5', shellPsi: '1125', seatBar: '56.5', seatPsi: '815', airBar: '6.0', airPsi: '80–100' },
+      { cls: 'Class 600#', cwpBar: '102.1', cwpPsi: '1480', shellBar: '153.5', shellPsi: '2225', seatBar: '112.5', seatPsi: '1630', airBar: '6.0', airPsi: '80–100' },
+      { cls: 'Class 800#', cwpBar: '136.2', cwpPsi: '1975', shellBar: '205.0', shellPsi: '2975', seatBar: '150.0', seatPsi: '2175', airBar: '6.0', airPsi: '80–100' },
+      { cls: 'Class 1500#', cwpBar: '255.3', cwpPsi: '3705', shellBar: '383.5', shellPsi: '5575', seatBar: '281.0', seatPsi: '4080', airBar: '6.0', airPsi: '80–100' },
+      { cls: 'Class 2500#', cwpBar: '425.5', cwpPsi: '6170', shellBar: '638.5', shellPsi: '9275', seatBar: '468.5', seatPsi: '6790', airBar: '6.0', airPsi: '80–100' }
+    ];
+
+    function fmtDim(mmVal) {
+      const n = parseFloat(mmVal);
+      if (isNaN(n)) return mmVal;
+      if (matrixUnit === 'mm') return `${n} mm`;
+      return `${(n / 25.4).toFixed(2)} in`;
+    }
+
+    function setMatrixUnit(u) {
+      matrixUnit = u;
+      document.getElementById('unit-mm-btn').className = u === 'mm'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-teal-700 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('unit-in-btn').className = u === 'in'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-teal-700 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-600 hover:text-slate-900 transition';
+      updateFlangeMatrixUI();
+      updateValveMatrixUI();
+    }
+
+    function setMatrixMode(mode) {
+      matrixMode = mode;
+      const flangeBtn = document.getElementById('lab-mode-flange');
+      const valveBtn = document.getElementById('lab-mode-valve');
+      const flangePanel = document.getElementById('lab-flange-controls');
+      const valvePanel = document.getElementById('lab-valve-controls');
+      if (mode === 'flange') {
+        flangeBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm transition';
+        valveBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        flangePanel.classList.remove('hidden');
+        valvePanel.classList.add('hidden');
+      } else {
+        valveBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm transition';
+        flangeBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        valvePanel.classList.remove('hidden');
+        flangePanel.classList.add('hidden');
+      }
+    }
+
     function initFlangeMatrixOptions() {
       const select = document.getElementById('lab-flange-size');
       if (!select) return;
@@ -351,40 +461,105 @@
 
       const d = ASME_FLANGE_MATRIX[sz][cls];
       out.innerHTML = [
-        { label: 'Flange OD (ØD)', val: d.od + ' mm' },
-        { label: 'Bolt Circle (PCD)', val: d.pcd + ' mm' },
-        { label: 'Flange Thk (THK)', val: d.thk + ' mm' },
-        { label: 'Raised Face (RFD)', val: d.rfd + ' mm' },
-        { label: 'No. of Holes', val: d.holes + ' Holes' },
-        { label: 'Bolt Hole Dia', val: d.holeDia + ' mm' }
+        { label: 'Flange OD (ØD)', val: fmtDim(d.od), tone: 'text-teal-700' },
+        { label: 'Bolt Circle (PCD)', val: fmtDim(d.pcd), tone: 'text-sky-700' },
+        { label: 'Flange Thk (THK)', val: fmtDim(d.thk), tone: 'text-teal-700' },
+        { label: 'Raised Face (RFD)', val: fmtDim(d.rfd), tone: 'text-sky-700' },
+        { label: 'No. of Holes', val: d.holes + ' Holes', tone: 'text-amber-700' },
+        { label: 'Bolt Hole Dia', val: fmtDim(d.holeDia), tone: 'text-emerald-700' }
       ].map(item => `
         <div class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm">
           <span class="block text-[10px] font-mono uppercase text-slate-500">${item.label}</span>
-          <span class="block text-base font-mono font-bold text-teal-700 mt-1">${item.val}</span>
+          <span class="block text-base font-mono font-bold ${item.tone} mt-1">${item.val}</span>
         </div>
       `).join('');
     }
 
+    function initValveMatrixOptions() {
+      const vSel = document.getElementById('lab-valve-select');
+      if (!vSel) return;
+      vSel.innerHTML = CATALOG_DATA.products.map(p => `<option value="${p.slug}">${p.name}</option>`).join('');
+      onLabValveChange();
+    }
+
+    function onLabValveChange() {
+      const slug = document.getElementById('lab-valve-select')?.value;
+      const tSel = document.getElementById('lab-valve-table');
+      const prod = CATALOG_DATA.products.find(p => p.slug === slug);
+      if (!prod || !tSel) return;
+      const keys = Object.keys(prod.dimensions || {});
+      tSel.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+      onLabTableChange();
+    }
+
+    function onLabTableChange() {
+      const slug = document.getElementById('lab-valve-select')?.value;
+      const tblKey = document.getElementById('lab-valve-table')?.value;
+      const rSel = document.getElementById('lab-valve-row');
+      const prod = CATALOG_DATA.products.find(p => p.slug === slug);
+      const tbl = prod?.dimensions?.[tblKey];
+      if (!tbl || !rSel) return;
+      rSel.innerHTML = tbl.rows.map((r, idx) => `<option value="${idx}">${r[0]}</option>`).join('');
+      updateValveMatrixUI();
+    }
+
+    function updateValveMatrixUI() {
+      const slug = document.getElementById('lab-valve-select')?.value;
+      const tblKey = document.getElementById('lab-valve-table')?.value;
+      const rowIdx = parseInt(document.getElementById('lab-valve-row')?.value || '0', 10);
+      const out = document.getElementById('lab-valve-output');
+      const prod = CATALOG_DATA.products.find(p => p.slug === slug);
+      const tbl = prod?.dimensions?.[tblKey];
+      if (!prod || !tbl || !out) return;
+
+      const row = tbl.rows[rowIdx] || tbl.rows[0];
+      out.innerHTML = tbl.headers.map((hdr, idx) => {
+        const raw = row[idx] ?? '-';
+        const hdrLow = hdr.toLowerCase();
+        const isNumericDim = idx > 0 && !hdrLow.includes('noh') && !hdrLow.includes('hole') && !hdrLow.includes('wt') && !hdrLow.includes('iso') && !isNaN(parseFloat(raw)) && /^[\d.]+$/.test(String(raw).trim());
+        const disp = isNumericDim ? fmtDim(raw) : raw;
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
+            <span class="block text-[10px] font-mono uppercase text-slate-500">${hdr}</span>
+            <span class="block text-sm font-mono font-bold text-teal-800 mt-1">${disp}</span>
+          </div>
+        `;
+      }).join('');
+
+      const badge = document.getElementById('lab-valve-std-badge');
+      const link = document.getElementById('lab-valve-detail-link');
+      if (badge) badge.textContent = prod.standardsBadge;
+      if (link) link.href = `product-detail.html?slug=${prod.slug}`;
+    }
+
     function calculateValveCv() {
-      const q = parseFloat(document.getElementById('cv-flow')?.value) || 0;
+      let q = parseFloat(document.getElementById('cv-flow')?.value) || 0;
+      const qUnit = document.getElementById('cv-flow-unit')?.value || 'gpm';
       const sg = parseFloat(document.getElementById('cv-sg')?.value) || 1;
-      const dp = parseFloat(document.getElementById('cv-dp')?.value) || 1;
+      let dp = parseFloat(document.getElementById('cv-dp')?.value) || 1;
+      const dpUnit = document.getElementById('cv-dp-unit')?.value || 'psi';
       const box = document.getElementById('cv-result-box');
       if (!box) return;
+
+      if (qUnit === 'm3h') q = q * 4.40287;
+      if (dpUnit === 'bar') dp = dp * 14.5038;
+      if (dp <= 0) dp = 1;
 
       const cv = q * Math.sqrt(sg / dp);
       let recSize = '1" (DN25)';
       let recValve = 'Forged / Cast Globe Valve';
-      if (cv > 1200) { recSize = '8" – 12" (DN200–300)'; recValve = 'High-Performance Butterfly or Full-Bore Ball Valve'; }
-      else if (cv > 450) { recSize = '4" – 6" (DN100–150)'; recValve = 'Bolted Bonnet Globe or Ball Valve'; }
-      else if (cv > 140) { recSize = '2" – 3" (DN50–80)'; recValve = 'Cast Globe Valve (Throttling) / Ball Valve'; }
-      else if (cv > 40) { recSize = '1 1/2" – 2" (DN40–50)'; recValve = 'Forged Globe or 3-PC Ball Valve'; }
+      let recSlug = 'forged-globe-valves';
+      if (cv > 1200) { recSize = '8" – 12" (DN200–300)'; recValve = 'High-Performance Butterfly or Ball Valve'; recSlug = 'butterfly-valves'; }
+      else if (cv > 450) { recSize = '4" – 6" (DN100–150)'; recValve = 'Bolted Bonnet Globe or Ball Valve'; recSlug = 'ball-valves'; }
+      else if (cv > 140) { recSize = '2" – 3" (DN50–80)'; recValve = 'Cast Globe Valve (Throttling) / Ball Valve'; recSlug = 'globe-valves'; }
+      else if (cv > 40) { recSize = '1 1/2" – 2" (DN40–50)'; recValve = 'Forged Globe or 3-PC Ball Valve'; recSlug = '3-pc-ball-valves'; }
 
       box.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="text-[11px] font-mono uppercase text-slate-500 font-medium">Required Flow Coefficient</span>
             <p class="text-3xl font-mono font-extrabold text-teal-700 mt-0.5">Cv = ${cv.toFixed(1)}</p>
+            <p class="text-[11px] font-mono text-slate-400 mt-1">Kv = ${(cv * 0.865).toFixed(1)} m&sup3;/hr</p>
           </div>
           <div class="sm:text-right">
             <span class="text-[11px] font-mono uppercase text-slate-500 font-medium">Recommended DS Size</span>
@@ -392,14 +567,48 @@
             <p class="text-xs text-teal-700 font-semibold mt-0.5">${recValve}</p>
           </div>
         </div>
+        <div class="flex flex-wrap items-center gap-2.5 mt-4 pt-4 border-t border-slate-100">
+          <a href="product-detail.html?slug=${recSlug}" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+            View Recommended Valve &rarr;
+          </a>
+          <a href="contact.html?product=${encodeURIComponent(recValve)}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 transition">
+            Send Sizing to RFQ
+          </a>
+        </div>
       `;
+    }
+
+    function renderApi598Table() {
+      const clsFilter = document.getElementById('test-class-filter')?.value || 'all';
+      const unitFilter = document.getElementById('test-unit-filter')?.value || 'both';
+      const tbody = document.getElementById('api598-tbody');
+      if (!tbody) return;
+
+      const fmtP = (bar, psi) => {
+        if (unitFilter === 'bar') return `${bar} bar`;
+        if (unitFilter === 'psi') return `${psi} psi`;
+        return `${bar} bar (${psi} psi)`;
+      };
+
+      const rows = API598_TESTS.filter(r => clsFilter === 'all' || r.cls === clsFilter);
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-bold text-slate-900">${r.cls}</td>
+          <td class="px-4 py-3 text-slate-700">${fmtP(r.cwpBar, r.cwpPsi)}</td>
+          <td class="px-4 py-3 text-teal-700 font-bold">${fmtP(r.shellBar, r.shellPsi)}</td>
+          <td class="px-4 py-3 text-slate-700">${fmtP(r.seatBar, r.seatPsi)}</td>
+          <td class="px-4 py-3 text-slate-600">${fmtP(r.airBar, r.airPsi)}</td>
+        </tr>
+      `).join('');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       initializeSharedPageElements();
       initFlangeMatrixOptions();
       updateFlangeMatrixUI();
+      initValveMatrixOptions();
       calculateValveCv();
+      renderApi598Table();
     });
   </script>
 </body>
