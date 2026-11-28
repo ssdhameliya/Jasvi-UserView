@@ -450,16 +450,15 @@
       const select = document.getElementById('lab-flange-size');
       if (!select) return;
       const pipeSizes = Object.keys(ASME_FLANGE_MATRIX);
-      select.innerHTML = pipeSizes.map(sz => `<option value="${sz}">${sz}</option>`).join('');
+      select.replaceChildren(...pipeSizes.map(sz => new Option(sz, sz)));
     }
 
     function updateFlangeMatrixUI() {
       const sz = document.getElementById('lab-flange-size')?.value;
       const cls = document.getElementById('lab-flange-class')?.value;
       const out = document.getElementById('lab-flange-output');
-      if (!sz || !cls || !out) return;
-
-      const d = ASME_FLANGE_MATRIX[sz][cls];
+      const d = ASME_FLANGE_MATRIX[sz]?.[cls];
+      if (!sz || !cls || !out || !d) return;
       out.innerHTML = [
         { label: 'Flange OD (ØD)', val: fmtDim(d.od), tone: 'text-teal-700' },
         { label: 'Bolt Circle (PCD)', val: fmtDim(d.pcd), tone: 'text-sky-700' },
@@ -478,7 +477,7 @@
     function initValveMatrixOptions() {
       const vSel = document.getElementById('lab-valve-select');
       if (!vSel) return;
-      vSel.innerHTML = CATALOG_DATA.products.map(p => `<option value="${p.slug}">${p.name}</option>`).join('');
+      vSel.replaceChildren(...CATALOG_DATA.products.map(p => new Option(p.name, p.slug)));
       onLabValveChange();
     }
 
@@ -488,7 +487,7 @@
       const prod = CATALOG_DATA.products.find(p => p.slug === slug);
       if (!prod || !tSel) return;
       const keys = Object.keys(prod.dimensions || {});
-      tSel.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+      tSel.replaceChildren(...keys.map(k => new Option(k, k)));
       onLabTableChange();
     }
 
@@ -499,7 +498,7 @@
       const prod = CATALOG_DATA.products.find(p => p.slug === slug);
       const tbl = prod?.dimensions?.[tblKey];
       if (!tbl || !rSel) return;
-      rSel.innerHTML = tbl.rows.map((r, idx) => `<option value="${idx}">${r[0]}</option>`).join('');
+      rSel.replaceChildren(...tbl.rows.map((r, idx) => new Option(r[0], String(idx))));
       updateValveMatrixUI();
     }
 

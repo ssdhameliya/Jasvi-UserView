@@ -387,7 +387,7 @@
             </div>
 
             <a href="product-detail.html?slug=${p.slug}" class="relative block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-48 flex items-center justify-center overflow-hidden transition">
-              <img src="${p.image}" alt="${p.name}" loading="lazy" class="max-h-40 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
+              <img src="${p.image}" alt="${p.name.replace(/"/g, '&quot;')}" loading="lazy" class="max-h-40 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
               <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/90 text-slate-700 border border-slate-200/80 shadow-sm">
                 ${photoCount} Photo${photoCount > 1 ? 's' : ''}${hasCad ? ' + CAD' : ''}
               </span>

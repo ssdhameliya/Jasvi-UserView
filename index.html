@@ -505,7 +505,7 @@
                         <span class="${theme.accentText} font-bold">API / ASME</span>
                       </div>
                       <div class="h-36 w-full flex items-center justify-center rounded-xl bg-white/80 border border-white/90 p-2 shadow-inner">
-                        <img src="${slide.heroImage}" alt="${slide.heroImageAlt}" class="max-h-32 w-auto object-contain drop-shadow-md" />
+                        <img src="${slide.heroImage}" alt="${slide.heroImageAlt.replace(/"/g, '&quot;')}" class="max-h-32 w-auto object-contain drop-shadow-md" />
                       </div>
                       <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-200/70">
                         ${slide.stats.map(st => `
@@ -637,7 +637,7 @@
               <span class="text-xs font-mono text-slate-500 font-semibold">#0${p.id}</span>
             </div>
             <a href="product-detail.html?slug=${p.slug}" class="block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-44 flex items-center justify-center overflow-hidden transition">
-              <img src="${p.image}" alt="${p.name}" class="max-h-36 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
+              <img src="${p.image}" alt="${p.name.replace(/"/g, '&quot;')}" class="max-h-36 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
             </a>
             <a href="product-detail.html?slug=${p.slug}">
               <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition">${p.name}</h3>
