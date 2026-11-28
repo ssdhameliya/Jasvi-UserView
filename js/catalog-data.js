@@ -16,7 +16,7 @@ const SITE_CONFIG = {
   googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Nikol%20Naroda%20Ahmedabad%20382345&t=&z=14&ie=UTF8&iwloc=&output=embed',
   socials: {
     linkedin: 'https://www.linkedin.com/company/ds-industries-india',
-    directInquiryLabel: 'Instant Admin WhatsApp & Email Alert'
+    directInquiryLabel: 'WhatsApp Connect'
   },
   heroSlides: [
     {
@@ -1815,7 +1815,7 @@ function renderSocialIconsHTML(sizeClass = 'w-9 h-9') {
        class="${sizeClass} rounded-xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 flex items-center justify-center text-slate-600 hover:text-sky-700 shadow-sm transition">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
     </a>
-    <button type="button" onclick="openDirectAdminInquiryModal()" title="Instant Inquiry (Direct WhatsApp & Email Alert to Admin)" aria-label="Open direct admin inquiry form"
+    <button type="button" onclick="openDirectAdminInquiryModal()" title="Quick Inquiry (WhatsApp & Email Connect)" aria-label="Open quick inquiry form"
        class="${sizeClass} rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-center text-slate-600 hover:text-emerald-600 shadow-sm transition cursor-pointer">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     </button>
@@ -1834,9 +1834,9 @@ function ensureDirectAdminInquiryDialog() {
     <div class="p-6 sm:p-7 space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <p class="text-[11px] font-mono uppercase tracking-widest text-emerald-700 font-bold">Direct ERP &amp; Admin WhatsApp Alert</p>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-emerald-700 font-bold">Instant Connect</p>
           <h3 id="direct-admin-inquiry-title" class="text-lg font-extrabold text-slate-900 mt-0.5">Instant Engineering &amp; Sales Connect</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Your message is logged in our ERP and sent straight to our admin WhatsApp &amp; email desk — no external WhatsApp Web redirect required.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Share your requirement below and our engineering &amp; sales team will reach out on WhatsApp or email shortly.</p>
         </div>
         <button type="button" id="direct-inq-close" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">&times;</button>
       </div>
@@ -1874,7 +1874,7 @@ function ensureDirectAdminInquiryDialog() {
         </div>
         <div class="flex items-center justify-end gap-2.5 pt-1">
           <button type="button" id="direct-inq-cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Cancel</button>
-          <button type="submit" id="direct-inq-submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm">Send Instant Alert to Admin</button>
+          <button type="submit" id="direct-inq-submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm">Send Message</button>
         </div>
       </form>
     </div>
@@ -1901,7 +1901,7 @@ function ensureDirectAdminInquiryDialog() {
     const message = (dlg.querySelector('#direct-inq-msg')?.value || '').trim();
     const hp = dlg.querySelector('#direct-inq-hp')?.value || '';
 
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending Alert...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     if (banner) banner.classList.add('hidden');
     try {
       const pageSlug = (window.location.pathname || '').split('/').pop() || 'home';
@@ -1923,16 +1923,15 @@ function ensureDirectAdminInquiryDialog() {
         websiteUrl: hp
       });
       const refNo = res?.enquiryNo || '';
-      if (banner) {
-        banner.textContent = refNo
-          ? `Delivered to Admin WhatsApp & Email • Reference: ${refNo}. Our sales engineer will contact ${phone} shortly.`
-          : 'Alert sent directly to our Admin team.';
-        banner.classList.remove('hidden');
-      }
-      showToast(refNo ? `Alert Sent • ${refNo}` : 'Alert Sent', 'Your message was delivered directly to Admin WhatsApp & Email.', 'success');
       form.reset();
+      closeDlg();
+      showToast(
+        refNo ? `Message Sent • ${refNo}` : 'Message Sent',
+        'Thank you! Our team has received your inquiry and will connect with you shortly.',
+        'success'
+      );
     } catch (err) {
-      showToast('Unable to Send Right Now', err?.message || 'Could not reach ERP server right now. Please try again or call our desk.', 'error');
+      showToast('Unable to Send Right Now', err?.message || 'Please retry shortly or call +91 95126 90771.', 'error');
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -1986,6 +1985,9 @@ async function handleQuickFeedbackSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const name = (document.getElementById('modal-fb-name')?.value || 'Valued Client').trim();
+  const company = (document.getElementById('modal-fb-company')?.value || '').trim();
+  const phone = (document.getElementById('modal-fb-phone')?.value || '').trim();
+  const email = (document.getElementById('modal-fb-email')?.value || '').trim();
   const msg = (document.getElementById('modal-fb-msg')?.value || '').trim();
   const submitBtn = form?.querySelector('button[type="submit"]');
   const originalText = submitBtn ? submitBtn.textContent : '';
@@ -1996,8 +1998,9 @@ async function handleQuickFeedbackSubmit(e) {
   try {
     const res = await submitPublicEnquiry('/api/public/showcase/feedback', {
       name,
-      company: '',
-      email: '',
+      company,
+      email,
+      phone,
       rating: currentModalRating,
       message: msg,
       sourcePage: (window.location.pathname || '').split('/').pop() || 'quick-feedback',
@@ -2005,7 +2008,7 @@ async function handleQuickFeedbackSubmit(e) {
     });
     closeFeedbackModal();
     const refTag = res && res.enquiryNo ? ` (${res.enquiryNo})` : '';
-    showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been sent to our ERP team.`, 'success');
+    showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been received by our team.`, 'success');
     if (form) form.reset();
   } catch (err) {
     showToast('Submission Delayed', err?.message || 'Unable to reach server right now. Please try again or visit the Contact page.', 'error');
@@ -2032,7 +2035,7 @@ function initializeSharedPageElements() {
     floatingWa.href = '#';
     floatingWa.removeAttribute('target');
     floatingWa.removeAttribute('rel');
-    floatingWa.title = 'Instant Inquiry — Direct WhatsApp & Email Alert to Admin';
+    floatingWa.title = 'Quick Inquiry — Connect on WhatsApp or Email';
     floatingWa.addEventListener('click', evt => {
       evt.preventDefault();
       openDirectAdminInquiryModal();

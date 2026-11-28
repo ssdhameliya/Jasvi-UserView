@@ -623,7 +623,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending RFQ to ERP & Admin...';
+        submitBtn.textContent = 'Submitting RFQ...';
       }
       try {
         let res = {};
@@ -641,7 +641,7 @@
         }
         const refNo = res?.enquiryNo || '';
         if (typeof showToast === 'function') {
-          showToast(refNo ? `RFQ Sent • ${refNo}` : 'RFQ Submitted', 'Delivered directly to Admin WhatsApp & Email.', 'success');
+          showToast(refNo ? `RFQ Sent • ${refNo}` : 'RFQ Submitted', 'Thank you! Your RFQ has been received and our team will contact you shortly.', 'success');
         }
         form.reset();
       } catch (err) {
