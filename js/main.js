@@ -587,7 +587,7 @@
     const form = document.getElementById('rfq-engineering-form');
     if (!form) return;
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
 
       const media = document.getElementById('rfq-media')?.value || 'Process Fluid';
@@ -596,25 +596,64 @@
       const size = document.getElementById('rfq-size')?.value || 'Standard';
       const moc = document.getElementById('rfq-moc')?.value || 'ASTM A216 WCB';
       const qty = document.getElementById('rfq-qty')?.value || '1';
-      const clientName = document.getElementById('rfq-name')?.value || 'Valued Client';
-      const company = document.getElementById('rfq-company')?.value || 'Enterprise';
-      const phone = document.getElementById('rfq-phone')?.value || '';
-      const notes = document.getElementById('rfq-notes')?.value || '';
+      const clientName = (document.getElementById('rfq-name')?.value || 'Valued Client').trim();
+      const company = (document.getElementById('rfq-company')?.value || '').trim();
+      const phone = (document.getElementById('rfq-phone')?.value || '').trim();
+      const notes = (document.getElementById('rfq-notes')?.value || '').trim();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origText = submitBtn ? submitBtn.textContent : '';
 
-      const textSummary = `*JASVI INDUSTRIES // DS INDUSTRIES ENGINEERING RFQ*%0A%0A` +
-        `*Client:* ${encodeURIComponent(clientName)} (${encodeURIComponent(company)})%0A` +
-        `*Phone:* ${encodeURIComponent(phone)}%0A` +
-        `*Valve Type:* ${encodeURIComponent(valveType)}%0A` +
-        `*Service Media:* ${encodeURIComponent(media)}%0A` +
-        `*Pressure Class:* ${encodeURIComponent(rating)}%0A` +
-        `*Nominal Size:* ${encodeURIComponent(size)}%0A` +
-        `*Metallurgy (MOC):* ${encodeURIComponent(moc)}%0A` +
-        `*Quantity:* ${encodeURIComponent(qty)} units%0A` +
-        `*Notes:* ${encodeURIComponent(notes)}%0A%0A` +
-        `_Generated via Jasvi-UserView Engineering Showcase_`;
+      const payload = {
+        name: clientName,
+        company,
+        email: '',
+        phone,
+        cityState: '',
+        productSeries: valveType,
+        npsSize: size,
+        pressureClass: rating,
+        bodyMaterial: moc,
+        quantity: qty,
+        subject: `Engineering Spec RFQ: ${valveType}`,
+        message: `Service Media: ${media}${notes ? '\n' + notes : ''}`,
+        sourcePage: 'engineering-spec-matrix',
+        whatsappInitiated: true,
+        websiteUrl: ''
+      };
 
-      const whatsappUrl = `https://wa.me/919512690771?text=${textSummary}`;
-      window.open(whatsappUrl, '_blank');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending RFQ to ERP & Admin...';
+      }
+      try {
+        let res = {};
+        if (typeof submitPublicEnquiry === 'function') {
+          res = await submitPublicEnquiry('/api/public/showcase/rfq', payload);
+        } else {
+          const apiBase = typeof getErpApiBase === 'function' ? getErpApiBase() : 'https://api.jasviindustries.in';
+          const resp = await fetch(`${apiBase}/api/public/showcase/rfq`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          res = await resp.json().catch(() => ({}));
+        }
+        const refNo = res?.enquiryNo || '';
+        if (typeof showToast === 'function') {
+          showToast(refNo ? `RFQ Sent • ${refNo}` : 'RFQ Submitted', 'Delivered directly to Admin WhatsApp & Email.', 'success');
+        }
+        form.reset();
+      } catch (err) {
+        if (typeof showToast === 'function') {
+          showToast('Unable to Submit RFQ', err?.message || 'Please retry shortly or use the Contact page.', 'error');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
+      }
     });
   }
 
