@@ -75,12 +75,16 @@ jobs:
           echo "UAT Showcase verified and LIVE at https://web-uat.jasviindustries.in"
 
   deploy-prod:
-    name: 2. Deploy to Production Environment (Manual Only)
+    name: 2. Deploy to Production (Approve for Full Showcase / Reject to Skip)
     needs: deploy-uat
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://jasviindustries.in
     if: |
-      github.event_name == 'workflow_dispatch' &&
-      (github.event.inputs.target == 'prod-upcoming-only' || github.event.inputs.target == 'prod-full-showcase')
+      github.event_name != 'workflow_dispatch' ||
+      github.event.inputs.target == 'prod-upcoming-only' ||
+      github.event.inputs.target == 'prod-full-showcase'
     timeout-minutes: 10
     steps:
       - name: Checkout Repository
