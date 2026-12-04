@@ -1,224 +1,222 @@
 /**
- * DS INDUSTRIES - Industrial Valves & Flow Control Solutions
- * Centralized Technical Catalog Data Store & Shared Component Logic
- * Synchronized 100% with the 22-Page DS Industries Official Engineering Catalog
+ * JASVI INDUSTRIES - Hydrotest & Process Flow Control Catalog Data & Shared Utilities
+ * Light Navy Blue Architectural Edition — Grounded in 10-Page Official Product Catalogue
+ * Note: ASME dimensions retain engineering reference units; contact forms integrate directly with ERP backend.
  */
 
 const SITE_CONFIG = {
-  companyName: 'DS INDUSTRIES',
-  tagline: 'Committed With Precision & Performance',
-  website: 'www.dsindustries.com',
-  phoneDisplay: '+91 95126 90771',
-  phoneRaw: '+919512690771',
-  email: 'dsindustries89@gmail.com',
-  address: 'H - 52, Darshanvilla Park, Nr. Gopal Chowk, Nikol - Naroda, Ahmedabad - 382345 (Gujarat, India)',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=H-52+Darshanvilla+Park+Nr+Gopal+Chowk+Nikol+Naroda+Ahmedabad+382345',
-  googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Nikol%20Naroda%20Ahmedabad%20382345&t=&z=14&ie=UTF8&iwloc=&output=embed',
+  companyName: 'JASVI INDUSTRIES',
+  isoBadge: 'AN ISO 9001 : 2015 COMPANY',
+  heroSlogan: 'A ONE STOP SOLUTION FOR HYDROTEST MATERIALS',
+  tagline: 'Committed with Performance • Productivity • Delivery',
+  website: 'www.jasviindustries.in',
+  phoneDisplay: '+91 72280 99500',
+  phoneRaw: '+917228099500',
+  phoneSecondaryDisplay: '+91 81281 84625',
+  phoneSecondaryRaw: '+918128184625',
+  email: 'jasviindustries1989@gmail.com',
+  emailSecondary: 'marketing@jasviindustries.in',
+  address: '52, Darshanvill Park, Nr. Gopal Chowk, Nikol - Naroda Road, Ahmedabad, Gujarat - 382345',
+  officeAddress: '52, Darshanvill Park, Nr. Gopal Chowk, Nikol - Naroda Road, Ahmedabad, Gujarat - 382345',
+  factoryAddress: 'Plot no. 40 & 41, Virat Industries Estate, Nr. Amba Hotel, Ta. Daskroi, Ahmedabad - 382433',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Darshanvill+Park+Nr+Gopal+Chowk+Nikol+Naroda+Road+Ahmedabad+382345',
+  factoryMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Virat+Industries+Estate+Nr+Amba+Hotel+Daskroi+Ahmedabad+382433',
+  googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Nikol%20Naroda%20Road%20Ahmedabad%20382345&t=&z=14&ie=UTF8&iwloc=&output=embed',
   socials: {
-    linkedin: 'https://www.linkedin.com/company/ds-industries-india',
+    linkedin: 'https://www.linkedin.com/company/jasvi-industries',
     directInquiryLabel: 'WhatsApp Connect'
   },
   heroSlides: [
     {
       id: 'slide-1',
-      badge: 'API 6D • API 600 • ASME B16.34',
-      title: "India's Leading Industrial Valves Solution Provider",
-      subtitle: 'Precision-engineered Cast Carbon, Stainless & Alloy Steel Ball, Gate, Globe, and High-Performance Butterfly Valves built for zero-leakage reliability.',
-      ctaPrimaryText: 'Explore Full Catalog (18)',
+      badge: 'AN ISO 9001 : 2015 COMPANY • HYDROTEST MATERIALS',
+      title: 'A One Stop Solution for Hydrotest Materials',
+      subtitle: 'Precision-engineered Cast Carbon, Stainless & Alloy Steel Ball, Gate, Globe, Check, Butterfly Valves & Strainers built for zero-leakage industrial performance.',
+      ctaPrimaryText: 'Explore Full Catalog (11)',
       ctaPrimaryLink: 'products.html',
       ctaSecondaryText: 'Contact Us Directly',
       ctaSecondaryLink: 'contact.html',
       schematicType: 'ball',
       heroImage: 'assets/images/products/ball-valve-gear.png',
-      heroImageAlt: 'DS Industries Gear Operated Cast Steel Ball Valve',
-      divisionTheme: 'cast',
+      heroImageAlt: 'Jasvi Industries Gear Operated Cast Steel Ball Valve',
+      divisionTheme: 'valves',
       stats: [
-        { label: 'Size Range', value: '1/2" – 28"' },
+        { label: 'Core Valve Range', value: '1/2" – 48"' },
         { label: 'Pressure Class', value: '150# – 2500#' },
         { label: 'Testing Std', value: 'API 598 / BS 6755' }
       ]
     },
     {
       id: 'slide-2',
-      badge: 'API 602 • CLASS 800# TO 2500#',
-      title: 'High-Pressure Forged Steel Valve Series',
-      subtitle: 'Bolted & Welded Bonnet Forged Gate, Globe, Check, and 3-PC Ball Valves manufactured in A105, F316L, Duplex F51/F53, Monel K400, and Inconel 625.',
-      ctaPrimaryText: 'View Forged Series',
-      ctaPrimaryLink: 'products.html?category=forged',
-      ctaSecondaryText: 'Open ASME CAD Matrix',
+      badge: 'ASME B16.5 • B16.47 SERIES A & B • EN 1092 • DIN',
+      title: 'Forged & Precision Machined Industrial Flanges',
+      subtitle: 'Socket Weld (SWRF), Slip On (SORF), Blind (BLRF/BLRTJ), Weld Neck (WNRF/WNRTJ), Ring Type & Special Flanges in A105, LF2, F11, F22, F91, F304 & F316L.',
+      ctaPrimaryText: 'View Flanges Series',
+      ctaPrimaryLink: 'products.html?category=flanges',
+      ctaSecondaryText: 'Open CAD Matrix',
       ctaSecondaryLink: 'engineering-lab.html',
-      schematicType: 'forged',
-      heroImage: 'assets/images/products/forged-gate-sw.png',
-      heroImageAlt: 'DS Industries API 602 Forged Steel Gate Valve Class 800',
-      divisionTheme: 'forged',
+      schematicType: 'flanges',
+      heroImage: 'assets/images/products/flanges-range.png',
+      heroImageAlt: 'Jasvi Industries Industrial Pipe Flanges Assortment',
+      divisionTheme: 'flanges',
       stats: [
-        { label: 'Max Rating', value: 'ASME 2500#' },
-        { label: 'End Types', value: 'SW • NPT • BW • RF' },
-        { label: 'Alloys', value: 'Inconel • Duplex' }
+        { label: 'Size Coverage', value: '1/2" – 48" NB' },
+        { label: 'Class / PN', value: '150#–2500# / PN100' },
+        { label: 'MOC Grades', value: 'A105 • F11 • F316L' }
       ]
     },
     {
       id: 'slide-3',
-      badge: 'MESCO SERIES • ABRASIVE & VISCOUS MEDIA',
-      title: 'Severe Slurry & Pulp Isolation Solutions',
-      subtitle: 'Unidirectional and Bidirectional Knife Edge Gate Valves & Straight-Passage Pulp Plate Valves engineered for Mining, Power, Paper, Sugar, and Cement plants.',
-      ctaPrimaryText: 'Explore Slurry & Pulp',
-      ctaPrimaryLink: 'products.html?category=slurry',
-      ctaSecondaryText: 'Consult Application Team',
-      ctaSecondaryLink: 'contact.html',
-      schematicType: 'knife',
-      heroImage: 'assets/images/products/knife-gate-group.png',
-      heroImageAlt: 'MESCO Knife Edge Gate Valves for Severe Slurry Service',
-      divisionTheme: 'slurry',
+      badge: 'ASME B16.20 • STUD BOLTS M3–M120 • RTJ HARDNESS',
+      title: 'High-Tensile Fasteners & Industrial Gaskets',
+      subtitle: 'Complete hydrotest bolting & sealing supply: HT Hex Bolts, Studs up to 3000 mm, Socket Allen Bolts paired with Spiral Wound, Champion & RTJ Gaskets.',
+      ctaPrimaryText: 'View Fasteners & Gaskets',
+      ctaPrimaryLink: 'products.html?category=gaskets',
+      ctaSecondaryText: 'RTJ Hardness Chart',
+      ctaSecondaryLink: 'engineering-lab.html#rtj-lab',
+      schematicType: 'gaskets',
+      heroImage: 'assets/images/products/gaskets-range.png',
+      heroImageAlt: 'Jasvi Industries Spiral Wound, Champion & RTJ Gaskets',
+      divisionTheme: 'gaskets',
       stats: [
-        { label: 'Port Range', value: 'DN 50 – DN 600' },
-        { label: 'Actuation', value: 'Manual • Pneumatic • Elec' },
-        { label: 'Shutoff', value: '100% Tight Seal' }
+        { label: 'Bolting Range', value: 'M3 – M120' },
+        { label: 'Max Stud Length', value: '3000 MM (120")' },
+        { label: 'Gasket Std', value: 'ASME B16.20 / RTJ' }
       ]
     },
     {
       id: 'slide-4',
-      badge: 'PROCESS FILTRATION • CLASS 125 – 1500',
-      title: 'Industrial Pipeline Strainers & Bag Filters',
-      subtitle: 'Streamlined low-pressure-drop Y-Type, T-Type, Simplex/Duplex Basket Strainers, Temporary Cone Strainers, and Multi-Bag Filter Housings.',
-      ctaPrimaryText: 'View Filtration Range (5)',
-      ctaPrimaryLink: 'products.html?category=filtration',
-      ctaSecondaryText: 'Size Your Flow (Cv)',
-      ctaSecondaryLink: 'engineering-lab.html#sizing-lab',
-      schematicType: 'strainer',
-      heroImage: 'assets/images/products/strainer-duplex.png',
-      heroImageAlt: 'DS Industries Duplex Basket Strainer Assembly',
-      divisionTheme: 'filtration',
+      badge: 'EN 853 1SN–4SH • SAE 100R13/R15 • SS 1/4"–12"',
+      title: 'High-Pressure Hydraulic & SS Corrugated Hoses',
+      subtitle: 'Four-spiral high tensile hydraulic hose assemblies (-40°C to +100°C) and single/double braided SS 304/316 annular corrugated hoses for extreme service.',
+      ctaPrimaryText: 'View Hose Assemblies (2)',
+      ctaPrimaryLink: 'products.html?category=hoses',
+      ctaSecondaryText: 'Request Hydrotest RFQ',
+      ctaSecondaryLink: 'contact.html',
+      schematicType: 'hose',
+      heroImage: 'assets/images/products/hose-corrugated.png',
+      heroImageAlt: 'Jasvi Industries Stainless Steel Corrugated Flexible Hose',
+      divisionTheme: 'hoses',
       stats: [
-        { label: 'Open Area', value: '100% – 300%' },
-        { label: 'Construction', value: 'CS • SS 304 • SS 316' },
-        { label: 'Accessories', value: 'DP Gauges & Spares' }
+        { label: 'SS Corrugated', value: '1/4" – 12" NB' },
+        { label: 'Hydraulic Specs', value: 'EN 853 / SAE R15' },
+        { label: 'Options', value: 'PTFE & O2 Cleaned' }
       ]
     }
   ]
 };
 
 const CATEGORY_THEMES = {
-  cast: {
-    name: 'Cast Industrial Valves',
-    stageBg: 'bg-gradient-to-br from-teal-50/90 via-cyan-50/50 to-slate-50',
-    stageBorder: 'border-teal-200/80 hover:border-teal-400',
-    badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
-    accentText: 'text-teal-700',
-    pillBg: 'bg-teal-600/10 text-teal-800 border-teal-200',
-    dotColor: 'bg-teal-600'
-  },
-  check: {
-    name: 'Check (Non-Return)',
-    stageBg: 'bg-gradient-to-br from-sky-50/90 via-indigo-50/40 to-slate-50',
-    stageBorder: 'border-sky-200/80 hover:border-sky-400',
-    badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
-    accentText: 'text-sky-700',
-    pillBg: 'bg-sky-600/10 text-sky-800 border-sky-200',
-    dotColor: 'bg-sky-600'
-  },
-  slurry: {
-    name: 'Slurry & Pulp Valves',
-    stageBg: 'bg-gradient-to-br from-blue-50/90 via-indigo-50/55 to-slate-50',
+  valves: {
+    name: 'Industrial Valves',
+    stageBg: 'bg-gradient-to-br from-blue-50/90 via-indigo-50/45 to-slate-50',
     stageBorder: 'border-blue-200/80 hover:border-blue-400',
-    badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
-    accentText: 'text-blue-700',
-    pillBg: 'bg-blue-600/10 text-blue-800 border-blue-200',
+    badgeClass: 'bg-blue-50 text-blue-900 border-blue-200',
+    accentText: 'text-blue-800',
+    pillBg: 'bg-blue-600/10 text-blue-900 border-blue-200',
+    dotColor: 'bg-blue-700'
+  },
+  flanges: {
+    name: 'Flanges',
+    stageBg: 'bg-gradient-to-br from-indigo-50/90 via-blue-50/45 to-slate-50',
+    stageBorder: 'border-indigo-200/80 hover:border-indigo-400',
+    badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+    accentText: 'text-indigo-800',
+    pillBg: 'bg-indigo-600/10 text-indigo-900 border-indigo-200',
+    dotColor: 'bg-indigo-700'
+  },
+  fasteners: {
+    name: 'Fasteners',
+    stageBg: 'bg-gradient-to-br from-sky-50/90 via-blue-50/45 to-slate-50',
+    stageBorder: 'border-sky-200/80 hover:border-sky-400',
+    badgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+    accentText: 'text-sky-800',
+    pillBg: 'bg-sky-600/10 text-sky-900 border-sky-200',
+    dotColor: 'bg-sky-700'
+  },
+  gaskets: {
+    name: 'Gaskets',
+    stageBg: 'bg-gradient-to-br from-cyan-50/85 via-blue-50/40 to-slate-50',
+    stageBorder: 'border-cyan-200/80 hover:border-blue-400',
+    badgeClass: 'bg-cyan-50 text-blue-900 border-blue-200',
+    accentText: 'text-blue-800',
+    pillBg: 'bg-blue-600/10 text-blue-900 border-blue-200',
     dotColor: 'bg-blue-600'
   },
-  forged: {
-    name: 'Forged High-Pressure',
-    stageBg: 'bg-gradient-to-br from-amber-50/85 via-orange-50/40 to-slate-50',
-    stageBorder: 'border-amber-200/80 hover:border-amber-400',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
-    accentText: 'text-amber-700',
-    pillBg: 'bg-amber-600/10 text-amber-900 border-amber-200',
-    dotColor: 'bg-amber-600'
-  },
-  filtration: {
-    name: 'Strainers & Filtration',
-    stageBg: 'bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-slate-50',
-    stageBorder: 'border-emerald-200/80 hover:border-emerald-400',
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    accentText: 'text-emerald-700',
-    pillBg: 'bg-emerald-600/10 text-emerald-800 border-emerald-200',
-    dotColor: 'bg-emerald-600'
+  hoses: {
+    name: 'Hose Pipes',
+    stageBg: 'bg-gradient-to-br from-slate-100/90 via-blue-50/50 to-slate-50',
+    stageBorder: 'border-blue-200/80 hover:border-blue-400',
+    badgeClass: 'bg-slate-100 text-blue-900 border-blue-200',
+    accentText: 'text-blue-800',
+    pillBg: 'bg-blue-700/10 text-blue-900 border-blue-200',
+    dotColor: 'bg-blue-800'
   }
 };
 
 function getCategoryTheme(category) {
-  return CATEGORY_THEMES[category] || CATEGORY_THEMES.cast;
+  return CATEGORY_THEMES[category] || CATEGORY_THEMES.valves;
 }
 
 const CATALOG_DATA = {
   categories: [
-    { id: 'all', name: 'All Products (18)' },
-    { id: 'cast', name: 'Cast Industrial Valves (4)' },
-    { id: 'check', name: 'Check (Non-Return) Valves (3)' },
-    { id: 'slurry', name: 'Slurry & Pulp Valves (2)' },
-    { id: 'forged', name: 'Forged High-Pressure (4)' },
-    { id: 'filtration', name: 'Strainers & Bag Filters (5)' }
+    { id: 'all', name: 'All Products (11)' },
+    { id: 'valves', name: 'Industrial Valves (6)' },
+    { id: 'flanges', name: 'Flanges (1)' },
+    { id: 'fasteners', name: 'Fasteners (1)' },
+    { id: 'gaskets', name: 'Gaskets (1)' },
+    { id: 'hoses', name: 'Hose Pipes (2)' }
   ],
   products: [
     {
       id: 1,
       slug: 'ball-valves',
       name: 'Ball Valves',
-      subtitle: 'Bolted Side Piece Cast Carbon, Stainless or Alloy Steel',
-      category: 'cast',
+      subtitle: 'Cast Carbon, Stainless or Alloy Steel (ASME Class 150# – 2500#)',
+      category: 'valves',
       schematic: 'ball',
       image: 'assets/images/products/ball-valve-gear.png',
       images: [
-        { src: 'assets/images/products/ball-valve-gear.png', label: 'Gear Operated (Class 300#)' },
-        { src: 'assets/images/products/ball-valve-lever.png', label: 'Lever Operated Split Body' },
+        { src: 'assets/images/products/ball-valve-gear.png', label: 'Gear Operated Ball Valve' },
+        { src: 'assets/images/products/ball-valve-lever.png', label: 'Lever Operated Split Body Ball Valve' },
         { src: 'assets/images/products/ball-valve-pneumatic.png', label: 'Pneumatic Actuator Package' }
       ],
       cadImages: [],
-      sizeRange: '2" – 12" (DN 15 – DN 300)',
-      pressureClasses: ['150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF/FF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'API 6D • API 607 Fire Safe',
-      summary: '2 & 3-Piece Side Entry / Split Body Ball Valves featuring anti-static, blow-out proof stems, floating & trunnion ball designs, and fire-safe API 607 certification.',
+      sizeRange: 'NPS 2" – 24" (DN 50 – DN 600)',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#'],
+      materials: ['WCB', 'CF8', 'CF8M', 'Alloy Steel'],
+      endConnections: ['Threaded', 'RF Flanged', 'RTJ', 'Butt Weld'],
+      standardsBadge: 'API 6D / BS 5351 • API 607 Fire Safe',
+      summary: '2-Piece / 3-Piece Side Entry and Split Body Cast Carbon, Stainless, and Alloy Steel Ball Valves built for Refineries, Petrochemicals, Thermal Power Plants, and Process Industries.',
+      applications: 'Valves are designed for handling Liquid, Vapour, Air, Gas and Fluid in Refineries, Petrochemicals, Thermal Power Plants, Fertilizers, Chemical & Process Industries.',
       features: [
-        '2 & 3-Piece, Side Entry / Split Body, Fire Safe, Anti-static & Blow-out Proof Stem, Floating & Trunnion type Ball design',
-        'Ball configuration: Full bore or Reduced bore',
-        'End Connections: Flat Flanged, RF Flanged, RTJ & Butt Welding ends as per piping flexibility',
-        'Operation: Lever operated up to 6" size & Worm Gear box for above sizes (Pneumatic / Electric actuator ready)',
-        'Packing: Standard multiple V-teflon packing combined with live loading to maintain tight stem seal'
+        'Available in 2-Piece / 3-Piece Body, Side Entry / Split Body designs',
+        'Fire Safe construction to API 607 / API 6FA with antistatic & anti-blowout stem features',
+        'Available in Floating & Trunnion Mounted Ball designs with Soft & Metal-seated options',
+        'Full Port and Reduce Port configurations with multiple V-Teflon live-loaded packing',
+        'Actuation: Lever, Gear Box, Pneumatic, and Electric Actuator Operated',
+        'End Connections: Threaded, RF / RTJ Flanged, and Butt Weld Ends'
       ],
       standards: [
+        { item: 'Size & Rating Range', std: 'NPS 2" – 24" (DN 50 – 600) • ASME Class 150# – 2500#' },
         { item: 'Design Standard', std: 'API 6D / BS 5351' },
-        { item: 'Fire Safe Standard', std: 'API 607 / API 6FA' },
-        { item: 'Pressure-Temperature Rating', std: 'ASME B16.34' },
-        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10' },
         { item: 'Testing Standard', std: 'API 598 / BS 6755' },
-        { item: 'Flange Design', std: 'ASME B16.5' },
-        { item: 'Butt Welding Design', std: 'ASME B16.25' },
-        { item: 'Materials', std: 'ASTM' }
+        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10' },
+        { item: 'Flange Drilling', std: 'ASME B16.5' },
+        { item: 'Fire Safe Standard', std: 'API 607 / API 6FA' }
       ],
       bom: [
-        { part: 'Body & Side Piece', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Ball', wcb: 'WCB + ENP / CF8 / CF8M', cf8: 'CF8 / CF8M', cf8m: 'CF8M' },
-        { part: 'Stem', wcb: 'SS 410 / 17-4 PH / SS 304 / SS 316', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Seat Seal', wcb: 'PTFE / CFT / GFT / VITON', cf8: 'PTFE / CFT / GFT / VITON', cf8m: 'PTFE / CFT / GFT / VITON' },
-        { part: 'Gasket', wcb: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND', cf8: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND', cf8m: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND' },
-        { part: 'Packing Flanged', wcb: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND', cf8: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND', cf8m: 'PTFE / CFT / GFT / VITON / SPIRAL WOUND' },
-        { part: 'Trunnion MOC', wcb: 'AISI 410 / SS 304 / SS 316', cf8: 'SS 304 / SS 316', cf8m: 'SS 316' },
-        { part: 'Body/Side Piece Nut', wcb: 'GR. 2H', cf8: 'GR. 8', cf8m: 'GR. 8M' },
-        { part: 'Body/Side Piece Stud', wcb: 'GR. B7', cf8: 'GR. B8', cf8m: 'B8M' },
-        { part: 'Lever', wcb: 'SS', cf8: 'SS', cf8m: 'SS' },
-        { part: 'Name Plate', wcb: 'STAINLESS STEEL / ALUMINIUM', cf8: 'STAINLESS STEEL / ALUMINIUM', cf8m: 'STAINLESS STEEL / ALUMINIUM' }
+        { part: 'Body & Side Piece', wcb: 'ASTM A216 WCB / A105', cf8: 'CF8 / F304', cf8m: 'CF8M / F316 / Alloy Steel' },
+        { part: 'Ball', wcb: 'WCB + ENP / SS 304 / SS 316', cf8: 'SS 304 / CF8', cf8m: 'SS 316 / CF8M' },
+        { part: 'Stem', wcb: 'AISI 410 / 17-4 PH', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Seat Seal', wcb: 'PTFE / RPTFE / CFT / Metal Seated', cf8: 'PTFE / RPTFE / Metal', cf8m: 'PTFE / RPTFE / PEEK / Metal' },
+        { part: 'Body Gasket & Packing', wcb: 'Spiral Wound / Graphite / PTFE', cf8: 'PTFE / Graphite', cf8m: 'PTFE / Graphite' },
+        { part: 'Stud & Nut', wcb: 'ASTM A193 B7 / A194 2H', cf8: 'B8 / Gr. 8', cf8m: 'B8M / Gr. 8M' }
       ],
       dimensions: {
         'ASME Class 150#': {
           headers: ['DN (mm)', 'F to F', 'Flange Dia', 'RFD', 'THK', 'PCD', 'Hole Dia', 'No. of Holes'],
           rows: [
-            ['15', '108', '90', '35', '9.6', '60.30', '15.9', '4'],
-            ['20', '117', '100', '43', '11.2', '69.9', '15.9', '4'],
-            ['25', '127', '110', '51', '12.7', '79.4', '15.9', '4'],
-            ['32', '140', '115', '64', '14.3', '88.9', '15.9', '4'],
-            ['40', '165', '125', '73', '15.9', '98.4', '15.9', '4'],
             ['50', '178', '150', '92', '17.5', '120.7', '19.05', '4'],
             ['65', '190', '180', '105', '20.7', '139.7', '19.05', '4'],
             ['80', '203', '190', '127', '22.3', '152.4', '19.05', '4'],
@@ -232,15 +230,10 @@ const CATALOG_DATA = {
         'ASME Class 300#': {
           headers: ['DN (mm)', 'F to F', 'Flange Dia', 'RFD', 'THK', 'PCD', 'Hole Dia', 'No. of Holes'],
           rows: [
-            ['15', '140', '95', '35', '12.7', '66.7', '15.9', '4'],
-            ['20', '152', '115', '43', '14.3', '82.6', '19.05', '4'],
-            ['25', '165', '125', '51', '15.9', '88.9', '19.05', '4'],
-            ['32', '178', '135', '64', '17.5', '98.4', '19.05', '4'],
-            ['40', '190', '155', '73', '19.1', '114.3', '22.22', '4'],
             ['50', '216', '165', '92', '20.7', '127.0', '19.05', '8'],
             ['65', '241', '190', '105', '23.9', '149.2', '22.22', '8'],
-            ['80', '282', '210', '127', '27', '168.3', '22.22', '8'],
-            ['100', '305', '255', '157', '30.2', '200', '22.22', '8'],
+            ['80', '282', '210', '127', '27.0', '168.3', '22.22', '8'],
+            ['100', '305', '255', '157', '30.2', '200.0', '22.22', '8'],
             ['150', '403', '320', '216', '35.0', '269.9', '22.22', '12'],
             ['200', '502', '380', '270', '39.7', '330.2', '25.4', '12'],
             ['250', '568', '445', '324', '46.1', '387.4', '28.57', '12'],
@@ -250,11 +243,6 @@ const CATALOG_DATA = {
         'ASME Class 600#': {
           headers: ['DN (mm)', 'F to F', 'Flange Dia', 'RFD', 'THK', 'PCD', 'Hole Dia', 'No. of Holes'],
           rows: [
-            ['15', '165', '95', '35', '14.3', '66.7', '15.9', '4'],
-            ['20', '190', '115', '43', '15.9', '82.6', '19.05', '4'],
-            ['25', '216', '125', '51', '17.5', '88.9', '19.05', '4'],
-            ['32', '229', '135', '64', '20.7', '98.4', '19.05', '4'],
-            ['40', '241', '155', '73', '22.3', '114.3', '22.22', '4'],
             ['50', '292', '165', '92', '25.4', '127.0', '19.05', '8'],
             ['65', '330', '190', '105', '28.6', '149.2', '22.22', '8'],
             ['80', '356', '210', '127', '31.8', '168.3', '22.22', '8'],
@@ -271,63 +259,45 @@ const CATALOG_DATA = {
       id: 2,
       slug: 'gate-valves',
       name: 'Gate Valves',
-      subtitle: 'Bolted Bonnet Cast Carbon, Stainless or Alloy Steel',
-      category: 'cast',
+      subtitle: 'Cast Carbon, Stainless or Alloy Steel (ASME Class 150# – 2500#)',
+      category: 'valves',
       schematic: 'gate',
       image: 'assets/images/products/gate-valve-600.png',
       images: [
-        { src: 'assets/images/products/gate-valve-600.png', label: '12" Class 600# WCB Gate Valve' },
-        { src: 'assets/images/products/gate-valve-150.png', label: '6" Class 150# WCB Gate Valve' }
+        { src: 'assets/images/products/gate-valve-600.png', label: 'Class 600# Bolted Bonnet Gate Valve' },
+        { src: 'assets/images/products/gate-valve-150.png', label: 'Class 150# OS&Y Gate Valve' }
       ],
       cadImages: [
         { src: 'assets/images/products/gate-valve-cad.png', label: 'Bolted Bonnet Gate Valve CAD Drawing' }
       ],
-      sizeRange: '2" – 24" (DN 50 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'API 600 • ISO 10434',
-      summary: 'Heavy-duty Bolted Bonnet OS&Y Gate Valves with flexible mirror-lapped wedge, non-rotating precision acme stem, and CoCr alloy hard-faced seats up to 850°F (454°C).',
+      sizeRange: 'NPS 2" – 24" (DN 50 – DN 600)',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#'],
+      materials: ['WCB', 'CF8', 'CF8M', 'Alloy Steel'],
+      endConnections: ['Threaded', 'RF Flanged', 'RTJ', 'Butt Weld'],
+      standardsBadge: 'API 600 / ISO 17292 • API 598',
+      summary: 'OS&Y Bolted Bonnet Flexible & Solid Wedge Rising-Stem Gate Valves engineered for full-bore pipeline isolation across Refineries, Petrochemicals, and Thermal Power Plants.',
+      applications: 'Ideal for Liquid, Vapour, Gas, Steam and Hydrocarbon lines in Refineries, Petrochemicals, Thermal Power Plants & Process Industries.',
       features: [
-        'Trims: 13% Cr stem-wedge in CA15 or 13Cr faced, and CoCr alloy faced seat (API Trim 8) suitable up to 850°F (454°C)',
-        'Flexible wedge with centre stem-wedge contact in solid CA15 or hard-faced with 13Cr, SS 316, Monel or CoCr alloy; ground and lapped to mirror finish',
-        'Non-rotating stem with precision acme threads and burnished finish; double acme for faster operation',
-        'Body and bonnet joint accurately machined; spiral wound gasket with different material grades',
-        'One-piece bonnet up to NPS 12 (DN 300) for better alignment and fewer parts',
-        'Flanges finish 125–250 AARH (Classes 150–300: 2mm raised face; Classes 600-up: 7mm raised face)',
-        'RTJ available on client requirement; rotating stem nut is austenitic ductile iron Gr. D-2C renewable inline'
+        'OS&Y Bolted Bonnet construction with Flexible & Solid Wedge options and Rising Stem',
+        'Renewable body & back seat rings with precision lapped seating surfaces',
+        'Actuation: Hand-Wheel operated up to 10" and Gear Box for above sizes (Actuator options available)',
+        'End Connections: Threaded, RF / RTJ Flanged, and Butt Weld Ends',
+        'Optional Features: Bypass arrangement, Stellited Seat, and Locking Arrangement'
       ],
       standards: [
-        { item: 'Wall thickness and general design <= NPS 24', std: 'API 600, ISO 10434' },
-        { item: 'Wall thickness and general design > NPS 24', std: 'ASME B16.34' },
-        { item: 'Pressure-temperature rating', std: 'ASME B16.34' },
-        { item: 'Face-to-face dimensions (BW & Flanged)', std: 'ASME B16.10' },
+        { item: 'Size & Rating Range', std: 'NPS 2" – 24" (DN 50 – 600) • ASME Class 150# – 2500#' },
+        { item: 'Design Standard', std: 'API 600 / ISO 17292' },
         { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Flange design', std: 'ASME B16.5' },
-        { item: 'Butt welding design', std: 'ASME B16.25' },
-        { item: 'Materials', std: 'ASTM' }
+        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10' },
+        { item: 'Flange Drilling', std: 'ASME B16.5' }
       ],
       bom: [
-        { part: 'Body', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Bonnet', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Stem', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Body & Bonnet', wcb: 'WCB / Alloy Steel', cf8: 'CF8', cf8m: 'CF8M' },
         { part: 'Wedge', wcb: 'CA15 or 13Cr faced', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Seat', wcb: '13% Cr. Or Steel', cf8: 'CoCr Alloy Faced', cf8m: 'CoCr Alloy Faced' },
-        { part: 'Packing Flanged', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Gland Bushing', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Packing Ring', wcb: 'Graphite', cf8: 'Graphite', cf8m: 'Graphite' },
-        { part: 'Gland Stud', wcb: 'Gr. B7', cf8: 'Gr. B8', cf8m: 'B8M' },
-        { part: 'Gland Nut', wcb: 'Gr. 2H', cf8: 'Gr. 8', cf8m: 'Gr. 8M' },
-        { part: 'Body/Bonnet Nut', wcb: 'Gr. 2H', cf8: 'Gr. 8', cf8m: 'Gr. 8M' },
-        { part: 'Body/Bonnet Stud', wcb: 'Gr. B7', cf8: 'Gr. B8', cf8m: 'B8M' },
-        { part: 'Back Seat', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Gasket', wcb: '150#: Corrugated Steel/Graphite | 300–1500#: Spiral Wound SS/Graphite', cf8: 'Spiral Wound SS/Graphite', cf8m: 'Spiral Wound SS/Graphite' },
-        { part: 'Key', wcb: 'Carbon Steel', cf8: 'Carbon Steel', cf8m: 'Carbon Steel' },
-        { part: 'Yoke Bushing', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Handwheel Nut', wcb: 'Malleable Iron Or Steel', cf8: 'Malleable Iron Or Steel', cf8m: 'Malleable Iron Or Steel' },
-        { part: 'Handwheel', wcb: 'Malleable Iron Or Ductile Iron', cf8: 'Malleable Iron Or Ductile Iron', cf8m: 'Malleable Iron Or Ductile Iron' },
-        { part: 'Name Plate', wcb: 'Stainless Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Stem Nut', wcb: 'A 439 Austenitic Ductile Iron Gr. D-2c', cf8: 'A 439 Austenitic Ductile Iron Gr. D-2c', cf8m: 'A 439 Austenitic Ductile Iron Gr. D-2c' }
+        { part: 'Seat Ring', wcb: '13% Cr / Stellite Faced', cf8: 'CoCr Alloy Faced', cf8m: 'CoCr Alloy Faced' },
+        { part: 'Stem', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Bonnet Gasket & Packing', wcb: 'Spiral Wound / Graphite', cf8: 'Spiral Wound / Graphite', cf8m: 'Spiral Wound / Graphite' },
+        { part: 'Bolting', wcb: 'Gr. B7 / Gr. 2H', cf8: 'Gr. B8 / Gr. 8', cf8m: 'B8M / Gr. 8M' }
       ],
       dimensions: {
         'ANSI 150# Class': {
@@ -372,61 +342,43 @@ const CATALOG_DATA = {
       id: 3,
       slug: 'globe-valves',
       name: 'Globe Valves',
-      subtitle: 'Bolted Bonnet Cast Carbon, Stainless or Alloy Steel',
-      category: 'cast',
+      subtitle: 'Cast Carbon, Stainless or Alloy Steel (ASME Class 150# – 2500#)',
+      category: 'valves',
       schematic: 'globe',
       image: 'assets/images/products/globe-valve-150.png',
       images: [
-        { src: 'assets/images/products/globe-valve-150.png', label: '4" Class 150# WCB Globe Valve' }
+        { src: 'assets/images/products/globe-valve-150.png', label: 'Bolted Bonnet Cast Steel Globe Valve' }
       ],
       cadImages: [
         { src: 'assets/images/products/globe-valve-cad.png', label: 'Bolted Bonnet Globe Valve CAD Drawing' }
       ],
-      sizeRange: '2" – 24" (DN 50 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'BS 1873 • ASME B16.34',
-      summary: 'Precision throttling and isolation Globe Valves with tapered hard-faced plug/disc, one-piece bolted bonnet, and burnished non-rotating acme stem up to 850°F (454°C).',
+      sizeRange: 'NPS 2" – 16" (DN 50 – DN 400)',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#'],
+      materials: ['WCB', 'CF8', 'CF8M', 'Alloy Steel'],
+      endConnections: ['Threaded', 'RF Flanged', 'RTJ', 'Butt Weld'],
+      standardsBadge: 'API 600 / BS 1873 • API 598',
+      summary: 'OS&Y Bolted Bonnet Rising-Stem Globe Valves with Linear, Parabolic, or Equal-Percentage Regulating Discs for accurate steam and process throttling.',
+      applications: 'Precision throttling and flow control across Steam, Oil, Gas, Thermal Power Plants & Chemical Process Piping.',
       features: [
-        'Trims: 13% Cr Stem, 13Cr faced Plug and CoCr alloy faced Seat (API Trim 8) suitable up to 850°F (454°C)',
-        'Body and Bonnet casting are precision machined; one-piece bonnet for better alignment and fewer parts',
-        'Tapered Disc accurately mates hard-faced seat (13% Cr, CoCr alloy, SS 316 or Monel), ground and lapped with seat',
-        'Flanges finish 125–250 AARH (Classes 150–300: 2mm raised face; Classes 600-up: 7mm raised face)',
-        'Non-rotating stem with precision acme threads and burnished finish; double acme for faster operation',
-        'RTJ available on client requirement; spiral wound body-bonnet joint; renewable Gr. D-2C stem nut'
+        'OS&Y Bolted Bonnet & Rising Stem design with renewable body and back seat',
+        'Linear / Parabolic / Equal Percentage Regulating Disc & Guided Disc options',
+        'Hand-Wheel operated up to 10" and Gear Box for above sizes (Actuator options available)',
+        'End Connections: Threaded, RF / RTJ Flanged & Butt Weld Ends',
+        'Optional: Bypass arrangement, Stellited Seat & Locking Arrangement'
       ],
       standards: [
-        { item: 'Wall thickness and general design <= NPS 24', std: 'API 600, BS 1873' },
-        { item: 'Wall thickness and general design > NPS 24', std: 'ASME B16.34' },
-        { item: 'Pressure-temperature rating', std: 'ASME B16.34' },
-        { item: 'Face-to-face dimensions (BW & Flanged)', std: 'ASME B16.10' },
+        { item: 'Size & Rating Range', std: 'NPS 2" – 16" (DN 50 – 400) • ASME Class 150# – 2500#' },
+        { item: 'Design Standard', std: 'API 600 / BS 1873' },
         { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Flange design', std: 'ASME B16.5' },
-        { item: 'Butt welding design', std: 'ASME B16.25' },
-        { item: 'Materials', std: 'ASTM' }
+        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10' },
+        { item: 'Flange Drilling', std: 'ASME B16.5' }
       ],
       bom: [
-        { part: 'Body', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Bonnet', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Body & Bonnet', wcb: 'WCB / Alloy Steel', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Plug / Regulating Disc', wcb: 'CA15 or 13Cr Faced', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Seat', wcb: '13% Cr / Stellite Faced', cf8: 'CoCr Alloy Faced', cf8m: 'CoCr Alloy Faced' },
         { part: 'Stem', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Plug', wcb: 'CA15 OR 13Cr Faced', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Seat', wcb: '13% Cr. OR STL.', cf8: 'CoCr Alloy Faced', cf8m: 'CoCr Alloy Faced' },
-        { part: 'Packing Flanged', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Gland Bushing', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Packing Ring', wcb: 'Graphite', cf8: 'Graphite', cf8m: 'Graphite' },
-        { part: 'Gland Stud', wcb: 'GR. B7', cf8: 'GR. B8', cf8m: 'B8M' },
-        { part: 'Gland Nut', wcb: 'GR. 2H', cf8: 'GR. 8', cf8m: 'GR. 8M' },
-        { part: 'Body/Bonnet Nut', wcb: 'GR. 2H', cf8: 'GR. 8', cf8m: 'GR. 8M' },
-        { part: 'Body/Bonnet Stud', wcb: 'GR. B7', cf8: 'GR. B8', cf8m: 'B8M' },
-        { part: 'Back Seat', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Gasket', wcb: '150#: Corrugated Steel/Graphite | 300–1500#: Spiral Wound SS/Graphite', cf8: 'Spiral Wound SS/Graphite', cf8m: 'Spiral Wound SS/Graphite' },
-        { part: 'Hinge Pin', wcb: 'AISI 410', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Yoke Bushing', wcb: 'Carbon Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' },
-        { part: 'Stem Nut', wcb: 'A 439 Austenitic Ductile Iron Gr. D-2c', cf8: 'A 439 Austenitic Ductile Iron Gr. D-2c', cf8m: 'A 439 Austenitic Ductile Iron Gr. D-2c' },
-        { part: 'Handwheel Nut', wcb: 'Malleable Iron Or Steel', cf8: 'Malleable Iron Or Steel', cf8m: 'Malleable Iron Or Steel' },
-        { part: 'Handwheel', wcb: 'Malleable Iron Or Ductile Iron', cf8: 'Malleable Iron Or Ductile Iron', cf8m: 'Malleable Iron Or Ductile Iron' },
-        { part: 'Name Plate', wcb: 'Stainless Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' }
+        { part: 'Gasket & Packing', wcb: 'Spiral Wound / Graphite', cf8: 'Spiral Wound / Graphite', cf8m: 'Spiral Wound / Graphite' }
       ],
       dimensions: {
         'ANSI 150# Class': {
@@ -441,10 +393,7 @@ const CATALOG_DATA = {
             ['10"', '622', '405', '30.2', '324', '362', '25.4', '12'],
             ['12"', '699', '485', '31.8', '381', '431.8', '25.4', '12'],
             ['14"', '787', '535', '33.4', '413', '476.3', '28.58', '12'],
-            ['16"', '914', '595', '35', '470', '539.8', '28.58', '16'],
-            ['18"', '978', '635', '38.1', '533', '577.9', '31.75', '16'],
-            ['20"', '978', '700', '41.3', '584', '635', '31.75', '20'],
-            ['24"', '1295', '815', '46.1', '692', '749.3', '34.93', '20']
+            ['16"', '914', '595', '35', '470', '539.8', '28.58', '16']
           ]
         },
         'ANSI 300# Class': {
@@ -457,64 +406,52 @@ const CATALOG_DATA = {
             ['6"', '444.5', '320', '35', '216', '269.9', '22.22', '12'],
             ['8"', '558.8', '380', '39.7', '270', '330.2', '25.4', '12'],
             ['10"', '622.3', '445', '46.1', '324', '387.4', '28.57', '16'],
-            ['12"', '711.2', '520', '49.3', '381', '450.8', '31.75', '16'],
-            ['14"', '-', '585', '52.4', '413', '514.4', '31.75', '20'],
-            ['16"', '-', '650', '55.6', '470', '571.5', '34.93', '20'],
-            ['18"', '-', '710', '58.8', '533', '628.6', '34.93', '24'],
-            ['20"', '-', '775', '62', '584', '685.8', '34.93', '24'],
-            ['24"', '-', '915', '68.3', '692', '812.8', '41.28', '24']
+            ['12"', '711.2', '520', '49.3', '381', '450.8', '31.75', '16']
           ]
         }
       }
     },
     {
       id: 4,
-      slug: 'swing-check-valves',
-      name: 'Swing Check Valves',
-      subtitle: 'Bolted Cover Non-Return Valves (Cast Carbon, SS or Alloy Steel)',
-      category: 'check',
+      slug: 'check-valves',
+      name: 'Check Valves',
+      subtitle: 'Swing Type & Lift Type (ASME Class 150# – 2500#)',
+      category: 'valves',
       schematic: 'swing-check',
       image: 'assets/images/products/swing-check-300.png',
       images: [
-        { src: 'assets/images/products/swing-check-300.png', label: '4" Class 300# WCB Swing Check' }
+        { src: 'assets/images/products/swing-check-300.png', label: 'Class 300# Swing Type Check Valve' },
+        { src: 'assets/images/products/forged-check-sw.png', label: 'Lift Type Check Valve' }
       ],
       cadImages: [
-        { src: 'assets/images/products/swing-check-cad.png', label: 'Swing Check Valve CAD Drawing' }
+        { src: 'assets/images/products/swing-check-cad.png', label: 'Check Valve Cross-Section CAD Drawing' }
       ],
-      sizeRange: '2" – 24" (DN 50 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'API 600 • BS 1868 • API 598',
-      summary: 'Full-flow Swing Check Non-Return Valves with top-entry bolted cover, one-piece shock-resistant disc assembly, and ground/lapped CoCr alloy seats.',
+      sizeRange: 'NPS 2" – 16" (DN 50 – DN 400)',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#'],
+      materials: ['WCB', 'CF8', 'CF8M', 'Alloy Steel'],
+      endConnections: ['Threaded', 'RF Flanged', 'RTJ', 'Butt Weld'],
+      standardsBadge: 'API 6D / BS 1868 • API 598',
+      summary: 'High-integrity Cast Carbon, Stainless, and Alloy Steel Check Valves offered in Swing Type and Lift Type configurations with internal and through-body hinge pin architecture.',
+      applications: 'Non-return backflow protection in Refineries, Oil & Gas pipelines, Boiler Feed lines, and Thermal Power Plants.',
       features: [
-        'Trims: 13% Cr Hinge Pin, 13Cr faced Disc and CoCr alloy faced Seat (API Trim 8) suitable up to 850°F (454°C)',
-        'Body and Cover casting are precision machined',
-        'Disc Assembly: Non-rotating disc fastened securely to disc hanger with lock nut & cotter pin; all parts accessible from top for easy servicing',
-        'Flanges finish 125–250 AARH (Classes 150–300: 2mm raised face; Classes 600-up: 7mm raised face)',
-        'One-piece disc construction to withstand severe shock of check valve service; hard-faced with 13% Cr, CoCr alloy, SS 316 or Monel',
-        'RTJ available on client requirement; spiral wound body-bonnet joint'
+        'Available in Swing Type and Lift Type Non-Return designs',
+        'Internal and Through-Body Hinge Pin Design options for simplified maintenance',
+        'Threaded, RF / RTJ Flanged, and Butt Weld end connections',
+        'Precision ground and lapped seating rings for rapid tight shutoff'
       ],
       standards: [
-        { item: 'Wall thickness and general design <= NPS 24', std: 'API 600, BS 1873' },
-        { item: 'Wall thickness and general design > NPS 24', std: 'ASME B16.34' },
-        { item: 'Pressure-temperature rating', std: 'ASME B16.34' },
-        { item: 'Face-to-face dimensions (BW & Flanged)', std: 'ASME B16.10' },
+        { item: 'Size & Rating Range', std: 'NPS 2" – 16" (DN 50 – 400) • ASME Class 150# – 2500#' },
+        { item: 'Design Standard', std: 'API 6D / BS 1868' },
         { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Flange design', std: 'ASME B16.5' },
-        { item: 'Butt welding design', std: 'ASME B16.25' },
-        { item: 'Materials', std: 'ASTM' }
+        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10' },
+        { item: 'Flange Drilling', std: 'ASME B16.5' }
       ],
       bom: [
-        { part: 'Body', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Cover', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Hinge Pin', wcb: 'SS 410', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Disc', wcb: 'CA15 OR 13Cr Faced WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Seat', wcb: '13% Cr. OR STL. Faced', cf8: 'CoCr Alloy Faced CF8', cf8m: 'CoCr Alloy Faced CF8M' },
-        { part: 'Gasket', wcb: '150#: Corrugated Steel/Graphite | 300–1500#: Spiral Wound SS/Graphite', cf8: 'Spiral Wound SS/Graphite', cf8m: 'Spiral Wound SS/Graphite' },
-        { part: 'Body/Cover Nut', wcb: 'GR. 2H', cf8: 'GR. 8', cf8m: 'GR. 8M' },
-        { part: 'Body/Cover Stud', wcb: 'GR. B7', cf8: 'GR. B8', cf8m: 'B8M' },
-        { part: 'Name Plate', wcb: 'Stainless Steel', cf8: 'Stainless Steel', cf8m: 'Stainless Steel' }
+        { part: 'Body & Bolted Cover', wcb: 'WCB / Alloy Steel', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Hinge Pin', wcb: 'SS 410 / SS 304', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Disc / Piston', wcb: 'CA15 or 13Cr Faced WCB', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Seat Ring', wcb: '13% Cr / Stellite Faced', cf8: 'CoCr Alloy Faced CF8', cf8m: 'CoCr Alloy Faced CF8M' },
+        { part: 'Gasket & Fasteners', wcb: 'Spiral Wound • Gr. B7/2H', cf8: 'Spiral Wound • Gr. B8/8', cf8m: 'Spiral Wound • B8M/8M' }
       ],
       dimensions: {
         'ANSI 150# Class': {
@@ -529,10 +466,7 @@ const CATALOG_DATA = {
             ['10"', '622', '405', '30.2', '324', '362', '25.4', '12'],
             ['12"', '699', '485', '31.8', '381', '431.8', '25.4', '12'],
             ['14"', '787', '535', '33.4', '413', '476.3', '28.58', '12'],
-            ['16"', '914', '595', '35', '470', '539.8', '28.58', '16'],
-            ['18"', '978', '635', '38.1', '533', '577.9', '31.75', '16'],
-            ['20"', '978', '700', '41.3', '584', '635', '31.75', '20'],
-            ['24"', '1295', '815', '46.1', '692', '749.3', '34.93', '20']
+            ['16"', '914', '595', '35', '470', '539.8', '28.58', '16']
           ]
         },
         'ANSI 300# Class': {
@@ -545,235 +479,53 @@ const CATALOG_DATA = {
             ['6"', '444.5', '320', '35', '216', '269.9', '22.22', '12'],
             ['8"', '533.4', '380', '39.7', '270', '330.2', '25.4', '12'],
             ['10"', '622.3', '445', '46.1', '324', '387.4', '28.57', '16'],
-            ['12"', '711.2', '520', '49.3', '381', '450.8', '31.75', '16'],
-            ['14"', '838.2', '585', '52.4', '413', '514.4', '31.75', '20'],
-            ['16"', '863.6', '650', '55.6', '470', '571.5', '34.93', '20'],
-            ['18"', '977.9', '710', '58.8', '533', '628.6', '34.93', '24'],
-            ['20"', '1016', '775', '62', '584', '685.8', '34.93', '24'],
-            ['24"', '1346.2', '915', '68.3', '692', '812.8', '41.28', '24']
+            ['12"', '711.2', '520', '49.3', '381', '450.8', '31.75', '16']
           ]
         }
       }
     },
     {
       id: 5,
-      slug: 'dual-plate-check-valves',
-      name: 'Dual Plate Check Valves',
-      subtitle: 'Retainerless Wafer Non-Return Valves (Cast Carbon, SS or Alloy)',
-      category: 'check',
-      schematic: 'dual-plate',
-      image: 'assets/images/products/dual-plate-check.png',
-      images: [
-        { src: 'assets/images/products/dual-plate-check.png', label: 'DN150 CF8 Retainerless Dual Plate' }
-      ],
-      cadImages: [
-        { src: 'assets/images/products/dual-plate-check-cad.png', label: 'Dual Plate Check Wafer CAD Drawing' }
-      ],
-      sizeRange: '2" – 24" (DN 50 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Wafer (ASME B16.5)'],
-      standardsBadge: 'API 594 • API 609 Fire Safe',
-      summary: 'Compact, spring-assisted Retainerless Dual Plate Check Valves offering fast non-slam closure, minimal pressure drop, and compliance with API 594 face-to-face dimensions.',
-      features: [
-        'Retainerless body design is supplied as standard (zero external body penetrations)',
-        'API 594 Face-to-Face dimensions for compact wafer installation',
-        'To suit ANSI B16.5 flanges, NPS 2–24 (DN 50–600)',
-        'Spring-assisted dual closure plates prevent water hammer and reverse flow slam',
-        'Available with PTFE or Metal-to-Metal seating and Fire Safe API 609 compliance'
-      ],
-      standards: [
-        { item: 'Design Standard', std: 'API 594' },
-        { item: 'Wall thickness & general design', std: 'ASME B16.34' },
-        { item: 'Pressure-temperature rating', std: 'ASME B16.34' },
-        { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Fire Safe Design', std: 'API 609' },
-        { item: 'Flange design', std: 'ASME B16.5' },
-        { item: 'Materials', std: 'ASTM' }
-      ],
-      bom: [
-        { part: 'Body', wcb: 'WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Closure Plate', wcb: 'WCB / SS 304 / SS 316', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Seat Ring', wcb: 'PTFE / Metal To Metal', cf8: 'PTFE / Metal To Metal', cf8m: 'PTFE / Metal To Metal' },
-        { part: 'Spring', wcb: 'SS 202 / SS 304 / SS 316', cf8: 'SS 304 / SS 316', cf8m: 'SS 316' },
-        { part: 'Hinge Pin', wcb: 'AISI 410 / SS 304 / SS 316', cf8: 'SS 304 / SS 316', cf8m: 'SS 316' }
-      ],
-      dimensions: {
-        'ASME Class 150#': {
-          headers: ['DN (mm)', 'L', 'ø C', 'ø D'],
-          rows: [
-            ['50', '60', '60', '101'],
-            ['65', '67', '73', '120'],
-            ['80', '73', '89', '133'],
-            ['100', '73', '114', '171'],
-            ['125', '86', '141', '193'],
-            ['150', '98', '168', '218'],
-            ['200', '127', '219', '276'],
-            ['250', '146', '273', '336'],
-            ['300', '181', '324', '406'],
-            ['350', '184', '356', '447'],
-            ['400', '191', '406', '511'],
-            ['450', '203', '457', '546'],
-            ['500', '219', '508', '603'],
-            ['600', '222', '610', '714']
-          ]
-        },
-        'ASME Class 300#': {
-          headers: ['DN (mm)', 'L', 'ø C', 'ø D'],
-          rows: [
-            ['50', '60', '60', '107'],
-            ['65', '67', '73', '127'],
-            ['80', '73', '89', '145'],
-            ['100', '73', '114', '177'],
-            ['125', '86', '141', '212'],
-            ['150', '98', '168', '247'],
-            ['200', '127', '219', '304'],
-            ['250', '146', '273', '358'],
-            ['300', '181', '324', '419'],
-            ['350', '222', '356', '482'],
-            ['400', '232', '406', '536'],
-            ['450', '264', '457', '593'],
-            ['500', '292', '508', '650'],
-            ['600', '318', '610', '771']
-          ]
-        },
-        'ASME Class 600#': {
-          headers: ['DN (mm)', 'L', 'ø C', 'ø D'],
-          rows: [
-            ['50', '60', '60', '107'],
-            ['65', '67', '73', '127'],
-            ['80', '73', '89', '145'],
-            ['100', '79', '114', '190'],
-            ['125', '105', '141', '238'],
-            ['150', '137', '168', '263'],
-            ['200', '165', '219', '317'],
-            ['250', '213', '273', '396'],
-            ['300', '229', '324', '453'],
-            ['350', '273', '356', '488'],
-            ['400', '305', '406', '562'],
-            ['450', '362', '457', '609'],
-            ['500', '368', '508', '679'],
-            ['600', '-', '-', '-']
-          ]
-        }
-      }
-    },
-    {
-      id: 6,
-      slug: 'single-plate-check-valves',
-      name: 'Single Plate Check Valves',
-      subtitle: 'Ultra-Slim Wafer Swing Non-Return Valves (DN 32 – DN 600)',
-      category: 'check',
-      schematic: 'single-plate',
-      image: 'assets/images/products/single-plate-check.png',
-      images: [
-        { src: 'assets/images/products/single-plate-check.png', label: 'DN200 CF8 Single Plate Wafer Check' }
-      ],
-      cadImages: [
-        { src: 'assets/images/products/single-plate-check-cad.png', label: 'Single Plate Check CAD & Parts Drawing' }
-      ],
-      sizeRange: 'DN 32 – DN 600',
-      pressureClasses: ['PN 10', 'PN 16'],
-      materials: ['SS 304', 'SS 316'],
-      endConnections: ['Wafer (EN 1092-1)'],
-      standardsBadge: 'EN 1074-3 • EN 558-1 • EN 12266-1',
-      summary: 'Lightweight, space-saving Stainless Steel Single Plate Wafer Check Valves with lifting eye-bolt, large opening angle, and EPDM O-ring face seals.',
-      features: [
-        'Single plate check valve DN32–600 with working pressure PN10/16',
-        'Operating temperature: -10°C to +80°C; suitable for water, sewage and neutral liquids',
-        'Available with or without spring-assisted closing design',
-        'Large angle of opening ensures low head loss and easy maintenance / long service life'
-      ],
-      standards: [
-        { item: 'Design', std: 'EN1074-3' },
-        { item: 'Flange', std: 'EN1092-1' },
-        { item: 'Face to face', std: 'EN558-1' },
-        { item: 'Test', std: 'EN12266-1' }
-      ],
-      bom: [
-        { part: '1. Body', wcb: 'SS304 (ASTM A276)', cf8: 'SS304 (ASTM A276)', cf8m: 'SS316 (ASTM A276)' },
-        { part: '2. O Ring', wcb: 'EPDM (EN681)', cf8: 'EPDM (EN681)', cf8m: 'EPDM (EN681)' },
-        { part: '3. Disc', wcb: 'SS316 (ASTM A276)', cf8: 'SS316 (ASTM A276)', cf8m: 'SS316 (ASTM A276)' },
-        { part: '4. O Ring', wcb: 'EPDM (EN681)', cf8: 'EPDM (EN681)', cf8m: 'EPDM (EN681)' },
-        { part: '5. Eye Bolt', wcb: 'SS304 (ASTM A276)', cf8: 'SS304 (ASTM A276)', cf8m: 'SS304 (ASTM A276)' },
-        { part: '6. Gasket', wcb: 'SS304 (ASTM A276)', cf8: 'SS304 (ASTM A276)', cf8m: 'SS304 (ASTM A276)' },
-        { part: '7. Screw', wcb: 'SS304 (ASTM A276)', cf8: 'SS304 (ASTM A276)', cf8m: 'SS304 (ASTM A276)' }
-      ],
-      dimensions: {
-        'PN 10 / PN 16 Wafer': {
-          headers: ['DN (mm)', 'A', 'B', 'C', 'D', 'E', 'F', 'G'],
-          rows: [
-            ['32', '85', '15', '18', '57', '20.5', '26', '2'],
-            ['40', '95', '16', '22', '69.4', '26', '28.5', '1.5'],
-            ['50', '109', '14', '32', '82.8', '38', '28.8', '3.2'],
-            ['65', '129', '14', '40', '106', '46', '31', '3.5'],
-            ['80', '144', '14', '54', '116', '56', '32.5', '3.5'],
-            ['100', '164', '18', '70', '143', '75', '31', '6'],
-            ['125', '195', '18', '92', '170', '96', '35.3', '7.5'],
-            ['150', '220', '20', '112', '194', '113', '35.5', '8'],
-            ['200', '275', '22', '154', '252', '151', '38.5', '11'],
-            ['250', '330', '26', '192', '308', '195', '41', '13'],
-            ['300', '380', '32', '227', '359', '229', '41', '20'],
-            ['350', '440', '38', '266', '411', '254', '55', '16'],
-            ['400', '491', '44', '310', '462', '291', '55.5', '19'],
-            ['450', '541', '52', '350', '515', '325', '61', '19'],
-            ['500', '596', '58', '400', '545', '545', '58', '545'],
-            ['600', '698', '62', '486', '655', '446', '60', '28']
-          ]
-        }
-      }
-    },
-    {
-      id: 7,
       slug: 'butterfly-valves',
       name: 'Butterfly Valves',
-      subtitle: 'High Performance Cast Carbon, Stainless or Alloy Steel',
-      category: 'cast',
+      subtitle: 'Wafer, Lug & Double Flanged (NPS 2" – 48", Class 150# – 600#)',
+      category: 'valves',
       schematic: 'butterfly',
       image: 'assets/images/products/butterfly-pneumatic.png',
       images: [
-        { src: 'assets/images/products/butterfly-pneumatic.png', label: 'Pneumatic Actuated Wafer Butterfly' },
-        { src: 'assets/images/products/butterfly-gear.png', label: 'Gear Operated Butterfly Valve' },
-        { src: 'assets/images/products/butterfly-lever.png', label: 'MESCO Notch Lever Butterfly' },
-        { src: 'assets/images/products/butterfly-wafer-lever.png', label: 'Flanged / Wafer Lever Series' },
-        { src: 'assets/images/products/butterfly-wafer-gear.png', label: 'Gear Box PN10 / PN16 Series' }
+        { src: 'assets/images/products/butterfly-pneumatic.png', label: 'Pneumatic Actuated Butterfly Valve' },
+        { src: 'assets/images/products/butterfly-wafer-lever.png', label: 'Lever Operated Wafer Butterfly Valve' },
+        { src: 'assets/images/products/butterfly-gear.png', label: 'Gear Operated Butterfly Valve' }
       ],
       cadImages: [
-        { src: 'assets/images/products/butterfly-cad-lever.png', label: 'Lever Operated Butterfly CAD Drawing' },
-        { src: 'assets/images/products/butterfly-cad-gear.png', label: 'Gear Operated Butterfly CAD Drawing' }
+        { src: 'assets/images/products/butterfly-cad-lever.png', label: 'Lever Operated Butterfly CAD Drawing' }
       ],
-      sizeRange: '1 1/2" – 28" (DN 40 – DN 700)',
-      pressureClasses: ['PN 10', 'PN 16', 'PN 25', '150#'],
-      materials: ['CI', 'WCB', 'CF8', 'CF8M'],
+      sizeRange: 'NPS 2" – 48" (DN 50 – DN 1200)',
+      pressureClasses: ['150#', '300#', '600#', 'PN 10', 'PN 16'],
+      materials: ['CI', 'WCB', 'CF8', 'CF8M', 'Alloy Steel'],
       endConnections: ['Wafer', 'Lugged', 'Double Flanged'],
-      standardsBadge: 'API 609 • BS 5155 • ISO 5211',
-      summary: 'Bi-directional 100% tight shutoff Butterfly Valves featuring universal multi-standard flange mounting, replaceable molded rubber/PTFE seats, and ISO 5211 actuator top pads.',
+      standardsBadge: 'API 609 / AWWA C 504 • API 598',
+      summary: 'Resilient Seated, Center Lined, and High-Performance Double & Triple Eccentric Disc Butterfly Valves engineered for bi-directional shutoff and throttling service.',
+      applications: 'Water Works, Hydrotest Loops, HVAC, Chemical, Power & Process Pipelines requiring compact high-capacity shutoff or throttling.',
       features: [
-        'Slim Seal, Wafer Type, Double Flanged Type, Double Eccentric & Triple Eccentric configurations',
-        '100% tight shut off in both flow directions with replaceable / molded rubber seat in various materials',
-        'Fully universal body design suitable for mounting between ANSI, BS, DIN, IS, JIS flanges',
-        'Notch disc & band lever ensures locking in 8 intermediate positions in addition to close and open',
-        'Face-to-face wafer short dimensions conform to BS 5155 / API 609 / IS 13095 / AWWA C 504',
-        'Available in Lever Operated, Gear Operated, Pneumatic and Electrical Actuator operated'
+        'Available in Wafer, Lug & Flanged configurations up to NPS 48" (DN 1200)',
+        'Center Lined Resilient Seat Bi-Directional Sealing plus Double & Triple Eccentric Disc Series',
+        '100% tight shutoff in both flow directions with replaceable / molded elastomer or PTFE seats',
+        'Both shutoff & throttling duty with Lever, Gear Box, Pneumatic, and Electric actuators'
       ],
       standards: [
-        { item: 'Design Standard', std: 'API 6D / BS 5351 / API 609 / BS 5155' },
-        { item: 'Fire Safe Standard', std: 'API 607 / API 6FA' },
-        { item: 'Pressure-temperature', std: 'ASME B16.34' },
-        { item: 'Face-to-face dimensions', std: 'ASME B16.10 / BS 5155 / AWWA C504' },
-        { item: 'Testing Standard', std: 'API 598 / BS 6755' },
-        { item: 'Flange design', std: 'ASME B16.5 / ISO 5211' },
-        { item: 'Materials', std: 'ASTM' }
+        { item: 'Size & Rating Range', std: 'NPS 2" – 48" (DN 50 – 1200) • ASME Class 150# – 600#' },
+        { item: 'Design Standard', std: 'API 609 / AWWA C 504' },
+        { item: 'Testing Standard', std: 'API 598' },
+        { item: 'Face-to-Face Dimensions', std: 'ASME B16.10 / API 609' },
+        { item: 'Flange Drilling', std: 'ASME B16.5' }
       ],
       bom: [
-        { part: 'Body', wcb: 'CI / WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: 'Disc', wcb: 'CI / WCB / CF8 / CF8M', cf8: 'CF8 / CF8M', cf8m: 'CF8M' },
-        { part: 'Stem', wcb: 'SS 410 / 17-4 PH / SS 304 / SS 316', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Lining', wcb: 'EPDM / NITRILE / VITON / PTFE / PFA', cf8: 'EPDM / NITRILE / VITON / PTFE / PFA', cf8m: 'EPDM / NITRILE / VITON / PTFE / PFA' },
-        { part: 'Stem Packing', wcb: 'NBR / VITON / PTFE', cf8: 'NBR / VITON / PTFE', cf8m: 'NBR / VITON / PTFE' },
-        { part: 'Lever', wcb: 'IC CASTED, IN ALL MOC', cf8: 'IC CASTED, IN ALL MOC', cf8m: 'IC CASTED, IN ALL MOC' },
-        { part: 'Stud - Nut', wcb: 'GR. B7 / 2H', cf8: 'GR. 8', cf8m: 'GR. 8M' },
-        { part: 'Name Plate', wcb: 'Stainless Steel / Aluminium', cf8: 'Stainless Steel / Aluminium', cf8m: 'Stainless Steel / Aluminium' }
+        { part: 'Body', wcb: 'CI / WCB / Alloy Steel', cf8: 'CF8', cf8m: 'CF8M' },
+        { part: 'Disc', wcb: 'DI / WCB / CF8 / CF8M', cf8: 'CF8 / CF8M', cf8m: 'CF8M' },
+        { part: 'Stem', wcb: 'SS 410 / 17-4 PH / SS 304', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Lining / Seat', wcb: 'EPDM / Nitrile / Viton / PTFE', cf8: 'EPDM / PTFE', cf8m: 'PTFE / Metal Seat' },
+        { part: 'Actuation', wcb: 'Lever / Worm Gear / Actuator', cf8: 'Lever / Gear / Actuator', cf8m: 'Lever / Gear / Actuator' }
       ],
       dimensions: {
         'Lever / Standard PN 10 / PN 16': {
@@ -783,25 +535,21 @@ const CATALOG_DATA = {
             ['65', '46', '111', '68', '48', '65', '185', '15'],
             ['80', '46', '124', '75', '67', '65', '230', '15'],
             ['100', '52', '140', '89', '88', '65', '230', '15'],
-            ['125', '56', '158', '105', '114', '65', '230', '15'],
             ['150', '56', '180', '120', '142', '65', '265', '15'],
             ['200', '60', '230', '156', '194', '75', '325', '15'],
-            ['250', '68', '566', '196', '243', '75', '385', '18'],
+            ['250', '68', '266', '196', '243', '75', '385', '18'],
             ['300', '78', '300', '230', '292', '75', '385', '18']
           ]
         },
         'Gear Operated PN 10 / PN 16': {
-          headers: ['DN', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'FLANGE STD. ISO 5211'],
+          headers: ['DN', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'ISO 5211'],
           rows: [
             ['100', '52', '157', '100', '88', '180', '200', '15', 'F07'],
-            ['125', '56', '164', '115', '114', '180', '200', '15', 'F07'],
             ['150', '56', '181', '133', '142', '240', '250', '15', 'F07'],
             ['200', '60', '230', '165', '194', '285', '350', '15', 'F10'],
             ['250', '68', '266', '196', '243', '285', '350', '18', 'F10'],
             ['300', '78', '300', '230', '292', '285', '350', '18', 'F10'],
-            ['350', '92', '320', '272', '330', '300', '350', '22', 'F12'],
             ['400', '102', '385', '302', '375', '305', '350', '22', 'F14'],
-            ['450', '114', '405', '325', '425', '305', '450', '24', 'F14'],
             ['500', '127', '465', '405', '470', '350', '500', '26', 'F16'],
             ['600', '154', '540', '460', '570', '370', '600', '26', 'F16']
           ]
@@ -809,777 +557,339 @@ const CATALOG_DATA = {
       }
     },
     {
-      id: 8,
-      slug: 'knife-edge-gate-valves',
-      name: 'Knife Edge Gate Valves ("MESCO")',
-      subtitle: 'Unidirectional & Bidirectional Slurry Isolation Valves',
-      category: 'slurry',
-      schematic: 'knife',
-      image: 'assets/images/products/knife-gate-group.png',
+      id: 6,
+      slug: 'strainers',
+      name: 'Strainers',
+      subtitle: 'Compact Low-Drop Pipeline Strainers (NPS 1/2" – 16", Class 150# – 600#)',
+      category: 'valves',
+      schematic: 'strainer',
+      image: 'assets/images/products/strainer-y-type.png',
       images: [
-        { src: 'assets/images/products/knife-gate-group.png', label: 'Handwheel & Lugged Knife Gate Series' },
-        { src: 'assets/images/products/knife-gate-pneumatic.png', label: 'Pneumatic Cylinder Knife Gate' }
+        { src: 'assets/images/products/strainer-y-type.png', label: 'Flanged Cast Steel / SS Strainer' }
       ],
       cadImages: [],
-      sizeRange: '50mm – 600mm (2" – 24")',
-      pressureClasses: ['PN 10'],
-      materials: ['WCB', 'CF8', 'CF8M', 'CI'],
-      endConnections: ['Wafer Flangeless', 'Uni-Lugged', 'Flanged', 'Two Lug'],
-      standardsBadge: 'MESCO • Abrasive Slurry Duty',
-      summary: 'Precision-buffed stainless steel MESCO Knife Edge Gate Valves engineered to shear through thick slurries, powders, and fibrous media in Mining, Power, Steel, Chemical, and Paper plants.',
+      sizeRange: 'NPS 1/2" – 16" (DN 15 – DN 400)',
+      pressureClasses: ['150#', '300#', '600#'],
+      materials: ['WCB', 'CF8', 'CF8M', 'Alloy Steel'],
+      endConnections: ['RF Flanged', 'Butt Weld', 'Socket Weld'],
+      standardsBadge: 'ASME B16.34 • API 598',
+      summary: 'Compact industrial Y-Type pipeline strainers engineered to ASME B16.34 wall thickness for horizontal and vertical installations with large screening capacities and optional magnetic inserts.',
+      applications: 'Protects pumps, hydrotest manifolds, meters, steam traps, and control valves from pipeline scale and debris.',
       features: [
-        'MESCO non-sliding internal motion avoids sliding contact between Body & Gate, reducing wear and allowing media flushing',
-        'Beveled knife-edge gate cuts cleanly through flowing media and settled solids for tight shutoff',
-        'Precision-buffed SS 304/316 knife gate plate on both sides enhances packing life even on heavy/high-viscous fluid',
-        'Excellent hopper isolation valve capable of dislodging solid material in the seating area',
-        'Drilling options include ANSI, DIN, BS, JIS and AS standards; others on request',
-        'Operation: Manual Handwheel, Cylinder Operated, Electrical Actuator, Pneumatic Actuator with Manual Override'
+        'Compact design with full wall thickness as per ASME B16.34',
+        'Suitable for both horizontal & vertical pipeline installations',
+        'Large screening capacities with larger size & pressure rating availability',
+        'Standard drain port with optional magnetic screen insert to trap ferrous particles'
       ],
       standards: [
-        { item: 'Edge Gate Valve Types', std: 'Uni-directional / Bi-directional Knife Edge Gate' },
-        { item: 'Port Type', std: 'Round Port, Lugged Type' },
-        { item: 'Valve End Connection', std: 'Flanged End / Uni Lugged, Wafer, Two Lug, Wafer Flangeless' },
-        { item: 'Sizes & Rating', std: '50mm to 600mm • Pressure Rating Up to PN 10 Class' },
-        { item: 'Drilling Standards', std: 'ANSI, DIN, BS, JIS and AS standard' }
+        { item: 'Size & Rating Range', std: 'NPS 1/2" – 16" (DN 15 – 400) • ASME Class 150# – 600#' },
+        { item: 'Design Standard', std: 'MFG. STD. / ASME B16.34' },
+        { item: 'Testing Standard', std: 'API 598' },
+        { item: 'Face-to-Face Dimensions', std: 'MFG. STD.' },
+        { item: 'Flange / End Drilling', std: 'ASME B16.5 / ASME B16.25 / ASME B16.11' }
       ],
       bom: [
-        { part: '1. Body', wcb: 'WCB / CF8 / CF8M / Cast Iron / S.G. Iron', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: '2. Yoke', wcb: 'WCB / CF8 / CF8M', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: '3. Yoke Bush / Sleeve', wcb: 'C.S.', cf8: 'C.S.', cf8m: 'C.S.' },
-        { part: '4. Disc / Gate', wcb: 'S.S. 304 / 316', cf8: 'S.S. 304', cf8m: 'S.S. 316 / 316L' },
-        { part: '5. Gland', wcb: 'WCB / CF8 / CF8M', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: '6. Gland Stud & Nut', wcb: 'ASTM A193 B7 / A194 2H', cf8: 'ASTM A193 B7 / A194 2H', cf8m: 'ASTM A193 B7 / A194 2H' },
-        { part: '7. Gland Packing', wcb: 'Graphite / PTFE', cf8: 'Graphite / PTFE', cf8m: 'Graphite / PTFE' },
-        { part: '8. Seat', wcb: 'Soft / Metal', cf8: 'Soft / Metal', cf8m: 'Soft / Metal' },
-        { part: '9. Seat Ring', wcb: 'CF8 / CF8M', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: '10. Stem / Spindle', wcb: 'S.S. 304 / 316', cf8: 'S.S. 304', cf8m: 'S.S. 316' },
-        { part: '11. Spindle Pin / Stud & Nut', wcb: 'S.S. 304 / 316', cf8: 'S.S. 304', cf8m: 'S.S. 316' },
-        { part: '12. Wheel / Nut (C.S.)', wcb: 'C.S.', cf8: 'C.S.', cf8m: 'C.S.' },
-        { part: '13. Wheel / Nut (C.I.)', wcb: 'C.I.', cf8: 'C.I.', cf8m: 'C.I.' }
+        { part: 'Body & Cover', wcb: 'WCB / Alloy Steel', cf8: 'CF8 (SS 304)', cf8m: 'CF8M (SS 316)' },
+        { part: 'Perforated / Mesh Screen', wcb: 'SS 304 / SS 316', cf8: 'SS 304 Custom Mesh', cf8m: 'SS 316 Custom Mesh' },
+        { part: 'Drain Port & Plug', wcb: 'CS / SS w/ Magnetic Insert Opt.', cf8: 'SS 304', cf8m: 'SS 316' },
+        { part: 'Gasket & Studs', wcb: 'Spiral Wound • B7/2H', cf8: 'PTFE / Spiral Wound • B8/8', cf8m: 'PTFE / Spiral Wound • B8M/8M' }
       ],
       dimensions: {
-        'Technical Spec Matrix (50mm – 600mm)': {
-          headers: ['Size (DN)', 'Port Type', 'Rating', 'End Connection', 'Drilling Options', 'Operation'],
+        'Strainer Technical Parameters': {
+          headers: ['Parameter', 'Standard Configuration', 'Custom / Optional'],
           rows: [
-            ['50 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Pneumatic / Electric'],
-            ['80 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Pneumatic / Electric'],
-            ['100 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Pneumatic / Electric'],
-            ['150 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Pneumatic / Electric'],
-            ['200 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Pneumatic / Electric'],
-            ['250 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Cylinder / Electric'],
-            ['300 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Manual / Cylinder / Electric'],
-            ['400 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Cylinder / Electric w/ Override'],
-            ['500 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Cylinder / Electric w/ Override'],
-            ['600 mm', 'Round Port / Lugged', 'Up to PN 10', 'Flanged / Uni-Lugged / Wafer / Two Lug', 'ANSI, DIN, BS, JIS, AS', 'Cylinder / Electric w/ Override']
+            ['Size Range', 'NPS 1/2" – 16" (DN 15 – DN 400)', 'Larger sizes on request'],
+            ['Pressure Ratings', 'ASME Class 150#, 300#, 600#', 'Higher class ratings upon request'],
+            ['Standards', 'ASME B16.34 Wall Thickness, API 598 Test', 'Custom NACE / IBR documentation'],
+            ['End Connections', 'ASME B16.5 Flange, B16.25 BW, B16.11 SW', 'Special facing finish'],
+            ['Screen & Drain', 'Large area SS perforated/mesh + Drain port', 'Magnetic screen insert & DP gauge']
+          ]
+        }
+      }
+    },
+    {
+      id: 7,
+      slug: 'flanges',
+      name: 'Flanges',
+      subtitle: 'SWRF, SORF, BLRF/BLRTJ, WNRF/WNRTJ & Ring Type Flanges (1/2" × 48")',
+      category: 'flanges',
+      schematic: 'flanges',
+      image: 'assets/images/products/flanges-range.png',
+      images: [
+        { src: 'assets/images/products/flanges-range.png', label: 'WNRF, SORF, SWRF & Blind Flanges Assortment' }
+      ],
+      cadImages: [],
+      sizeRange: '1/2" × 48" (DN 15 mm TO DN 1200 mm)',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#', 'PN 06 – PN 100'],
+      materials: ['A105', 'LF2', 'F11', 'F5', 'F22', 'F91', 'F9', 'F304', 'F316', 'F304L', 'F316L', 'F321', 'F347'],
+      endConnections: ['SWRF', 'SORF', 'BLRF / BLRTJ', 'WNRF / WNRTJ', 'Ring Type'],
+      standardsBadge: 'ASME B16.5 • B16.47 Series A & B • EN 1092 • DIN',
+      summary: 'Precision forged and CNC machined Socket Weld, Slip On, Blind, Weld Neck, Ring Type, and Custom Special Flanges engineered for high-pressure hydrotest manifolds and process piping.',
+      applications: 'Oil & Gas refineries, hydrotest manifold assemblies, heat exchangers, pressure vessels, chemical plants, and heavy piping skids.',
+      features: [
+        'Socket Weld Flange (SWRF) & Slip On Flange (SORF) in ASME & DIN series',
+        'Blind Flange (BLRF / BLRTJ) & Weld Neck Flange (WNRF / WNRTJ) up to 2500# / PN 100',
+        'Ring Type & Custom Special Flanges manufactured strictly as per client drawing/requirement',
+        'Drilling Compliance: ASME B16.5, ASME B16.47 Series A & B, EN 1092 & DIN',
+        'Full Carbon, Low-Temp, Alloy Steel & Stainless Steel MOC traceability'
+      ],
+      standards: [
+        { item: 'Product Types', std: 'SWRF, SORF, BLRF/BLRTJ, WNRF/WNRTJ, Ring Type & Special' },
+        { item: 'Size Coverage', std: '1/2" × 48" (DN 15 mm TO DN 1200 mm)' },
+        { item: 'Class / Pressure Rating', std: '150# TO 2500# / PN 06 TO PN 100' },
+        { item: 'Drilling Standards', std: 'ASME B16.5 / ASME B16.47 Series A & B / EN 1092 / DIN' },
+        { item: 'Materials of Construction', std: 'A105, F11, F5, F22, LF2, F91, F9, F304, F316, F304L, F316L, F321, F347' }
+      ],
+      matrixTitle: 'Flanges Technical Specification Matrix (Brochure Page 6)',
+      matrixHeaders: ['Parameters', 'Specification Coverage'],
+      matrixRows: [
+        ['Flange Sub-Types', 'Socket Weld (SWRF), Slip On (SORF), Blind (BLRF/BLRTJ), Weld Neck (WNRF/WNRTJ), Ring Type & Special Flange'],
+        ['Size Range', '1/2" × 48" (DN 15 mm TO DN 1200 mm)'],
+        ['Class / Pressure Rating', '150# TO 2500# / PN 06 TO PN 100'],
+        ['Materials of Construction (MOC)', 'A105, F11, F5, F22, LF2, F91, F9, F304, F316, F304L, F316L, F321, F347'],
+        ['Drilling Standards', 'ASME B16.5 / ASME B16.47 SERIES – A & B / EN 1092 / DIN']
+      ],
+      bom: [],
+      dimensions: {
+        'ASME Class 150# (ASME B16.5)': {
+          headers: ['NPS (in)', 'OD (mm)', 'PCD (mm)', 'RFD (mm)', 'THK (mm)', 'Holes', 'Hole Dia (mm)'],
+          rows: [
+            ['1/2"', '90', '60.3', '35', '9.6', '4', '15.9'],
+            ['1"', '110', '79.4', '51', '12.7', '4', '15.9'],
+            ['2"', '150', '120.7', '92', '17.5', '4', '19.05'],
+            ['4"', '230', '190.5', '157', '22.3', '8', '19.05'],
+            ['6"', '280', '241.3', '216', '23.9', '8', '22.22'],
+            ['8"', '345', '298.5', '270', '27.0', '8', '22.22'],
+            ['12"', '485', '431.8', '381', '30.2', '12', '25.4'],
+            ['24"', '815', '749.3', '692', '46.1', '20', '34.93']
+          ]
+        },
+        'ASME Class 300# (ASME B16.5)': {
+          headers: ['NPS (in)', 'OD (mm)', 'PCD (mm)', 'RFD (mm)', 'THK (mm)', 'Holes', 'Hole Dia (mm)'],
+          rows: [
+            ['1/2"', '95', '66.7', '35', '12.7', '4', '15.9'],
+            ['1"', '125', '88.9', '51', '15.9', '4', '19.05'],
+            ['2"', '165', '127.0', '92', '20.7', '8', '19.05'],
+            ['4"', '255', '200.0', '157', '30.2', '8', '22.22'],
+            ['6"', '320', '269.9', '216', '35.0', '12', '22.22'],
+            ['8"', '380', '330.2', '270', '39.7', '12', '25.4'],
+            ['12"', '520', '450.8', '381', '49.3', '16', '31.75'],
+            ['24"', '915', '812.8', '692', '68.3', '24', '41.28']
+          ]
+        }
+      }
+    },
+    {
+      id: 8,
+      slug: 'fasteners',
+      name: 'Fasteners',
+      subtitle: 'High Tensile & SS Hex Bolts, Studs (up to 3000 mm) & Socket Allen Bolts',
+      category: 'fasteners',
+      schematic: 'fasteners',
+      image: 'assets/images/products/fasteners-range.png',
+      images: [
+        { src: 'assets/images/products/fasteners-range.png', label: 'Hex Bolts, Stud Bolts, Allen Bolts & Heavy Hex Nuts' }
+      ],
+      cadImages: [],
+      sizeRange: 'M3 – M120 (1/8" – 4-1/2")',
+      pressureClasses: ['Class 1 & Class 2', 'B8 / B8M', 'High Tensile'],
+      materials: ['SS 304 / 304L', 'SS 316 / 316L', 'B8 / B8M', 'Duplex / Super Duplex'],
+      endConnections: ['Metric M3–M120', 'Imperial 1/8"–4-1/2"'],
+      standardsBadge: 'Austenitic • Ferritic-400 • Duplex / Super Duplex',
+      summary: 'Complete industrial bolting solutions: High Tensile & Stainless Steel Hex Bolts, Heavy Hex Bolts, Socket Head Cap Allen Bolts, Threaded Studs & Bars up to 3000 mm, and Heavy Hex Nuts.',
+      applications: 'Flange-to-flange hydrotest clamping, pressure vessel closures, structural bolting, chemical plants, and subsea assemblies.',
+      features: [
+        'High Tensile Hex Bolt, S.S. Hex Bolt & High Tensile Stud With Nuts',
+        'Socket Head Cap Allen Bolt (M3–M64), Stud With Nut & Hex / Heavy Hex Nut',
+        'Austenitic SS: 304 / 304L / 316 / 316L / 316TI / 321 / 347 / 310 / 317 (B8/B8M Class 1 & 2)',
+        'Ferritic-400 Series plus Duplex & Super Duplex alloy bolting',
+        'Threaded Studs & Bars supplied up to 3000 MM (120") length'
+      ],
+      standards: [
+        { item: 'Product Lines', std: 'HT Hex Bolt, SS Hex Bolt, HT Stud w/ Nuts, Allen Bolt, Stud w/ Nut, Heavy Hex Nut' },
+        { item: 'Austenitic Grades', std: '304 / 304L / 316 / 316L / 316TI / 321 / 347 / 310 / 317 (B8/B8M Class 1 & 2)' },
+        { item: 'Ferritic & Duplex', std: 'Ferritic-400 Series, Duplex & Super Duplex Stainless Steels' },
+        { item: 'Metric / Imperial Span', std: 'M3 – M120 (1/8" to 4-1/2")' },
+        { item: 'Max Length Capability', std: 'Bolts up to 750 MM (30") • Threaded Studs up to 3000 MM (120")' }
+      ],
+      matrixTitle: 'Fasteners Size, Length & Material Matrix (Brochure Page 7)',
+      matrixHeaders: ['Product Category', 'Diameter Range (Metric / Imperial)', 'Max Length Capability'],
+      matrixRows: [
+        ['Hex Head Bolts / Screws / Heavy Hex Bolt', 'M3 TO M110 (1/8" TO 4-1/2")', '750 MM / 30"'],
+        ['Socket Head Cap Bolt / Screw (Allen Bolt)', 'M3 TO M64 (1/8" TO 2-1/2")', '600 MM / 25"'],
+        ['Threaded Studs & Bars', 'M6 TO M120 (1/4" TO 4-1/2")', '3000 MM / 120"'],
+        ['Hex Nut / Heavy Hex Nut', 'M3 TO M100 (1/8" TO 4")', 'Standard Full & Heavy Profile']
+      ],
+      bom: [],
+      dimensions: {
+        'MOC Classification (Page 7)': {
+          headers: ['Alloy Family', 'Standard Grades Covered', 'Typical Application'],
+          rows: [
+            ['[A] Austenitic Stainless Steel', '304 / 304L / 316 / 316L / 316TI / 321 / 347 / 310 / 317 (B8 / B8M Class 1 & 2)', 'Refinery flanges, acid lines & elevated-temp piping'],
+            ['[B] Ferritic Stainless Steel', 'Ferritic-400 Series', 'Heat exchanger & corrosion-resistant trim assemblies'],
+            ['[C] Duplex & Super Duplex', 'Duplex & Super Duplex High-Strength Bolting', 'High-pressure hydrotest rigs & offshore seawater duty'],
+            ['High Tensile Alloy Steel', 'High Tensile Hex Bolts & Studs with Heavy Hex Nuts', 'ASME Class 150# – 2500# high-torque joints']
           ]
         }
       }
     },
     {
       id: 9,
-      slug: 'pulp-valves',
-      name: 'Pulp Valves (Plate Valves)',
-      subtitle: 'MESCO Straight-Passage Valves for Viscous & Fibrous Media',
-      category: 'slurry',
-      schematic: 'pulp',
-      image: 'assets/images/products/pulp-valve.png',
+      slug: 'gaskets',
+      name: 'Gaskets',
+      subtitle: 'Spiral Wound (ASME B16.20), Champion & Metallic RTJ Gaskets',
+      category: 'gaskets',
+      schematic: 'gaskets',
+      image: 'assets/images/products/gaskets-range.png',
       images: [
-        { src: 'assets/images/products/pulp-valve.png', label: 'Handwheel Pulp Plate Valve' }
+        { src: 'assets/images/products/gaskets-range.png', label: 'Spiral Wound, Champion & RTJ Gaskets Assortment' }
       ],
       cadImages: [],
-      sizeRange: 'DN 50 – DN 400',
-      pressureClasses: ['PN 10', 'Table D', 'Table E'],
-      materials: ['CI', 'WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (Table D / Table E)'],
-      standardsBadge: 'MESCO • Pulp, Sugar & Cement Service',
-      summary: 'Recess-free straight-passage Pulp Plate Valves designed to eliminate fluid accumulation and maintain unaltered flow velocity for molasses, paper pulp stock, cement hoppers, and coal ash.',
+      sizeRange: 'ASME B16.5 / B16.47 Flange Matched',
+      pressureClasses: ['150#', '300#', '600#', '900#', '1500#', '2500#'],
+      materials: ['Soft Iron', 'Low Carbon Steel', 'F5 Chrome-Moly', 'SS 304 / 316 / 347 / 410'],
+      endConnections: ['Spiral Wound (B16.20)', 'Champion', 'RTJ Octagonal/Oval'],
+      standardsBadge: 'ASME B16.20 • API RTJ Hardness Certified',
+      summary: 'High-integrity flange sealing gaskets including ASME B16.20 Spiral Wound Gaskets, Champion Gaskets, and precision-machined Metallic RTJ Gaskets with verified Brinell/Rockwell hardness compliance.',
+      applications: 'Zero-leakage hydrotest blind flange joints, ASME B16.5 raised-face flanges, high-pressure RTJ grooves, and thermal cycling manifolds.',
       features: [
-        'Recess-free straight passage orifice offers minimum body contact of line fluid, avoiding viscous fluid accumulation and ensuring unaltered velocity',
-        'Widely used in Sugar industries (molasses), Paper industries (pulp & fibrous stock), and Cement hopper isolation',
-        'Ideal for corrosive chemical slurries, dry solid powder handling, minerals, metals, and coal ash',
-        'Standard Flange Connection: Table "E" & Table "D"',
-        'Operation: Handwheel, Pneumatic, Hydraulic, Chainwheel, Electric Motor, Bevel Gear, or Lever'
+        'Spiral Wound Gaskets manufactured strictly to ASME B16.20 tolerances',
+        'Champion Compressed Sheet Gaskets & Custom Flange Profile Cut Gaskets',
+        'Precision Metallic Ring Type Joint (RTJ) Gaskets for high-pressure 600#–2500# grooves',
+        'Controlled ring hardness lower than mating flange groove to prevent flange damage'
       ],
       standards: [
-        { item: 'Size Range', std: 'DN 50 to DN 400' },
-        { item: 'Standard Flange Connection', std: 'Table "E", Table "D"' },
-        { item: 'Media Service', std: 'Slurry, Sludge, Molasses, Pulp Stock, Dry Powder' },
-        { item: 'Seat Design', std: 'Metal To Metal Precision Seat' }
+        { item: 'Spiral Wound Standard', std: 'ASME B16.20 (Inner / Outer Ring + Filler Options)' },
+        { item: 'RTJ Gasket Markings', std: 'D (Soft Iron), S (LCS), F5, S304, S316, S347, S410' },
+        { item: 'Soft Gaskets', std: 'Champion Non-Asbestos / Compressed Fiber Gaskets' },
+        { item: 'Hardness Range', std: 'Brinell 90–170 HB / Rockwell 56–96 HRB MAX' }
       ],
-      bom: [
-        { part: '1. Body', wcb: 'C.I., WCB', cf8: 'CF8', cf8m: 'CF8M' },
-        { part: '2. Gate', wcb: 'AISI 304 / AISI 316', cf8: 'AISI 304', cf8m: 'AISI 316' },
-        { part: '3. Seat', wcb: 'Metal To Metal', cf8: 'Metal To Metal', cf8m: 'Metal To Metal' },
-        { part: '4. Packing', wcb: 'PTFE Impreg. Synth. Fibre', cf8: 'PTFE Impreg. Synth. Fibre', cf8m: 'PTFE Impreg. Synth. Fibre' },
-        { part: '5. Gland Follower', wcb: 'Ductile Iron', cf8: 'Ductile Iron', cf8m: 'Ductile Iron' },
-        { part: '6. Stem', wcb: 'AISI 304', cf8: 'AISI 304', cf8m: 'AISI 304' },
-        { part: '7. Stem Nut', wcb: 'Gun Metal', cf8: 'Gun Metal', cf8m: 'Gun Metal' },
-        { part: '8. Yoke', wcb: 'Carbon Steel', cf8: 'Carbon Steel', cf8m: 'Carbon Steel' },
-        { part: '9. Seat Ring', wcb: 'AISI 304 / AISI 316', cf8: 'AISI 304', cf8m: 'AISI 316' },
-        { part: '10. Handwheel', wcb: '<=310: Ductile Iron / >410: Gjl 250 (Gg25)', cf8: '<=310: Ductile Iron / >410: Gjl 250 (Gg25)', cf8m: '<=310: Ductile Iron / >410: Gjl 250 (Gg25)' },
-        { part: '11. Fasteners', wcb: 'Zinc Plated Carbon Steel', cf8: 'Zinc Plated Carbon Steel', cf8m: 'Zinc Plated Carbon Steel' }
+      matrixTitle: 'Hardness of Materials for RTJ Gasket (Brochure Page 8)',
+      matrixHeaders: ['Material', 'Brinell (Max)', 'Rockwell B (Max)', 'Identification Mark'],
+      matrixRows: [
+        ['Soft Iron', '90', '56', 'D'],
+        ['Low Carbon Steel', '120', '68', 'S'],
+        ['4 - 6% Chrome 1/2% Moly', '130', '72', 'F5'],
+        ['Type 304 Stainless Steel', '160', '83', 'S304'],
+        ['Type 316 Stainless Steel', '160', '83', 'S316'],
+        ['Type 347 Stainless Steel', '160', '83', 'S347'],
+        ['Type 410 Stainless Steel', '170', '96', 'S410']
       ],
+      bom: [],
       dimensions: {
-        'Table D / Table E Flanged': {
-          headers: ['Size (DN)', 'Flange Connection', 'Seat Design', 'Operation Available'],
+        'Gasket Family Summary': {
+          headers: ['Gasket Family', 'Governing Standard', 'Flange Match', 'Typical Service'],
           rows: [
-            ['DN 50', 'Table "D" / "E"', 'Metal To Metal', 'Handwheel / Lever / Pneumatic'],
-            ['DN 80', 'Table "D" / "E"', 'Metal To Metal', 'Handwheel / Lever / Pneumatic'],
-            ['DN 100', 'Table "D" / "E"', 'Metal To Metal', 'Handwheel / Pneumatic / Electric'],
-            ['DN 150', 'Table "D" / "E"', 'Metal To Metal', 'Handwheel / Pneumatic / Electric'],
-            ['DN 200', 'Table "D" / "E"', 'Metal To Metal', 'Handwheel / Bevel Gear / Pneumatic'],
-            ['DN 250', 'Table "D" / "E"', 'Metal To Metal', 'Bevel Gear / Pneumatic / Hydraulic'],
-            ['DN 300', 'Table "D" / "E"', 'Metal To Metal', 'Bevel Gear / Chainwheel / Electric'],
-            ['DN 400', 'Table "D" / "E"', 'Metal To Metal', 'Bevel Gear / Electric Motor']
+            ['Spiral Wound Gasket', 'ASME B16.20', 'RF / Flat Face Flanges', 'High-pressure steam, oil, gas & thermal cycling'],
+            ['Champion Gasket', 'Cut Flange / Std Sizes', 'ASME / DIN Flanges', 'General water, utility air & hydrotest lines'],
+            ['RTJ Gasket', 'API 6A / ASME B16.20', 'BLRTJ / WNRTJ Grooves', 'Class 600# – 2500# high-pressure critical sealing']
           ]
         }
       }
     },
     {
       id: 10,
-      slug: 'forged-gate-valves',
-      name: 'Forged Gate Valves',
-      subtitle: 'High-Pressure Class 800#–2500# & Flanged End Class 150#–600#',
-      category: 'forged',
-      schematic: 'forged',
-      image: 'assets/images/products/forged-gate-sw.png',
+      slug: 'hydraulic-hose-pipe',
+      name: 'High-Pressure Hydraulic Hose Pipe',
+      subtitle: 'EN 853 1SN, 2SN, 4SP, 4SH & SAE 100R13 / R15 Spiral Hose Assemblies',
+      category: 'hoses',
+      schematic: 'hose',
+      image: 'assets/images/products/hose-hydraulic.png',
       images: [
-        { src: 'assets/images/products/forged-gate-sw.png', label: 'Class 800# SW / Screwed Gate Valve' },
-        { src: 'assets/images/products/forged-gate-flanged.png', label: 'Flanged End Forged Gate Valve' }
+        { src: 'assets/images/products/hose-hydraulic.png', label: 'Four-Spiral High-Pressure Hydraulic Hose Assemblies' }
       ],
-      cadImages: [
-        { src: 'assets/images/products/forged-gate-cad-sw.png', label: 'Class 800–2500 SW/NPT CAD Drawing' },
-        { src: 'assets/images/products/forged-gate-cad-flanged.png', label: 'Flanged End Forged Gate CAD Drawing' }
-      ],
-      sizeRange: '15mm – 50mm (1/2" – 2")',
-      pressureClasses: ['150#', '300#', '600#', '800#', '1500#', '2500#'],
-      materials: ['Forged Steel', 'Exotic Alloys'],
-      endConnections: ['Socket Weld', 'Screwed (NPT)', 'Butt Weld', 'Flanged'],
-      standardsBadge: 'API 602 • ASME B16.34',
-      summary: 'Compact high-integrity Forged Steel Gate Valves in Bolted Bonnet or Welded Bonnet construction for extreme pressure and temperature utility lines up to Class 2500#.',
+      cadImages: [],
+      sizeRange: '1/4" – 2" NB Hydraulic Sizes',
+      pressureClasses: ['EN 853 1SN / 2SN', 'EN 853 4SP / 4SH', 'SAE 100R13 / R15'],
+      materials: ['Four-Spiral Steel Wire', 'Synthetic Rubber Tube & Cover'],
+      endConnections: ['BSP', 'NPT', 'JIC', 'Metric Crimped Ends'],
+      standardsBadge: 'EN 853 • SAE 100R13 / R15 • -40°C to +100°C',
+      summary: 'High-pressure flexible hydraulic hoses built with four-spiral high-tensile steel wire reinforcement and synthetic oil & weather-resistant elastomer layers for extreme impulse and hydrotest duties.',
+      applications: 'High-pressure hydraulic systems, hydrotest pressure rigs, mineral & hydraulic oil, fuel oil, water-oil emulsions, logging, road-construction, agricultural, mining & oil & gas.',
       features: [
-        'Design & Manufacture confirm strictly to API 602',
-        'Structure Features: Bolted Bonnet / Welded Bonnet',
-        'End Connections: Socket Weld (ASME B16.11), Screwed End (ASME B1.20.1), Butt-Weld (ASME B16.25), Flange End (ASME B16.5)',
-        'Material Grades: Carbon Steel (A105, LF2), Alloy Steel (F5, F9, F11, F22, F91), SS (F304L, F316L), Duplex (F51, F53, F55), Special Grades (Inconel 625, Monel K400, Alloy 20)'
+        'Conformance: EN 853 1SN, 2SN, 4SP, 4SH, SAE 100R13 and SAE 100R15',
+        'Tube: Synthetic rubber compounds engineered for extreme pressure hydraulic systems',
+        'Reinforcement: Four-spiral high tensile steel wires for high impulse resistance',
+        'Cover: Abrasion, oil, ozone & weather resistant synthetic rubber',
+        'Operating Temperature: -40 °C to +100 °C (-40 °F to +212 °F)'
       ],
       standards: [
-        { item: 'Design & Manufacture', std: 'API 602' },
-        { item: 'Socket Weld / Screwed End', std: 'ASME B16.11 / ASME B1.20.1' },
-        { item: 'Butt-Weld / Flange End', std: 'ASME B16.25 / ASME B16.5' },
-        { item: 'Face to Face Standard', std: 'ASME B16.10 / Mfg.' },
-        { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Pressure & Temp Rating', std: 'ASME B16.34' }
+        { item: 'Hose Specifications', std: 'EN 853 1SN, 2SN, 4SP, 4SH, SAE 100R13 and R15' },
+        { item: 'Reinforcement', std: 'Four-Spiral High Tensile Steel Wires' },
+        { item: 'Temperature Range', std: '-40 °C to +100 °C (-40 °F to +212 °F)' },
+        { item: 'Fluid Compatibility', std: 'Mineral Oil, Hydraulic Oil, Fuel Oil & Water-Oil Emulsions' }
       ],
-      bom: [
-        { part: 'Body & Bonnet (Bolted / Welded)', wcb: 'ASTM A105 / LF2', cf8: 'ASTM A182 F304L', cf8m: 'ASTM A182 F316L / F51 / F53 / F55 / Inconel 625' },
-        { part: 'Alloy Steel Option', wcb: 'ASTM A182 F5 / F9 / F11 / F22 / F91', cf8: 'F304L', cf8m: 'Monel K400 / Alloy 20' },
-        { part: 'Wedge & Stem', wcb: '13% Cr (AISI 410)', cf8: 'SS 304 / 304L', cf8m: 'SS 316 / 316L / Stellite Faced' },
-        { part: 'Seat Ring', wcb: 'AISI 410 Hard Faced', cf8: 'SS 304 + Stellite', cf8m: 'SS 316 + Stellite' },
-        { part: 'Gasket', wcb: 'Spiral Wound SS + Graphite', cf8: 'Spiral Wound SS 304 + Graphite', cf8m: 'Spiral Wound SS 316 + Graphite' }
+      matrixTitle: 'Hydraulic Hose Construction Matrix (Brochure Page 9)',
+      matrixHeaders: ['Layer / Parameter', 'Material & Engineering Spec', 'Performance Role'],
+      matrixRows: [
+        ['Inner Tube', 'Synthetic rubber compounds', 'Contains mineral, hydraulic, fuel & water-oil emulsions'],
+        ['Reinforcement', 'Four-spiral high tensile steel wires', 'Withstands extreme hydrotest & impulse pressures'],
+        ['Outer Cover', 'Synthetic rubber compounds', 'Abrasion, weather & field wear resistance'],
+        ['Temperature Range', '-40 °C to +100 °C (-40 °F to +212 °F)', 'Continuous outdoor & industrial plant reliability']
       ],
+      bom: [],
       dimensions: {
-        'Class 800# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
+        'Industry Sectors & Standards (Page 9)': {
+          headers: ['Standard Code', 'Wire Architecture', 'Target Sectors'],
           rows: [
-            ['15 mm', '87', '9.5', '152', '130', '86', '1.6'],
-            ['20 mm', '92', '13', '158', '133', '86', '1.9'],
-            ['25 mm', '106', '18', '189', '155', '116', '3.1'],
-            ['32 mm', '127', '24', '239', '200', '150', '6.3'],
-            ['40 mm', '127', '29', '239', '200', '150', '6.4'],
-            ['50 mm', '142', '37', '288', '235', '150', '9.8']
-          ]
-        },
-        'Class 1500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '92', '13', '158', '133', '86', '2.2'],
-            ['20 mm', '106', '18', '189', '155', '116', '3.6'],
-            ['25 mm', '127', '24', '239', '200', '150', '7.3'],
-            ['32 mm', '127', '29', '239', '200', '150', '7'],
-            ['40 mm', '142', '37', '288', '235', '150', '11.3']
-          ]
-        },
-        'Class 2500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '106', '18', '189', '155', '116', '4.1'],
-            ['20 mm', '127', '24', '239', '200', '150', '8.4'],
-            ['25 mm', '142', '37', '288', '235', '150', '13']
-          ]
-        },
-        'Flanged Class 150#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '108', '90', '9.6', '2.6'],
-            ['20 mm', '117', '100', '11', '3.5'],
-            ['25 mm', '127', '110', '13', '5.1'],
-            ['32 mm', '140', '115', '14', '8.7'],
-            ['40 mm', '165', '125', '16', '9.3'],
-            ['50 mm', '178', '150', '18', '15']
-          ]
-        },
-        'Flanged Class 300#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '140', '95', '13', '3.2'],
-            ['20 mm', '152', '115', '14', '4.7'],
-            ['25 mm', '165', '125', '16', '6.5'],
-            ['32 mm', '178', '135', '18', '10.5'],
-            ['40 mm', '190', '155', '19', '12.1'],
-            ['50 mm', '216', '165', '21', '17.2']
-          ]
-        },
-        'Flanged Class 600#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '165', '95', '14', '3.6'],
-            ['20 mm', '190', '115', '16', '5.1'],
-            ['25 mm', '216', '125', '18', '7.3'],
-            ['32 mm', '229', '135', '21', '11.5'],
-            ['40 mm', '241', '155', '22', '13.7'],
-            ['50 mm', '292', '165', '25', '20']
+            ['EN 853 1SN / 2SN', 'Single & Double Wire Braid', 'Medium-high pressure hydraulic return & utility lines'],
+            ['EN 853 4SP / 4SH', 'Four-Spiral High Tensile Wire', 'Heavy construction, mining & hydrotest manifold systems'],
+            ['SAE 100R13 / R15', 'Heavy Multi-Spiral Impulse Duty', 'Oil & gas, logging & ultra-high pressure hydraulics']
           ]
         }
       }
     },
     {
       id: 11,
-      slug: 'forged-globe-valves',
-      name: 'Forged Globe Valves',
-      subtitle: 'High-Pressure Throttling Valves (Class 150# – 2500#)',
-      category: 'forged',
-      schematic: 'forged',
-      image: 'assets/images/products/forged-globe-sw.png',
+      slug: 'ss-corrugated-hose',
+      name: 'SS Corrugated Flexible Hose',
+      subtitle: 'Annular Corrugated & Single/Double Braided SS Hose (1/4" – 12")',
+      category: 'hoses',
+      schematic: 'hose',
+      image: 'assets/images/products/hose-corrugated.png',
       images: [
-        { src: 'assets/images/products/forged-globe-sw.png', label: 'Class 800# SW / Screwed Globe Valve' },
-        { src: 'assets/images/products/forged-globe-flanged.png', label: 'Flanged End Forged Globe Valve' }
-      ],
-      cadImages: [
-        { src: 'assets/images/products/forged-globe-cad-sw.png', label: 'Class 800–2500 SW/NPT CAD Drawing' },
-        { src: 'assets/images/products/forged-globe-cad-flanged.png', label: 'Flanged End Forged Globe CAD Drawing' }
-      ],
-      sizeRange: '15mm – 50mm (1/2" – 2")',
-      pressureClasses: ['150#', '300#', '600#', '800#', '1500#', '2500#'],
-      materials: ['Forged Steel', 'Exotic Alloys'],
-      endConnections: ['Socket Weld', 'Screwed (NPT)', 'Butt Weld', 'Flanged'],
-      standardsBadge: 'API 602 • ISO 15761',
-      summary: 'Forged Steel Globe Valves engineered to API 602 / ISO 15761 for high-pressure steam blowdown, chemical dosing, and precision flow regulation.',
-      features: [
-        'Design & Manufacture confirm strictly to API 602 / ISO 15761',
-        'Structure Features: Bolted Bonnet / Welded Bonnet',
-        'End Connections: Socket Weld (ASME B16.11), Screwed End (ASME B1.20.1), Butt-Weld (ASME B16.25), Flange End (ASME B16.5)',
-        'Material Grades: A105, LF2, F5, F9, F11, F22, F91, F304L, F316L, Duplex F51/F53/F55, Inconel 625, Monel K400 & Alloy 20'
-      ],
-      standards: [
-        { item: 'Design & Manufacture', std: 'API 602 / ISO 15761' },
-        { item: 'Socket Weld / Screwed End', std: 'ASME B16.11 / ASME B1.20.1' },
-        { item: 'Butt-Weld / Flange End', std: 'ASME B16.25 / ASME B16.5' },
-        { item: 'Face to Face Standard', std: 'ASME B16.10 / Mfg.' },
-        { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Pressure & Temp Rating', std: 'ASME B16.34' }
-      ],
-      bom: [
-        { part: 'Body & Bonnet (Bolted / Welded)', wcb: 'ASTM A105 / LF2', cf8: 'ASTM A182 F304L', cf8m: 'ASTM A182 F316L / Alloy 20 / Inconel 625' },
-        { part: 'Disc / Plug & Stem', wcb: 'AISI 410 + Stellite', cf8: 'SS 304 + Stellite', cf8m: 'SS 316 + Stellite' },
-        { part: 'Bonnet Gasket', wcb: 'Spiral Wound SS + Graphite', cf8: 'Spiral Wound SS 304 + Graphite', cf8m: 'Spiral Wound SS 316 + Graphite' }
-      ],
-      dimensions: {
-        'Class 800# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '87', '9.0', '153', '147', '86', '1.6'],
-            ['20 mm', '92', '12', '158', '149', '86', '1.9'],
-            ['25 mm', '106', '17', '194', '182', '116', '3.0'],
-            ['32 mm', '127', '23', '222', '208', '150', '6.5'],
-            ['40 mm', '127', '25', '222', '208', '150', '6.3'],
-            ['50 mm', '142', '29', '263', '245', '150', '10.1']
-          ]
-        },
-        'Class 1500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '92', '8', '158', '149', '86', '2.2'],
-            ['20 mm', '106', '9', '194', '182', '116', '3.5'],
-            ['25 mm', '127', '14', '222', '208', '150', '7.5'],
-            ['32 mm', '127', '20', '222', '208', '150', '7.3'],
-            ['40 mm', '142', '25', '263', '245', '150', '11.6']
-          ]
-        },
-        'Class 2500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'H(C)', 'ØWH', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '106', '7', '194', '182', '116', '4.0'],
-            ['20 mm', '127', '8', '222', '208', '150', '8.6'],
-            ['25 mm', '142', '12', '263', '245', '150', '13.3']
-          ]
-        },
-        'Flanged Class 150#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '108', '90', '9.6', '2.6'],
-            ['20 mm', '117', '100', '11.2', '3.5'],
-            ['25 mm', '127', '110', '12.7', '5'],
-            ['32 mm', '140', '115', '14.3', '8.9'],
-            ['40 mm', '165', '125', '15.9', '9.5'],
-            ['50 mm', '178', '150', '17.5', '15.3']
-          ]
-        },
-        'Flanged Class 300#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '140', '95', '12.7', '3.4'],
-            ['20 mm', '152', '115', '14.3', '4.7'],
-            ['25 mm', '165', '125', '15.9', '6.8'],
-            ['32 mm', '178', '135', '17.5', '10.9'],
-            ['40 mm', '190', '155', '19.1', '12.5'],
-            ['50 mm', '216', '165', '20.7', '17.9']
-          ]
-        },
-        'Flanged Class 600#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '165', '95', '14.3', '3.6'],
-            ['20 mm', '190', '115', '15.9', '5.1'],
-            ['25 mm', '216', '125', '17.5', '7.2'],
-            ['32 mm', '229', '135', '20.7', '11.5'],
-            ['40 mm', '241', '155', '22.3', '13.5'],
-            ['50 mm', '292', '165', '25.4', '19.9']
-          ]
-        }
-      }
-    },
-    {
-      id: 12,
-      slug: 'forged-check-valves',
-      name: 'Forged Check Valves',
-      subtitle: 'Spring-Loaded Piston & Lift Check Valves (Class 150# – 2500#)',
-      category: 'forged',
-      schematic: 'forged-check',
-      image: 'assets/images/products/forged-check-sw.png',
-      images: [
-        { src: 'assets/images/products/forged-check-sw.png', label: 'Class 800# A105N Forged Check Valve' },
-        { src: 'assets/images/products/forged-check-flanged.png', label: 'Flanged End Forged Check Valve' }
-      ],
-      cadImages: [
-        { src: 'assets/images/products/forged-check-cad-sw.png', label: 'Class 800–2500 SW/NPT CAD Drawing' },
-        { src: 'assets/images/products/forged-check-cad-flanged.png', label: 'Flanged End Forged Check CAD Drawing' }
-      ],
-      sizeRange: '15mm – 50mm (1/2" – 2")',
-      pressureClasses: ['150#', '300#', '600#', '800#', '1500#', '2500#'],
-      materials: ['Forged Steel', 'Exotic Alloys'],
-      endConnections: ['Socket Weld', 'Screwed (NPT)', 'Butt Weld', 'Flanged'],
-      standardsBadge: 'API 602 • ISO 15761',
-      summary: 'High-pressure Forged Piston Lift Check Valves with spring-assisted non-return disc for rapid backflow prevention in high-pressure steam and hydrocarbon lines.',
-      features: [
-        'Bolted Cover or Welded Cover construction conforming to API 602 / ISO 15761',
-        'Precision-guided spring-loaded piston disc ensures positive seating',
-        'End Connections: Socket Weld (ASME B16.11), Screwed End (ASME B1.20.1), Butt-Weld (ASME B16.25), Flange End (ASME B16.5)',
-        'Available in A105, LF2, F5, F9, F11, F22, F91, F304L, F316L, Duplex F51/F53/F55, Inconel 625, Monel K400 & Alloy 20'
-      ],
-      standards: [
-        { item: 'Design & Manufacture', std: 'API 602 / ISO 15761' },
-        { item: 'Socket Weld / Screwed End', std: 'ASME B16.11 / ASME B1.20.1' },
-        { item: 'Butt-Weld / Flange End', std: 'ASME B16.25 / ASME B16.5' },
-        { item: 'Face to Face Standard', std: 'ASME B16.10 / Mfg.' },
-        { item: 'Testing Standard', std: 'API 598' },
-        { item: 'Pressure & Temp Rating', std: 'ASME B16.34' }
-      ],
-      bom: [
-        { part: 'Body & Cover (Bolted / Welded)', wcb: 'ASTM A105 / LF2', cf8: 'ASTM A182 F304L', cf8m: 'ASTM A182 F316L / Duplex F51 / F53 / F55' },
-        { part: 'Piston Disc & Spring', wcb: 'AISI 410 / SS 304', cf8: 'SS 304 / Inconel X750', cf8m: 'SS 316 / Inconel X750' },
-        { part: 'Seat Ring', wcb: 'AISI 410 + Stellite', cf8: 'SS 304 + Stellite', cf8m: 'SS 316 + Stellite' }
-      ],
-      dimensions: {
-        'Class 800# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '87', '9.5', '53', '1'],
-            ['20 mm', '92', '12.7', '56', '1.3'],
-            ['25 mm', '106', '17.5', '66', '2.2'],
-            ['32 mm', '127', '23.8', '86', '4.9'],
-            ['40 mm', '127', '28.6', '86', '4.7'],
-            ['50 mm', '142', '36.5', '104', '8.2']
-          ]
-        },
-        'Class 1500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '92', '8', '56', '1.5'],
-            ['20 mm', '106', '9', '66', '2.5'],
-            ['25 mm', '127', '14', '86', '5.6'],
-            ['32 mm', '127', '20', '104', '5.4'],
-            ['40 mm', '142', '25', '104', '9.4']
-          ]
-        },
-        'Class 2500# (SW / Screwed)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H(O)', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '106', '7', '66', '2.9'],
-            ['20 mm', '127', '12.5', '86', '6.4'],
-            ['25 mm', '142', '15.5', '104', '10.8']
-          ]
-        },
-        'Flanged Class 150#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '108', '90', '9.6', '2'],
-            ['20 mm', '117', '100', '11.2', '2.9'],
-            ['25 mm', '127', '110', '12.7', '4.2'],
-            ['32 mm', '140', '115', '14.3', '7.3'],
-            ['40 mm', '165', '125', '15.9', '7.9'],
-            ['50 mm', '178', '150', '17.5', '13.4']
-          ]
-        },
-        'Flanged Class 300#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '140', '95', '12.7', '2.8'],
-            ['20 mm', '152', '115', '14.3', '4.1'],
-            ['25 mm', '165', '125', '15.9', '6'],
-            ['32 mm', '178', '135', '17.5', '9.3'],
-            ['40 mm', '190', '155', '19.1', '10.9'],
-            ['50 mm', '216', '165', '20.7', '16']
-          ]
-        },
-        'Flanged Class 600#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '165', '95', '14.3', '3'],
-            ['20 mm', '190', '115', '15.9', '4.2'],
-            ['25 mm', '216', '125', '17.5', '6.4'],
-            ['32 mm', '229', '135', '20.7', '10.1'],
-            ['40 mm', '241', '155', '22.3', '11.9'],
-            ['50 mm', '292', '165', '25.4', '18']
-          ]
-        }
-      }
-    },
-    {
-      id: 13,
-      slug: '3-pc-ball-valves',
-      name: '3-PC Ball Valves',
-      subtitle: 'Forged & Flanged End 3-Piece Design (Class 150# – 800#)',
-      category: 'forged',
-      schematic: 'ball-3pc',
-      image: 'assets/images/products/ball-3pc-sw.png',
-      images: [
-        { src: 'assets/images/products/ball-3pc-sw.png', label: 'Class 800# SW / Screwed 3-PC Ball Valve' },
-        { src: 'assets/images/products/ball-3pc-flanged.png', label: 'Flanged End 3-PC Ball Valve' }
-      ],
-      cadImages: [
-        { src: 'assets/images/products/ball-3pc-cad-sw.png', label: 'Class 800# 3-PC Ball CAD Drawing' },
-        { src: 'assets/images/products/ball-3pc-cad-flanged.png', label: 'Flanged End 3-PC Ball CAD Drawing' }
-      ],
-      sizeRange: '15mm – 50mm (1/2" – 2")',
-      pressureClasses: ['150#', '300#', '600#', '800#'],
-      materials: ['Forged Steel', 'CF8', 'CF8M', 'Exotic Alloys'],
-      endConnections: ['Socket Weld', 'Screwed (NPT)', 'Butt Weld', 'Flanged'],
-      standardsBadge: 'ISO 17292 • API 598 • EN 12266-1',
-      summary: 'Swing-out 3-Piece Forged Ball Valves allowing rapid inline seat maintenance without disturbing pipework, rated up to Class 800#.',
-      features: [
-        'Design & Manufacture strictly confirm to ISO 17292',
-        '3-Piece swing-out center body simplifies inline seal replacement',
-        'Available in A105, LF2, F5, F9, F11, F22, F91, F304L, F316L, Duplex F51/F53/F55, Inconel 625, Monel K400 & Alloy 20',
-        'Tested to API 598 / EN 12266-1 bubble-tight shutoff standards'
-      ],
-      standards: [
-        { item: 'Design & Manufacture', std: 'ISO 17292' },
-        { item: 'Socket Weld / Screwed End', std: 'ASME B16.11 / ASME B1.20.1' },
-        { item: 'Butt-Weld / Flange End', std: 'ASME B16.25 / ASME B16.5' },
-        { item: 'Face to Face Standard', std: 'ASME B16.10 / Mfg.' },
-        { item: 'Testing Standard', std: 'API 598 / EN 12266-1' },
-        { item: 'Pressure & Temp Rating', std: 'ASME B16.34' }
-      ],
-      bom: [
-        { part: 'Body & End Connectors', wcb: 'ASTM A105 / LF2', cf8: 'ASTM A182 F304L', cf8m: 'ASTM A182 F316L / Duplex / Inconel 625' },
-        { part: 'Ball & Stem', wcb: 'SS 304 / SS 316', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Seats & Body Seals', wcb: 'PTFE / RPTFE / PEEK', cf8: 'PTFE / RPTFE', cf8m: 'RPTFE / PEEK' }
-      ],
-      dimensions: {
-        'Class 800# (3-PC)': {
-          headers: ['SIZE', 'F/F', 'øP', 'H', 'L', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '68', '10', '38', '128', '0.7'],
-            ['20 mm', '73', '14', '40', '128', '1'],
-            ['25 mm', '96', '20', '53', '155', '1.9'],
-            ['32 mm', '103', '25', '56', '165', '2.5'],
-            ['40 mm', '116', '30.5', '75', '200', '3.3'],
-            ['50 mm', '128', '37.3', '80', '200', '4.7']
-          ]
-        },
-        'Flanged Class 150#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '108', '90', '9.6', '1.7'],
-            ['20 mm', '117', '100', '11.2', '2.6'],
-            ['25 mm', '127', '110', '12.7', '3.9'],
-            ['32 mm', '140', '115', '14.3', '4.9'],
-            ['40 mm', '165', '125', '15.9', '6.5'],
-            ['50 mm', '178', '150', '17.5', '9.9']
-          ]
-        },
-        'Flanged Class 300#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '140', '95', '12.7', '2.5'],
-            ['20 mm', '152', '115', '14.3', '3.8'],
-            ['25 mm', '165', '125', '15.9', '5.7'],
-            ['32 mm', '178', '135', '17.5', '6.9'],
-            ['40 mm', '190', '155', '19.1', '9.5'],
-            ['50 mm', '216', '165', '20.7', '12.5']
-          ]
-        },
-        'Flanged Class 600#': {
-          headers: ['SIZE', 'F/F', 'ØF', 'FT', 'WT (Kg)'],
-          rows: [
-            ['15 mm', '165', '95', '14.3', '2.7'],
-            ['20 mm', '190', '115', '15.9', '4.2'],
-            ['25 mm', '216', '125', '17.5', '6.1'],
-            ['32 mm', '229', '135', '20.7', '7.7'],
-            ['40 mm', '241', '155', '22.3', '10.5'],
-            ['50 mm', '292', '165', '25.4', '14.5']
-          ]
-        }
-      }
-    },
-    {
-      id: 14,
-      slug: 'y-type-strainers',
-      name: 'Y Type Strainers',
-      subtitle: 'Streamlined Low-Pressure-Drop Pipeline Strainers (Class 150# – 1500#)',
-      category: 'filtration',
-      schematic: 'strainer',
-      image: 'assets/images/products/strainer-y-type.png',
-      images: [
-        { src: 'assets/images/products/strainer-y-type.png', label: 'Bolted Cover Flanged Y-Type Strainer' }
+        { src: 'assets/images/products/hose-corrugated.png', label: 'SS Braided & Annular Corrugated Flanged Hoses' }
       ],
       cadImages: [],
-      sizeRange: '1/2" – 24" (DN 15 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#', '900#', '1500#'],
-      materials: ['WCB', 'CF8', 'CF8M', 'Forged Steel'],
-      endConnections: ['Flanged (RF/FF)', 'RTJ', 'Butt Weld', 'Socket Weld', 'Screwed (NPT)'],
-      standardsBadge: 'ASME Class 150 – 1500 • Low ΔP',
-      summary: 'Heavy-duty streamlined Y-Type Pipeline Strainers with large-area perforated/mesh screens and compact end-to-end dimensions for steam, gas, and liquid protection.',
+      sizeRange: '6mm NB (1/4") to 300mm NB (12")',
+      pressureClasses: ['Single Braid', 'Double Braid', 'Jacketed & PTFE Lined'],
+      materials: ['SS 304 / 304L', 'SS 316 / 316L', 'PTFE Lining Option'],
+      endConnections: ['Flanged (RF/WN)', 'BSP / NPT Threaded', 'Pump Connector', 'Custom End'],
+      standardsBadge: '6mm – 300mm NB • Annular Corrugated • O2 Service Ready',
+      summary: 'Stainless steel annular corrugated flexible metal hose available from 1/4" to 12" in single/double braid, jacketed, PTFE-lined, and oxygen-cleaned configurations.',
+      applications: 'Flexible pump connectors, cryogenic transfer, steam tracing, thermal expansion compensation, oxygen service & corrosive chemical transfer.',
       features: [
-        'Low pressure drop streamlined design with large strainer screens and compact end-to-end dimension',
-        'End Connections: Flat Faced, Raised Face, RTJ Flanged, Butt Weld, Threaded (NPT) & Socket Weld Ends',
-        'Ratings: ASME Class 150, 300, 600, 900 & 1500',
-        'Optional Accessories & Spares: Differential pressure indicator/gauges to detect clogged screen, special cover arrangement, spare screens/gaskets/fasteners, and custom micron mesh'
+        'Sizes from 1/4" (6mm NB) up to 12" (300mm NB) with high-flexible close-pitch option',
+        'Annular corrugated stainless steel body engineered for continuous flexing',
+        'Single & Double SS Wire Braid reinforcement for high pressure stability',
+        'Wide variety of end connections + Flexible Pump Connectors',
+        'Available as Jacketed Hose, PTFE Lined Hose & Cleaned for Oxygen Service'
       ],
       standards: [
-        { item: 'Pressure Ratings', std: 'ASME Class 150 / 300 / 600 / 900 / 1500' },
-        { item: 'End Connections', std: 'FF, RF, RTJ Flanged, Butt Weld, NPT, Socket Weld' },
-        { item: 'Body Materials', std: 'Cast Steel / Stainless Steel (Other Materials on Request)' },
-        { item: 'Testing Standard', std: 'API 598 Hydrostatic Shell Test' }
+        { item: 'Size Span', std: '6mm NB (1/4") to 300mm NB (12")' },
+        { item: 'Profile Types', std: 'Annular Corrugated & High-Flexible Close-Pitch' },
+        { item: 'Braid Options', std: 'Single & Double Stainless Steel Braid' },
+        { item: 'Special Builds', std: 'Jacketed Hose, PTFE Lining, Cleaned for Oxygen Service' }
       ],
-      bom: [
-        { part: 'Body & Bolted Cover', wcb: 'Cast Steel (WCB)', cf8: 'Stainless Steel (CF8 / 304)', cf8m: 'Stainless Steel (CF8M / 316)' },
-        { part: 'Strainer Screen', wcb: 'SS 304 / SS 316 Perforated or Mesh', cf8: 'SS 304 Custom Mesh', cf8m: 'SS 316 Custom Mesh' },
-        { part: 'Gasket & Fasteners', wcb: 'Graphite / Spiral Wound • ASTM A193 B7/2H', cf8: 'PTFE / Spiral Wound • Gr. B8/8', cf8m: 'PTFE / Spiral Wound • Gr. B8M/8M' },
-        { part: 'Optional Spares', wcb: 'DP Indicator / Drain Plug / Spare Screen', cf8: 'DP Indicator / Drain Valve', cf8m: 'DP Gauge / Spare Mesh' }
+      matrixTitle: 'SS Corrugated Flexible Hose Capabilities (Brochure Page 9)',
+      matrixHeaders: ['Feature Category', 'Available Configuration', 'Engineering Benefit'],
+      matrixRows: [
+        ['Diameter Span', '6mm NB (1/4") to 300mm NB (12")', 'Covers instrumentation lines to large pump headers'],
+        ['Body Geometry', 'Annular Corrugated & Close-Pitch', 'High flexibility & cyclic fatigue absorption'],
+        ['Reinforcement', 'Single & Double SS Wire Braid', 'Prevents axial elongation under pressure'],
+        ['Connections & Special', 'Flanges, Threaded, Pump Connectors, Jacketed, PTFE, O2 Clean', 'Custom drop-in plant & oxygen service readiness']
       ],
+      bom: [],
       dimensions: {
-        'Y-Type Strainer Specification Matrix': {
-          headers: ['Parameter', 'Standard Configuration', 'Custom / Optional'],
+        'Quick Feature Checklist (Page 9)': {
+          headers: ['Catalog Item', 'Included Option'],
           rows: [
-            ['ASME Ratings', 'Class 150, 300, 600, 900, 1500', 'Higher ratings upon request'],
-            ['Materials', 'Cast Steel, Stainless Steel (304 / 316)', 'Alloy / Other materials upon request'],
-            ['End Connections', 'FF, RF, RTJ Flanged, BW, NPT, SW', 'Custom drilling & face finish'],
-            ['Screen Options', 'Large perforated SS screen', 'Wire mesh / custom micron rating'],
-            ['Accessories & Spares', 'Bolted blowdown cover', 'DP gauge, spare screens, gaskets & fasteners']
-          ]
-        }
-      }
-    },
-    {
-      id: 15,
-      slug: 'simplex-duplex-strainers',
-      name: 'Simplex & Duplex Strainers',
-      subtitle: 'Offset & Inline Basket Housings with Quick-Open Swing Bolts',
-      category: 'filtration',
-      schematic: 'strainer',
-      image: 'assets/images/products/strainer-duplex.png',
-      images: [
-        { src: 'assets/images/products/strainer-duplex.png', label: 'Duplex Continuous-Flow Basket Strainer' },
-        { src: 'assets/images/products/strainer-simplex.png', label: 'Simplex Offset Basket Strainer' }
-      ],
-      cadImages: [],
-      sizeRange: '1" – 24" (DN 25 – DN 600)',
-      pressureClasses: ['125#', '150#', '300#', '600#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF/FF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'ASME Class 125 – 600 • Davit & Swing Bolt',
-      summary: 'High-capacity Offset & Inline Simplex and Duplex Basket Strainers featuring bolted/welded housings, swing-bolt closures for rapid element changeout, and continuous 24/7 dual-chamber changeover.',
-      features: [
-        'Offset strainer & Inline strainer basket housing in Bolted or Welded construction',
-        'Available with wire mesh or wedge-wire lined heavy-duty baskets',
-        'Swing bolt closure allows quick element changeout without special tools',
-        'Compact & economical units available; Davit lifting arm fitted on larger vessels',
-        'Optional Accessories: Differential pressure indicator/inlet-outlet pressure gauges, spare screens, gaskets & fasteners'
-      ],
-      standards: [
-        { item: 'Pressure Ratings', std: 'ASME Class 125 / 150 / 300 / 600 (Higher on request)' },
-        { item: 'End Connections', std: 'Flat Faced, Raised Faced, Ring Joint (RTJ), Butt Weld' },
-        { item: 'Basket Media', std: 'Mesh or Wedge Wire Lined (Custom Micron)' },
-        { item: 'Closure & Lifting', std: 'Swing Bolt Closure • Davit on Large Vessels' }
-      ],
-      bom: [
-        { part: 'Vessel Housing', wcb: 'Cast / Fabricated Carbon Steel', cf8: 'Stainless Steel 304', cf8m: 'Stainless Steel 316' },
-        { part: 'Filter Basket', wcb: 'SS 304 / 316 Mesh or Wedge Wire', cf8: 'SS 304 Mesh / Wedge Wire', cf8m: 'SS 316L Mesh / Wedge Wire' },
-        { part: 'Cover & Swing Bolts', wcb: 'Quick-Open Swing Bolt + Davit', cf8: 'SS Swing Bolt + Davit', cf8m: 'SS Swing Bolt + Davit' },
-        { part: 'Changeover Valves (Duplex)', wcb: 'Synchronized Dual Isolation Valves', cf8: 'SS Isolation Valves', cf8m: 'SS 316 Isolation Valves' }
-      ],
-      dimensions: {
-        'Simplex & Duplex Matrix': {
-          headers: ['Type', 'Housing Style', 'ASME Ratings', 'End Connections', 'Key Maintenance Feature'],
-          rows: [
-            ['Simplex Strainer', 'Offset / Inline Basket', 'Class 125, 150, 300, 600', 'FF, RF, RTJ, Butt Weld', 'Swing bolt cover + optional davit'],
-            ['Duplex Strainer', 'Dual Basket + Changeover', 'Class 125, 150, 300, 600', 'FF, RF, RTJ, Butt Weld', '24/7 uninterrupted flow during cleaning'],
-            ['Optional Spares', 'DP Indicator / Gauges', 'Matched to Vessel', 'Threaded / Flanged Ports', 'Inlet/outlet DP gauges & spare screens']
-          ]
-        }
-      }
-    },
-    {
-      id: 16,
-      slug: 'bag-filters',
-      name: 'Bag Filters',
-      subtitle: 'Single & Multi-Purpose Bag Filter Housings (Class 125# – 150#)',
-      category: 'filtration',
-      schematic: 'strainer',
-      image: 'assets/images/products/bag-filter.png',
-      images: [
-        { src: 'assets/images/products/bag-filter.png', label: 'Multi-Bag Swing-Bolt Filter Vessel' }
-      ],
-      cadImages: [],
-      sizeRange: 'Single & Multi-Bag Vessels',
-      pressureClasses: ['125#', '150#'],
-      materials: ['WCB', 'CF8', 'CF8M'],
-      endConnections: ['Flanged (RF/FF)'],
-      standardsBadge: 'ASME Class 125 – 150 • Quick Bag Change',
-      summary: 'High-throughput Single and Multi-Bag Filter Housings accepting double or single length baskets in Carbon Steel or Stainless Steel 304/316 with swing-bolt quick-open closures.',
-      features: [
-        'Single & multi-purpose bag filter housings for fine particle chemical, paint, water, and oil filtration',
-        'Accepts double or single length filter baskets',
-        'Vessels available in Carbon Steel or Stainless Steel 304 / 316 (other materials upon request)',
-        'Swing bolt closure allows quick bag changeout and reduced process downtime',
-        'Optional differential pressure gauges, special cover arrangements, and custom micron bags/spares'
-      ],
-      standards: [
-        { item: 'Pressure Ratings', std: 'ASME Class 125 / 150 (Higher on request)' },
-        { item: 'Materials', std: 'Stainless Steel 304 / 316 • Carbon Steel' },
-        { item: 'End Connections', std: 'Flat Faced Flange / Raised Faced Flange' },
-        { item: 'Basket Support', std: 'Single or Double Length Perforated SS Basket' }
-      ],
-      bom: [
-        { part: 'Filter Vessel', wcb: 'Carbon Steel', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Support Basket', wcb: 'SS 304 Perforated', cf8: 'SS 304 Perforated', cf8m: 'SS 316 Perforated' },
-        { part: 'Closure & Hardware', wcb: 'Swing Bolt Quick Closure', cf8: 'SS Swing Bolt Closure', cf8m: 'SS Swing Bolt Closure' },
-        { part: 'Accessories', wcb: 'DP Indicator / Pressure Gauges', cf8: 'DP Indicator / Spare Gaskets', cf8m: 'DP Indicator / Custom Mesh' }
-      ],
-      dimensions: {
-        'Bag Filter Configuration Matrix': {
-          headers: ['Model Series', 'Basket Capacity', 'ASME Rating', 'Vessel Material', 'End Connections'],
-          rows: [
-            ['Single Bag Housing', '1 × Single or Double Length', 'Class 125 / 150', 'CS / SS 304 / SS 316', 'Flat Faced / Raised Faced Flange'],
-            ['Multi-Bag Housing', '2 – 12+ Bags (High Flow)', 'Class 125 / 150', 'SS 304 / SS 316 / CS', 'Flat Faced / Raised Faced Flange'],
-            ['Optional Spares', 'DP Gauge & Spare Seals', 'Matched to Vessel', 'EPDM / Viton / PTFE Seals', 'Instrument Vent & Drain Ports']
-          ]
-        }
-      }
-    },
-    {
-      id: 17,
-      slug: 'temporary-strainers',
-      name: 'Temporary Strainers',
-      subtitle: 'Cone, Basket & Plate Startup Strainers (100% – 300% Open Area)',
-      category: 'filtration',
-      schematic: 'strainer',
-      image: 'assets/images/products/strainer-temporary.png',
-      images: [
-        { src: 'assets/images/products/strainer-temporary.png', label: 'Cone, Basket & Plate Temporary Strainers' }
-      ],
-      cadImages: [],
-      sizeRange: '3/4" – 24"+ (20mm – 600mm+)',
-      pressureClasses: ['150#', '300#', '600#', '1500#'],
-      materials: ['CF8', 'CF8M', 'WCB'],
-      endConnections: ['Wafer (FF / RF / RTJ)'],
-      standardsBadge: '100% – 300% Open Area • Custom Mesh',
-      summary: 'Commissioning and startup Temporary Cone, Basket, and Plate Strainers engineered to mount directly between pipe flanges to protect pumps, compressors, and control valves.',
-      features: [
-        'Available in Cone, Basket & Plate configurations with custom-engineered designs on request',
-        '100% to 300% open area range as standard for minimal commissioning pressure drop',
-        'Standard sizes from 3/4" (20mm) up to 24" (600mm); larger sizes available upon request',
-        'Fits Flat Faced, Raised Faced & RTJ flange joints with custom mesh size per customer requirement'
-      ],
-      standards: [
-        { item: 'Configurations', std: 'Cone, Basket & Plate Strainers' },
-        { item: 'Standard Open Area', std: '100% to 300% Open Area Ratio' },
-        { item: 'Standard Size Range', std: '3/4" (20mm) up to 24" (600mm)+' },
-        { item: 'Flange Compatibility', std: 'Flat Faced, Raised Faced, RTJ Flanged' }
-      ],
-      bom: [
-        { part: 'Perforated Cone / Basket / Plate', wcb: 'Carbon Steel', cf8: 'Stainless Steel 304', cf8m: 'Stainless Steel 316' },
-        { part: 'Wire Mesh Liner', wcb: 'SS 304 Custom Mesh', cf8: 'SS 304 Custom Mesh', cf8m: 'SS 316 Custom Mesh' },
-        { part: 'Flange Rim & Handle Tag', wcb: 'CS / SS Tab', cf8: 'SS 304', cf8m: 'SS 316' }
-      ],
-      dimensions: {
-        'Temporary Strainer Specifications': {
-          headers: ['Design Style', 'Size Range', 'Open Area', 'Flange Facing', 'Primary Application'],
-          rows: [
-            ['Cone Strainer', '3/4" (20mm) – 24" (600mm)+', '100% – 300%', 'FF, RF, RTJ', 'High-velocity pipeline startup debris'],
-            ['Truncated Basket', '3/4" (20mm) – 24" (600mm)+', '150% – 300%', 'FF, RF, RTJ', 'Space-constrained flange spool pieces'],
-            ['Flat Plate Strainer', '3/4" (20mm) – 24" (600mm)+', 'Custom Open Area', 'FF, RF, RTJ', 'Short face-to-face pump suction protection']
-          ]
-        }
-      }
-    },
-    {
-      id: 18,
-      slug: 't-type-strainers',
-      name: 'T Type Strainers',
-      subtitle: 'Horizontal High-Velocity Pipeline Strainers (Class 150# – 1500#)',
-      category: 'filtration',
-      schematic: 'strainer',
-      image: 'assets/images/products/strainer-t-type.png',
-      images: [
-        { src: 'assets/images/products/strainer-t-type.png', label: 'Through-Bolt Flanged T-Type Strainer' }
-      ],
-      cadImages: [],
-      sizeRange: '2" – 24" (DN 50 – DN 600)',
-      pressureClasses: ['150#', '300#', '600#', '900#', '1500#'],
-      materials: ['CF8', 'CF8M', 'WCB'],
-      endConnections: ['Flanged (RF/FF)', 'RTJ', 'Butt Weld'],
-      standardsBadge: 'ASME Class 150 – 1500 • Horizontal Line',
-      summary: 'Heavy-duty T-Type Strainers built for horizontal high-pressure pipelines featuring stainless steel perforated screens and through-bolt covers for clean in-line maintenance.',
-      features: [
-        'Engineered for horizontal installations with stainless steel perforated screens',
-        'Through-bolt cover is supplied as standard for secure high-pressure sealing',
-        'Ratings: ASME Class 150, 300, 600, 900 & 1500 (higher class ratings upon request)',
-        'End Connections: Flat Faced, Raised Faced, Ring Joint (RTJ) & Butt Welded Flanged',
-        'Optional Accessories: Differential pressure indicator/gauges, special cover arrangement, spare screens, gaskets & fasteners'
-      ],
-      standards: [
-        { item: 'Pressure Ratings', std: 'ASME Class 150 / 300 / 600 / 900 / 1500' },
-        { item: 'End Connections', std: 'FF, RF, RTJ Flanged, Butt Welded Flanged' },
-        { item: 'Screen Element', std: 'Stainless Steel Perforated / Custom Mesh' },
-        { item: 'Cover Design', std: 'Through-Bolt Cover Standard' }
-      ],
-      bom: [
-        { part: 'Tee Body & Cover', wcb: 'Carbon Steel', cf8: 'Stainless Steel 304', cf8m: 'Stainless Steel 316' },
-        { part: 'Perforated Screen', wcb: 'SS 304 / SS 316', cf8: 'SS 304', cf8m: 'SS 316' },
-        { part: 'Through Bolts & Gasket', wcb: 'ASTM A193 B7 / Spiral Wound', cf8: 'Gr. B8 / Spiral Wound', cf8m: 'Gr. B8M / Spiral Wound' }
-      ],
-      dimensions: {
-        'T-Type Strainer Specification Matrix': {
-          headers: ['Attribute', 'Standard Offering', 'Optional Upgrade'],
-          rows: [
-            ['Orientation', 'Horizontal pipeline installation', 'Custom branch / drain orientation'],
-            ['ASME Pressure Classes', 'Class 150, 300, 600, 900, 1500', 'Higher class ratings upon request'],
-            ['Materials', 'Stainless Steel, Carbon Steel', 'Other alloys upon request'],
-            ['End Connections', 'FF, RF, RTJ, Butt Welded Flanged', 'Custom ASME / DIN flange drilling'],
-            ['Accessories & Spares', 'Through-bolt cover, SS perforated screen', 'DP gauge, custom mesh & spare screens']
+            ['Size Range', '1/4" – 12" (6mm NB to 300mm NB)'],
+            ['Construction', 'Annular Corrugated Hose (Close Pitch on Request)'],
+            ['Braiding', 'Single & Double Stainless Steel Braid'],
+            ['End Connections', 'Wide variety of Threaded, Flanged & Welded Ends'],
+            ['Pump Service', 'Flexible Pump Connectors & Thermal Compensation'],
+            ['Specialty Linings & Prep', 'Jacketed Hose, PTFE Lining, Cleaned for Oxygen Service']
           ]
         }
       }
@@ -1609,9 +919,10 @@ const ASME_FLANGE_MATRIX = {
 };
 
 function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
-  const stroke = '#007A8C';
-  const fillDark = 'rgba(241, 245, 249, 0.95)';
-  const accent = '#0284C7';
+  const stroke = '#1E40AF';
+  const fillDark = 'rgba(239, 246, 255, 0.96)';
+  const accent = '#2563EB';
+  const softBlue = '#60A5FA';
 
   const svgs = {
     ball: `
@@ -1619,10 +930,10 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
         <rect x="28" y="34" width="12" height="72" rx="3" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <rect x="180" y="34" width="12" height="72" rx="3" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <path d="M40 48H68L82 36H138L152 48H180V92H152L138 104H82L68 92H40V48Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <circle cx="110" cy="70" r="24" fill="rgba(0, 210, 230, 0.12)" stroke="${stroke}" stroke-width="2"/>
+        <circle cx="110" cy="70" r="24" fill="rgba(37, 99, 235, 0.10)" stroke="${stroke}" stroke-width="2"/>
         <line x1="86" y1="70" x2="134" y2="70" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
         <rect x="103" y="18" width="14" height="18" rx="2" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <path d="M110 18H168" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M110 18H168" stroke="${softBlue}" stroke-width="4" stroke-linecap="round"/>
         <circle cx="110" cy="18" r="4" fill="${stroke}"/>
       </svg>`,
     gate: `
@@ -1630,9 +941,9 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
         <rect x="34" y="54" width="11" height="66" rx="2.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <rect x="175" y="54" width="11" height="66" rx="2.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <path d="M45 68H80V52H140V68H175V106H140V120H80V106H45V68Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <path d="M98 62H122L118 112H102L98 62Z" fill="rgba(0, 210, 230, 0.2)" stroke="${stroke}" stroke-width="1.8"/>
+        <path d="M98 62H122L118 112H102L98 62Z" fill="rgba(37, 99, 235, 0.16)" stroke="${stroke}" stroke-width="1.8"/>
         <rect x="92" y="24" width="36" height="28" rx="3" stroke="${stroke}" stroke-width="1.8" stroke-dasharray="3 2"/>
-        <line x1="110" y1="12" x2="110" y2="62" stroke="#94A3B8" stroke-width="3"/>
+        <line x1="110" y1="12" x2="110" y2="62" stroke="#64748B" stroke-width="3"/>
         <ellipse cx="110" cy="13" rx="28" ry="4.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
       </svg>`,
     globe: `
@@ -1643,7 +954,7 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
         <path d="M45 72H79M141 72H175M45 102H79M141 102H175" stroke="${stroke}" stroke-width="2"/>
         <path d="M84 92H102L110 82L118 92H136" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="96" y="26" width="28" height="30" rx="3" fill="${fillDark}" stroke="${stroke}" stroke-width="1.8"/>
-        <line x1="110" y1="12" x2="110" y2="82" stroke="#94A3B8" stroke-width="3"/>
+        <line x1="110" y1="12" x2="110" y2="82" stroke="#64748B" stroke-width="3"/>
         <ellipse cx="110" cy="13" rx="26" ry="4.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
       </svg>`,
     'swing-check': `
@@ -1651,80 +962,19 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
         <rect x="34" y="52" width="11" height="64" rx="2.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <rect x="175" y="52" width="11" height="64" rx="2.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <path d="M45 66H78V42H142V66H175V102H142C132 118 88 118 78 102H45V66Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <rect x="74" y="34" width="72" height="10" rx="2" fill="rgba(0, 139, 155, 0.3)" stroke="${stroke}" stroke-width="2"/>
+        <rect x="74" y="34" width="72" height="10" rx="2" fill="rgba(37, 99, 235, 0.22)" stroke="${stroke}" stroke-width="2"/>
         <circle cx="96" cy="56" r="4" fill="${stroke}"/>
         <path d="M96 56L124 88" stroke="${stroke}" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M62 84H88M83 79L88 84L83 89" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`,
-    'dual-plate': `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="110" cy="70" rx="44" ry="48" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
-        <ellipse cx="110" cy="70" rx="33" ry="37" fill="rgba(0, 210, 230, 0.08)" stroke="${accent}" stroke-width="1.8"/>
-        <line x1="110" y1="22" x2="110" y2="118" stroke="${stroke}" stroke-width="3"/>
-        <path d="M106 38C90 44 86 96 106 102" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 2"/>
-        <path d="M114 38C130 44 134 96 114 102" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 2"/>
-        <circle cx="110" cy="18" r="5" stroke="${stroke}" stroke-width="2"/>
-      </svg>`,
-    'single-plate': `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="110" cy="74" r="44" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
-        <circle cx="110" cy="74" r="32" stroke="${accent}" stroke-width="1.8"/>
-        <circle cx="110" cy="76" r="24" fill="rgba(0, 210, 230, 0.16)" stroke="${stroke}" stroke-width="2"/>
-        <line x1="92" y1="54" x2="128" y2="54" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="110" cy="21" r="6" stroke="${stroke}" stroke-width="2"/>
-        <line x1="110" y1="27" x2="110" y2="30" stroke="${stroke}" stroke-width="2"/>
+        <path d="M62 84H88M83 79L88 84L83 89" stroke="${softBlue}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`,
     butterfly: `
       <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="110" cy="84" rx="34" ry="38" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
         <ellipse cx="110" cy="84" rx="25" ry="29" stroke="${accent}" stroke-width="3"/>
-        <line x1="110" y1="30" x2="110" y2="124" stroke="#E2E8F0" stroke-width="2.5"/>
-        <ellipse cx="110" cy="84" rx="10" ry="26" fill="rgba(0, 210, 230, 0.22)" stroke="${stroke}" stroke-width="1.8"/>
+        <line x1="110" y1="30" x2="110" y2="124" stroke="#93C5FD" stroke-width="2.5"/>
+        <ellipse cx="110" cy="84" rx="10" ry="26" fill="rgba(37, 99, 235, 0.18)" stroke="${stroke}" stroke-width="1.8"/>
         <rect x="96" y="18" width="28" height="14" rx="2.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
         <path d="M110 22H165L160 28H110" fill="${accent}" stroke="${stroke}" stroke-width="1.5"/>
-      </svg>`,
-    knife: `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="82" y="54" width="56" height="66" rx="6" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <circle cx="110" cy="88" r="21" fill="rgba(0, 210, 230, 0.14)" stroke="${stroke}" stroke-width="2"/>
-        <path d="M96 42H124V86L110 96L96 86V42Z" fill="rgba(56, 189, 248, 0.25)" stroke="#38BDF8" stroke-width="1.8"/>
-        <line x1="90" y1="20" x2="90" y2="54" stroke="#94A3B8" stroke-width="2.5"/>
-        <line x1="130" y1="20" x2="130" y2="54" stroke="#94A3B8" stroke-width="2.5"/>
-        <line x1="110" y1="14" x2="110" y2="42" stroke="${stroke}" stroke-width="3"/>
-        <ellipse cx="110" cy="14" rx="28" ry="4" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-      </svg>`,
-    pulp: `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M78 46H142V120H78V46Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <circle cx="110" cy="86" r="23" fill="rgba(0, 139, 155, 0.22)" stroke="${stroke}" stroke-width="2"/>
-        <rect x="98" y="24" width="24" height="22" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <line x1="110" y1="12" x2="110" y2="62" stroke="#E2E8F0" stroke-width="3"/>
-        <ellipse cx="110" cy="13" rx="28" ry="4.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-      </svg>`,
-    forged: `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M56 72H82V54H138V72H164V106H138V116H82V106H56V72Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
-        <rect x="86" y="42" width="48" height="12" rx="2" fill="rgba(0, 139, 155, 0.35)" stroke="${stroke}" stroke-width="2"/>
-        <rect x="96" y="24" width="28" height="18" rx="2" fill="${fillDark}" stroke="${stroke}" stroke-width="1.8"/>
-        <line x1="110" y1="12" x2="110" y2="88" stroke="#E2E8F0" stroke-width="3"/>
-        <ellipse cx="110" cy="13" rx="26" ry="4.5" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
-      </svg>`,
-    'forged-check': `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M54 66H80V44H140V66H166V104H140V114H80V104H54V66Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
-        <rect x="84" y="34" width="52" height="10" rx="2" fill="rgba(0, 210, 230, 0.25)" stroke="${stroke}" stroke-width="2"/>
-        <path d="M104 48V74M116 48V74" stroke="${accent}" stroke-width="2" stroke-dasharray="3 2"/>
-        <rect x="100" y="74" width="20" height="14" rx="2" fill="rgba(0, 210, 230, 0.3)" stroke="${stroke}" stroke-width="2"/>
-      </svg>`,
-    'ball-3pc': `
-      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="50" y="54" width="24" height="52" rx="3" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <rect x="74" y="48" width="72" height="64" rx="4" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <rect x="146" y="54" width="24" height="52" rx="3" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
-        <line x1="46" y1="54" x2="174" y2="54" stroke="#94A3B8" stroke-width="2"/>
-        <line x1="46" y1="106" x2="174" y2="106" stroke="#94A3B8" stroke-width="2"/>
-        <circle cx="110" cy="80" r="18" fill="rgba(0, 210, 230, 0.16)" stroke="${stroke}" stroke-width="2"/>
-        <path d="M110 48V28H166" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
       </svg>`,
     strainer: `
       <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1733,6 +983,37 @@ function getValveSchematicSVG(type, sizeClass = 'w-full h-36') {
         <path d="M45 46H175V76H132L152 106L124 122L94 76H45V46Z" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
         <line x1="104" y1="74" x2="132" y2="115" stroke="${accent}" stroke-width="3" stroke-dasharray="3 3"/>
         <line x1="120" y1="124" x2="156" y2="103" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    flanges: `
+      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="96" cy="70" r="44" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="96" cy="70" r="24" stroke="${accent}" stroke-width="2"/>
+        <circle cx="96" cy="70" r="14" fill="#DBEAFE" stroke="${stroke}" stroke-width="1.8"/>
+        <path d="M138 42H172V98H138" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
+        <circle cx="96" cy="36" r="3" fill="${stroke}"/><circle cx="96" cy="104" r="3" fill="${stroke}"/>
+        <circle cx="62" cy="70" r="3" fill="${stroke}"/><circle cx="130" cy="70" r="3" fill="${stroke}"/>
+      </svg>`,
+    fasteners: `
+      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="54" width="22" height="32" rx="4" fill="${fillDark}" stroke="${stroke}" stroke-width="2.2"/>
+        <rect x="62" y="61" width="110" height="18" rx="2" fill="${fillDark}" stroke="${stroke}" stroke-width="2"/>
+        <line x1="90" y1="61" x2="90" y2="79" stroke="${accent}" stroke-width="2"/>
+        <line x1="104" y1="61" x2="104" y2="79" stroke="${accent}" stroke-width="2"/>
+        <line x1="118" y1="61" x2="118" y2="79" stroke="${accent}" stroke-width="2"/>
+        <rect x="132" y="52" width="18" height="36" rx="3" fill="#DBEAFE" stroke="${stroke}" stroke-width="2"/>
+      </svg>`,
+    gaskets: `
+      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="70" r="46" fill="${fillDark}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="110" cy="70" r="36" stroke="${accent}" stroke-width="2" stroke-dasharray="4 2"/>
+        <circle cx="110" cy="70" r="24" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.2"/>
+      </svg>`,
+    hose: `
+      <svg viewBox="0 0 220 140" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M46 94C46 48 80 34 110 34C140 34 174 48 174 94" stroke="${stroke}" stroke-width="14" stroke-linecap="round"/>
+        <path d="M46 94C46 48 80 34 110 34C140 34 174 48 174 94" stroke="#93C5FD" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <rect x="36" y="92" width="20" height="20" rx="3" fill="#DBEAFE" stroke="${stroke}" stroke-width="2"/>
+        <rect x="164" y="92" width="20" height="20" rx="3" fill="#DBEAFE" stroke="${stroke}" stroke-width="2"/>
       </svg>`
   };
   return svgs[type] || svgs.ball;
@@ -1746,32 +1027,87 @@ function escapeHtmlText(text) {
     .replace(/"/g, '&quot;');
 }
 
+const LOCAL_API_CANDIDATES = ['http://127.0.0.1:58080', 'http://127.0.0.1:8081', 'http://127.0.0.1:8080'];
+const LOCAL_API_STORAGE_KEY = 'jasvi_local_api_base';
+
+function isLocalhostHost() {
+  const h = (window.location.hostname || '').toLowerCase();
+  return h === 'localhost' || h === '127.0.0.1';
+}
+
+function parseExplicitLocalApiOverride() {
+  if (!isLocalhostHost()) return '';
+  try {
+    const raw = new URLSearchParams(window.location.search).get('api');
+    if (raw && /^http:\/\/(127\.0\.0\.1|localhost)(:\d{2,5})$/i.test(raw.trim())) {
+      const clean = raw.trim().replace(/\/+$/, '');
+      window.sessionStorage.setItem(LOCAL_API_STORAGE_KEY, clean);
+      return clean;
+    }
+  } catch (_) {}
+  return '';
+}
+
 function getErpApiBase() {
   if (window.JASVI_API_BASE) return String(window.JASVI_API_BASE).replace(/\/+$/, '');
   const h = (window.location.hostname || '').toLowerCase();
   if (h === 'web-uat.jasviindustries.in' || h.includes('-uat')) return 'https://api-uat.jasviindustries.in';
   if (h === 'jasviindustries.in' || h === 'www.jasviindustries.in') return 'https://api.jasviindustries.in';
-  if (h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:8081';
+  if (isLocalhostHost()) {
+    const queryOverride = parseExplicitLocalApiOverride();
+    if (queryOverride) return queryOverride;
+    try {
+      const remembered = window.sessionStorage.getItem(LOCAL_API_STORAGE_KEY);
+      if (remembered && /^http:\/\/(127\.0\.0\.1|localhost)(:\d{2,5})$/i.test(remembered)) {
+        return remembered;
+      }
+    } catch (_) {}
+    return LOCAL_API_CANDIDATES[0];
+  }
   return 'https://api.jasviindustries.in';
+}
+
+async function postEnquiryToBase(baseUrl, endpointPath, payload, signal) {
+  const res = await fetch(baseUrl + endpointPath, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload),
+    signal
+  });
+  const text = await res.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch (_) {}
+  if (!res.ok) {
+    const httpErr = new Error(data.message || ('Server returned HTTP ' + res.status));
+    httpErr.isHttpResponse = true;
+    throw httpErr;
+  }
+  return data;
 }
 
 async function submitPublicEnquiry(endpointPath, payload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
+  const primaryBase = getErpApiBase();
   try {
-    const res = await fetch(getErpApiBase() + endpointPath, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-    const text = await res.text();
-    let data = {};
-    try { data = text ? JSON.parse(text) : {}; } catch (_) {}
-    if (!res.ok) {
-      throw new Error(data.message || ('Server returned HTTP ' + res.status));
+    return await postEnquiryToBase(primaryBase, endpointPath, payload, controller.signal);
+  } catch (err) {
+    const hasExplicitOverride = Boolean(window.JASVI_API_BASE || parseExplicitLocalApiOverride());
+    if (err && !err.isHttpResponse && err.name !== 'AbortError' && isLocalhostHost() && !hasExplicitOverride) {
+      for (const candidate of LOCAL_API_CANDIDATES) {
+        if (candidate === primaryBase) continue;
+        try {
+          const data = await postEnquiryToBase(candidate, endpointPath, payload, controller.signal);
+          try { window.sessionStorage.setItem(LOCAL_API_STORAGE_KEY, candidate); } catch (_) {}
+          return data;
+        } catch (candidateErr) {
+          if (candidateErr && (candidateErr.isHttpResponse || candidateErr.name === 'AbortError')) {
+            throw candidateErr;
+          }
+        }
+      }
     }
-    return data;
+    throw err;
   } finally {
     clearTimeout(timer);
   }
@@ -1786,8 +1122,8 @@ function showToast(title, message, type = 'info') {
     document.body.appendChild(container);
   }
   const toast = document.createElement('div');
-  const borderClass = type === 'error' ? 'border-rose-400/60' : (type === 'success' ? 'border-emerald-400/50' : 'border-cyan-400/50');
-  const badgeColor = type === 'error' ? 'text-rose-700' : (type === 'success' ? 'text-emerald-700' : 'text-teal-700');
+  const borderClass = type === 'error' ? 'border-rose-400/60' : (type === 'success' ? 'border-emerald-400/50' : 'border-blue-400/50');
+  const badgeColor = type === 'error' ? 'text-rose-700' : (type === 'success' ? 'text-emerald-700' : 'text-blue-800');
 
   toast.className = 'pointer-events-auto glass-panel ' + borderClass + ' rounded-2xl p-4 max-w-xs shadow-2xl transform transition-all duration-300 translate-x-4 opacity-0';
   toast.innerHTML = `
@@ -1812,7 +1148,7 @@ function showToast(title, message, type = 'info') {
 function renderSocialIconsHTML(sizeClass = 'w-9 h-9') {
   return `
     <a href="${SITE_CONFIG.socials.linkedin}" target="_blank" rel="noopener noreferrer" title="LinkedIn (${SITE_CONFIG.companyName})"
-       class="${sizeClass} rounded-xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 flex items-center justify-center text-slate-600 hover:text-sky-700 shadow-sm transition">
+       class="${sizeClass} rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 flex items-center justify-center text-slate-600 hover:text-blue-700 shadow-sm transition">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
     </a>
     <button type="button" onclick="openDirectAdminInquiryModal()" title="Quick Inquiry (WhatsApp & Email Connect)" aria-label="Open quick inquiry form"
@@ -1829,52 +1165,52 @@ function ensureDirectAdminInquiryDialog() {
   dlg = document.createElement('dialog');
   dlg.id = 'direct-admin-inquiry-dialog';
   dlg.setAttribute('aria-labelledby', 'direct-admin-inquiry-title');
-  dlg.className = 'p-0 rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl w-[92vw] max-w-lg backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm m-auto';
+  dlg.className = 'p-0 rounded-3xl border border-blue-200 bg-white text-slate-900 shadow-2xl w-[92vw] max-w-lg backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm m-auto';
   dlg.innerHTML = `
     <div class="p-6 sm:p-7 space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <p class="text-[11px] font-mono uppercase tracking-widest text-emerald-700 font-bold">Instant Connect</p>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-blue-700 font-bold">Instant Connect • Jasvi Industries</p>
           <h3 id="direct-admin-inquiry-title" class="text-lg font-extrabold text-slate-900 mt-0.5">Instant Engineering &amp; Sales Connect</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Share your requirement below and our engineering &amp; sales team will reach out on WhatsApp or email shortly.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Share your valve, flange, fastener, gasket or hose requirement and our team will connect shortly.</p>
         </div>
         <button type="button" id="direct-inq-close" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">&times;</button>
       </div>
-      <div id="direct-inq-banner" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800 font-medium"></div>
+      <div id="direct-inq-banner" class="hidden rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 font-medium"></div>
       <form id="direct-inq-form" class="space-y-3">
         <input type="text" id="direct-inq-hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="direct-inq-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
             <input id="direct-inq-name" type="text" required autocomplete="name" placeholder="Your name"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
           </div>
           <div>
             <label for="direct-inq-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile / WhatsApp No *</label>
-            <input id="direct-inq-phone" type="tel" required autocomplete="tel" placeholder="+91 98XXXXXXXX"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+            <input id="direct-inq-phone" type="tel" required autocomplete="tel" placeholder="+91 72280 99500"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="direct-inq-company" class="block text-xs font-semibold text-slate-700 mb-1">Company</label>
             <input id="direct-inq-company" type="text" autocomplete="organization" placeholder="Company name"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
           </div>
           <div>
             <label for="direct-inq-email" class="block text-xs font-semibold text-slate-700 mb-1">Email (optional)</label>
             <input id="direct-inq-email" type="email" autocomplete="email" placeholder="name@company.com"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
           </div>
         </div>
         <div>
           <label for="direct-inq-msg" class="block text-xs font-semibold text-slate-700 mb-1">Requirement / Message *</label>
-          <textarea id="direct-inq-msg" rows="3" required placeholder="Tell us the valve type, NPS size, pressure class, quantity, or question..."
-                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+          <textarea id="direct-inq-msg" rows="3" required placeholder="Tell us the product, NPS/M size, pressure rating, MOC, or quantity..."
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"></textarea>
         </div>
         <div class="flex items-center justify-end gap-2.5 pt-1">
           <button type="button" id="direct-inq-cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Cancel</button>
-          <button type="submit" id="direct-inq-submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm">Send Message</button>
+          <button type="submit" id="direct-inq-submit" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold shadow-sm">Send Message</button>
         </div>
       </form>
     </div>
@@ -1927,11 +1263,11 @@ function ensureDirectAdminInquiryDialog() {
       closeDlg();
       showToast(
         refNo ? `Message Sent • ${refNo}` : 'Message Sent',
-        'Thank you! Our team has received your inquiry and will connect with you shortly.',
+        'Thank you! Our engineering & sales team has received your inquiry.',
         'success'
       );
     } catch (err) {
-      showToast('Unable to Send Right Now', err?.message || 'Please retry shortly or call +91 95126 90771.', 'error');
+      showToast('Unable to Send Right Now', err?.message || 'Please retry shortly or call +91 72280 99500.', 'error');
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -1974,7 +1310,7 @@ function setModalRating(num) {
   currentModalRating = num;
   document.querySelectorAll('.modal-star').forEach((btn, idx) => {
     if (idx + 1 === num) {
-      btn.className = 'modal-star p-2 rounded-xl bg-amber-500/20 text-amber-500 border border-amber-400 text-sm font-bold';
+      btn.className = 'modal-star p-2 rounded-xl bg-amber-500/20 text-amber-600 border border-amber-400 text-sm font-bold';
     } else {
       btn.className = 'modal-star p-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-sm font-bold';
     }
@@ -2008,7 +1344,7 @@ async function handleQuickFeedbackSubmit(e) {
     });
     closeFeedbackModal();
     const refTag = res && res.enquiryNo ? ` (${res.enquiryNo})` : '';
-    showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been received by our team.`, 'success');
+    showToast('Feedback Recorded' + refTag, `Thank you, ${name}! Your ${currentModalRating}-star feedback has been received.`, 'success');
     if (form) form.reset();
   } catch (err) {
     showToast('Submission Delayed', err?.message || 'Unable to reach server right now. Please try again or visit the Contact page.', 'error');
@@ -2046,7 +1382,13 @@ function initializeSharedPageElements() {
   if (footerMap) footerMap.href = SITE_CONFIG.googleMapsUrl;
 
   const footerAddr = document.getElementById('footer-address-text');
-  if (footerAddr) footerAddr.textContent = SITE_CONFIG.address;
+  if (footerAddr) footerAddr.textContent = SITE_CONFIG.officeAddress;
+
+  const footerFactoryMap = document.getElementById('footer-factory-map-link');
+  if (footerFactoryMap) footerFactoryMap.href = SITE_CONFIG.factoryMapsUrl;
+
+  const footerFactoryText = document.getElementById('footer-factory-text');
+  if (footerFactoryText) footerFactoryText.textContent = SITE_CONFIG.factoryAddress;
 
   const footerPhone = document.getElementById('footer-phone-link');
   if (footerPhone) {
@@ -2054,9 +1396,21 @@ function initializeSharedPageElements() {
     footerPhone.textContent = SITE_CONFIG.phoneDisplay;
   }
 
+  const footerPhone2 = document.getElementById('footer-phone2-link');
+  if (footerPhone2) {
+    footerPhone2.href = 'tel:' + SITE_CONFIG.phoneSecondaryRaw;
+    footerPhone2.textContent = SITE_CONFIG.phoneSecondaryDisplay;
+  }
+
   const footerEmail = document.getElementById('footer-email-link');
   if (footerEmail) {
     footerEmail.href = 'mailto:' + SITE_CONFIG.email;
     footerEmail.textContent = SITE_CONFIG.email;
+  }
+
+  const footerEmail2 = document.getElementById('footer-email2-link');
+  if (footerEmail2) {
+    footerEmail2.href = 'mailto:' + SITE_CONFIG.emailSecondary;
+    footerEmail2.textContent = SITE_CONFIG.emailSecondary;
   }
 }

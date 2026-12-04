@@ -77,7 +77,7 @@
       keyLight.castShadow = true;
       this.scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0x0284C7, 0.7);
+      const fillLight = new THREE.DirectionalLight(0x2563EB, 0.7);
       fillLight.position.set(-6, 3, -4);
       this.scene.add(fillLight);
 
@@ -122,7 +122,7 @@
       });
 
       const handwheelMat = new THREE.MeshStandardMaterial({
-        color: 0x0284C7, // Hydraulic Azure Handwheel
+        color: 0x2563EB, // Light Navy Cobalt Handwheel
         metalness: 0.45,
         roughness: 0.35
       });
@@ -193,7 +193,7 @@
     setupFlowParticles() {
       const particleCount = 28;
       const geom = new THREE.SphereGeometry(0.04, 8, 8);
-      const mat = new THREE.MeshBasicMaterial({ color: 0x0284C7, transparent: true, opacity: 0.85 });
+      const mat = new THREE.MeshBasicMaterial({ color: 0x2563EB, transparent: true, opacity: 0.85 });
 
       for (let i = 0; i < particleCount; i++) {
         const p = new THREE.Mesh(geom, mat);

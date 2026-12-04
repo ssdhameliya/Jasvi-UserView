@@ -1,32 +1,32 @@
 /* ==========================================================================
    Jasvi Industries - UserView Showcase
-   Theme: "Architectural Precision & Studio Flow Engineering" (Pure Swiss Light Mode)
-   Aesthetic: Swiss Minimalist Precision x MotionSites x ReactBits Craft
-   Grounded in ASME B16.34, API 6D, API 600, API 607 & API 598 Standards
+   Theme: "Architectural Precision & Studio Flow Engineering" (Light Navy Studio)
+   Aesthetic: Light Navy Blue Glassmorphism x Engineering Precision
+   Grounded in ASME B16.34, B16.5, B16.20, API 6D, API 600, API 607, EN 853 & API 598
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800&display=swap');
 
 :root {
-  /* Pristine Architectural White & Studio Platinum Palette */
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #F8FAFC;
+  /* Light Navy Blue & Crisp White Studio Palette */
+  --bg-canvas: #F1F6FC;
+  --bg-surface: #FFFFFF;
   --bg-surface-elevated: #FFFFFF;
   --bg-card: rgba(255, 255, 255, 0.96);
   --bg-card-hover: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.88);
-  --bg-panel: #F1F5F9;
-  --bg-stage: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F8FAFC 60%, #E2E8F0 100%);
+  --bg-glass: rgba(255, 255, 255, 0.90);
+  --bg-panel: #EBF2FC;
+  --bg-stage: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F1F6FC 60%, #DBEAFE 100%);
 
-  /* Engineering Accents */
-  --accent-azure: #0284C7;
-  --accent-azure-hover: #0369A1;
-  --accent-azure-subtle: rgba(2, 132, 199, 0.08);
-  --accent-azure-border: rgba(2, 132, 199, 0.25);
-  --accent-azure-glow: rgba(2, 132, 199, 0.20);
+  /* Light Navy & Cobalt Engineering Accents */
+  --accent-azure: #1E40AF;
+  --accent-azure-hover: #1D4ED8;
+  --accent-azure-subtle: rgba(30, 64, 175, 0.08);
+  --accent-azure-border: rgba(37, 99, 235, 0.25);
+  --accent-azure-glow: rgba(37, 99, 235, 0.20);
 
-  --accent-cobalt: #1E40AF;
-  --accent-cobalt-subtle: rgba(30, 64, 175, 0.08);
+  --accent-cobalt: #1E3A8A;
+  --accent-cobalt-subtle: rgba(30, 58, 138, 0.08);
 
   --accent-amber: #D97706;
   --accent-amber-subtle: rgba(217, 119, 6, 0.08);
@@ -34,8 +34,8 @@
   --accent-emerald: #059669;
   --accent-emerald-subtle: rgba(5, 150, 105, 0.08);
 
-  --accent-cyan: #0891B2;
-  --accent-cyan-subtle: rgba(8, 145, 178, 0.08);
+  --accent-cyan: #2563EB;
+  --accent-cyan-subtle: rgba(37, 99, 235, 0.08);
 
   /* Deep Slate Typography */
   --text-primary: #0F172A;
@@ -252,7 +252,18 @@ img {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1440px) {
+  .header-facility-status {
+    display: none;
+  }
+}
+
+.header-phone-link {
+  white-space: nowrap;
 }
 
 .nav-link {
@@ -1349,6 +1360,10 @@ img {
     grid-template-columns: 1fr;
   }
   .header-nav {
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+  .header-phone-link {
     display: none;
   }
   .lab-grid {
@@ -1356,6 +1371,12 @@ img {
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-nav {
+    display: none;
   }
 }
 
