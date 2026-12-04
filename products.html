@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Products Catalog (18 Certified Lines) | DS Industries &bull; Jasvi Industries</title>
+  <title>Products Catalog (11 Brochure Lines) | Jasvi Industries</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,10 +18,12 @@
           },
           colors: {
             ds: {
-              bg: '#F4F7FB',
+              bg: '#F1F6FC',
               surface: '#FFFFFF',
-              teal: '#007A8C',
-              cyan: '#0284C7',
+              navy: '#1E40AF',
+              blue: '#2563EB',
+              teal: '#1E40AF',
+              cyan: '#2563EB',
               slate: '#0F172A'
             }
           }
@@ -31,59 +33,55 @@
   </script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="min-h-screen flex flex-col selection:bg-sky-500/20 selection:text-sky-900">
+<body class="min-h-screen flex flex-col selection:bg-blue-500/20 selection:text-blue-900">
 
-  <!-- Subtle Architectural Ambient Glows -->
+  <!-- Subtle Light Navy Ambient Glows -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-sky-400/10 blur-[120px]"></div>
-    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-teal-500/8 blur-[130px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-slate-300/25 blur-[130px]"></div>
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-blue-500/12 blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-indigo-500/10 blur-[130px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-sky-300/20 blur-[130px]"></div>
   </div>
 
   <!-- GLOBAL STICKY GLASS NAVBAR -->
-  <header id="global-navbar" class="sticky top-0 z-50 glass-panel border-b border-slate-200/90">
+  <header id="global-navbar" class="sticky top-0 z-50 glass-panel border-b border-blue-100">
     <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:py-4 gap-4">
-        <!-- Top Row: Brand Logo + Mobile Actions -->
         <div class="flex items-center justify-between gap-4">
           <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 flex items-center justify-center shadow-md group-hover:border-teal-500 transition">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-700 border border-blue-500/40 flex items-center justify-center shadow-md shadow-blue-900/20 group-hover:border-blue-400 transition">
               <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M26 5C14.954 5 6 13.954 6 25C6 36.046 14.954 45 26 45" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-                <rect x="11" y="13" width="5" height="22" rx="1.2" fill="#008B9B"/>
-                <rect x="18" y="17" width="5" height="18" rx="1.2" fill="#38BDF8"/>
-                <path d="M27 16H37C38.657 16 40 17.343 40 19V22.5C40 24.157 38.657 25.5 37 25.5H30C28.343 25.5 27 26.843 27 28.5V32C27 33.657 28.343 35 30 35H40" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="18" stroke="#93C5FD" stroke-width="2" stroke-dasharray="78 24" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="12.5" stroke="#DBEAFE" stroke-width="1.6" stroke-dasharray="44 20" stroke-linecap="round"/>
+                <path d="M27 12V28.5C27 32.642 23.642 36 19.5 36C17.2 36 15.2 34.95 14 33.2" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+                <circle cx="27" cy="12" r="2.2" fill="#60A5FA"/>
               </svg>
             </div>
             <div class="shrink-0 min-w-max">
-              <span class="text-xl sm:text-2xl font-extrabold tracking-wider text-slate-900 block leading-none">DS INDUSTRIES</span>
-              <p class="text-[10px] sm:text-[11px] tracking-wide text-teal-700 font-semibold mt-1 whitespace-nowrap">Jasvi Industries Flow Systems &bull; Precision &amp; Performance</p>
+              <span class="text-xl sm:text-2xl font-extrabold tracking-wider text-slate-900 block leading-none">JASVI INDUSTRIES</span>
+              <p class="text-[10px] sm:text-[11px] tracking-wide text-blue-800 font-semibold mt-1 whitespace-nowrap">An ISO 9001 : 2015 Company</p>
             </div>
           </a>
 
-          <!-- Mobile Right Actions -->
           <div class="flex md:hidden items-center gap-2">
             <div class="flex items-center gap-1" id="mobile-social-icons"></div>
-            <a href="contact.html" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-700 via-teal-800 to-cyan-800 hover:from-teal-600 hover:to-cyan-600 text-white text-xs font-bold shadow-sm border border-teal-400/30 transition">
+            <a href="contact.html" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-700 hover:to-indigo-600 text-white text-xs font-bold shadow-sm border border-blue-400/30 transition">
               <span>Contact Us</span>
             </a>
           </div>
         </div>
 
-        <!-- Always-Visible Horizontal Menu Bar -->
-        <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none py-1.5 px-2 bg-slate-100/90 rounded-2xl border border-slate-200/90">
-          <a href="index.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Home</a>
-          <a href="products.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-bold whitespace-nowrap bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-600 text-white shadow-md shadow-teal-700/20 border border-teal-500/30 backdrop-blur-md transition">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/20 text-white font-bold">18</span></a>
-          <a href="engineering-lab.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Engineering Lab</a>
-          <a href="about.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">About Us</a>
-          <a href="contact.html" class="nav-link px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap text-slate-700 hover:text-teal-900 hover:bg-white/90 transition duration-200">Contact &amp; Feedback</a>
+        <nav class="flex items-center gap-1 lg:gap-1.5 overflow-x-auto scrollbar-none py-1.5 px-2 bg-blue-50/75 rounded-2xl border border-blue-100">
+          <a href="index.html" class="nav-link px-2.5 lg:px-3 py-2 rounded-xl text-xs sm:text-sm shrink-0 font-semibold whitespace-nowrap text-slate-700 hover:text-blue-900 hover:bg-white/95 transition duration-200">Home</a>
+          <a href="products.html" class="nav-link px-2.5 lg:px-3 py-2 rounded-xl text-xs sm:text-sm shrink-0 font-bold whitespace-nowrap bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 text-white shadow-md shadow-blue-800/25 border border-blue-500/30 backdrop-blur-md transition">Products <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/20 text-white font-bold">11</span></a>
+          <a href="engineering-lab.html" class="nav-link px-2.5 lg:px-3 py-2 rounded-xl text-xs sm:text-sm shrink-0 font-semibold whitespace-nowrap text-slate-700 hover:text-blue-900 hover:bg-white/95 transition duration-200">Engineering Lab</a>
+          <a href="about.html" class="nav-link px-2.5 lg:px-3 py-2 rounded-xl text-xs sm:text-sm shrink-0 font-semibold whitespace-nowrap text-slate-700 hover:text-blue-900 hover:bg-white/95 transition duration-200">About Us</a>
+          <a href="contact.html" class="nav-link px-2.5 lg:px-3 py-2 rounded-xl text-xs sm:text-sm shrink-0 font-semibold whitespace-nowrap text-slate-700 hover:text-blue-900 hover:bg-white/95 transition duration-200">Contact &amp; Feedback</a>
         </nav>
 
-        <!-- Desktop Right Social Icons + Direct Contact Us Button -->
         <div class="hidden md:flex items-center gap-3 shrink-0">
-          <div class="flex items-center gap-1.5 pr-2.5 border-r border-slate-200" id="header-social-icons"></div>
-          <a href="contact.html" class="relative flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 via-teal-800 to-cyan-800 hover:from-teal-600 hover:to-cyan-600 text-white text-xs sm:text-sm md:text-base font-bold shadow-md shadow-teal-900/20 border border-teal-400/40 backdrop-blur-md transition-all hover:shadow-lg hover:shadow-teal-700/30 hover:-translate-y-0.5">
-            <svg class="w-4 h-4 shrink-0 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="flex items-center gap-1.5 pr-2.5 border-r border-blue-100" id="header-social-icons"></div>
+          <a href="contact.html" class="relative flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-700 hover:to-indigo-600 text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-md shadow-blue-900/20 border border-blue-400/40 backdrop-blur-md transition-all hover:shadow-lg hover:shadow-blue-700/30 hover:-translate-y-0.5">
+            <svg class="w-4 h-4 shrink-0 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             <span>Contact Us</span>
@@ -99,11 +97,11 @@
       <!-- Page Title & Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-teal-700 font-bold">Complete Engineering Catalog</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Industrial Valves &amp; Filtration Equipment</h1>
-          <p class="text-sm text-slate-600 mt-1">Showing <strong id="product-count" class="text-teal-700 font-mono">18</strong> certified product lines manufactured to API 6D, API 600, API 602, API 598 &amp; ASME B16.34.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-blue-800 font-bold">Official Product Catalogue &bull; Pages 2–9</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Valves, Flanges, Fasteners, Gaskets &amp; Hoses</h1>
+          <p class="text-sm text-slate-600 mt-1">Showing <strong id="product-count" class="text-blue-800 font-mono">11</strong> core product lines manufactured to API 6D, API 600, ASME B16.5/B16.47, ASME B16.20 &amp; EN 853.</p>
         </div>
-        <button onclick="resetFilters()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-xs font-mono text-slate-700 hover:text-slate-900 border border-slate-300 shadow-sm transition">
+        <button onclick="resetFilters()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-white hover:bg-blue-50 text-xs font-mono text-slate-700 hover:text-blue-900 border border-blue-200 shadow-sm transition">
           Reset All Filters
         </button>
       </div>
@@ -114,49 +112,49 @@
       </div>
 
       <!-- Advanced Filter Attributes Bar -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-8 border border-slate-200/90 shadow-sm">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-8 border border-blue-100 shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div>
             <label class="block text-[11px] font-mono text-slate-500 mb-1">Keyword / Standard / Alloy</label>
             <input type="text" id="cat-search-input" oninput="applyFilters()"
-              placeholder="e.g., API 607, CF8M, Wafer, Inconel..." class="w-full px-3.5 py-2 rounded-xl glass-input text-sm" />
+              placeholder="e.g., API 607, WNRF, B8M, RTJ, EN 853..." class="w-full px-3.5 py-2 rounded-xl glass-input text-sm" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">Pressure Rating</label>
+            <label class="block text-[11px] font-mono text-slate-500 mb-1">Class / Specification</label>
             <select id="filter-class" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
-              <option value="all">All Classes (125# – 2500#)</option>
-              <option value="125#">ASME Class 125#</option>
+              <option value="all">All Classes (150# – 2500# / PN100)</option>
               <option value="150#">ASME Class 150#</option>
               <option value="300#">ASME Class 300#</option>
               <option value="600#">ASME Class 600#</option>
-              <option value="800#">Class 800# (Forged)</option>
-              <option value="900#">Class 900# (Strainers)</option>
-              <option value="1500#">Class 1500#</option>
-              <option value="2500#">Class 2500#</option>
-              <option value="PN">PN 10 / PN 16 / PN 25</option>
+              <option value="900#">ASME Class 900#</option>
+              <option value="1500#">ASME Class 1500#</option>
+              <option value="2500#">ASME Class 2500#</option>
+              <option value="PN">PN 06 – PN 100</option>
+              <option value="EN 853">EN 853 / SAE 100R</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">Body Material</label>
+            <label class="block text-[11px] font-mono text-slate-500 mb-1">Material / Alloy Grade</label>
             <select id="filter-material" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
               <option value="all">All Materials</option>
-              <option value="WCB">Cast Carbon Steel (WCB)</option>
-              <option value="CF8">SS 304 (CF8)</option>
-              <option value="CF8M">SS 316 (CF8M)</option>
-              <option value="CI">Cast Iron (CI)</option>
-              <option value="Forged Steel">Forged Steel (A105 / F316L)</option>
-              <option value="Exotic Alloys">Exotic (Duplex / Inconel / Monel)</option>
+              <option value="WCB">Carbon Steel (WCB / A105)</option>
+              <option value="CF8">SS 304 (CF8 / F304)</option>
+              <option value="CF8M">SS 316 (CF8M / F316)</option>
+              <option value="Alloy Steel">Alloy Steel (F11 / F22 / F91)</option>
+              <option value="Duplex">Duplex / Super Duplex</option>
+              <option value="Rubber">Synthetic Rubber / PTFE</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">End Connection</label>
+            <label class="block text-[11px] font-mono text-slate-500 mb-1">End / Configuration</label>
             <select id="filter-end" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
-              <option value="all">All End Connections</option>
-              <option value="Flanged">Flanged (RF / FF / RTJ)</option>
+              <option value="all">All End Configurations</option>
+              <option value="Flanged">Flanged (RF / WNRF / SORF / SWRF)</option>
+              <option value="RTJ">Ring Type Joint (RTJ)</option>
               <option value="Butt Weld">Butt Weld (BW)</option>
-              <option value="Socket Weld">Socket Weld (SW)</option>
-              <option value="Screwed">Screwed / Threaded (NPT)</option>
+              <option value="Threaded">Threaded (NPT / BSP)</option>
               <option value="Wafer">Wafer / Lugged</option>
+              <option value="Spiral">Spiral Wound / Champion</option>
             </select>
           </div>
         </div>
@@ -171,7 +169,7 @@
 
   <!-- FLOATING QUICK-ACTION DOCK -->
   <div id="floating-dock" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 no-print">
-    <button onclick="openFeedbackModal()" title="Share Quick Feedback" class="group flex items-center gap-2 p-3 rounded-2xl glass-panel border border-teal-300 hover:border-teal-500 text-teal-700 shadow-xl transition">
+    <button onclick="openFeedbackModal()" title="Share Quick Feedback" class="group flex items-center gap-2 p-3 rounded-2xl glass-panel border border-blue-300 hover:border-blue-500 text-blue-800 shadow-xl transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
       </svg>
@@ -188,15 +186,15 @@
 
   <!-- QUICK FEEDBACK MODAL -->
   <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md no-print">
-    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-300 relative shadow-2xl">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 border border-blue-200 relative shadow-2xl">
       <button onclick="closeFeedbackModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-900 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold mb-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
         Customer Experience
       </div>
       <h3 class="text-xl font-bold text-slate-900">Share Your Feedback</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-5">Rate our technical catalog, valve quality, or engineering support.</p>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Rate our technical catalog, product quality, or engineering support.</p>
 
       <form onsubmit="handleQuickFeedbackSubmit(event)" class="space-y-4">
         <div>
@@ -206,7 +204,7 @@
             <button type="button" onclick="setModalRating(2)" class="modal-star p-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-sm font-bold">&#9733; 2</button>
             <button type="button" onclick="setModalRating(3)" class="modal-star p-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-sm font-bold">&#9733; 3</button>
             <button type="button" onclick="setModalRating(4)" class="modal-star p-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-sm font-bold">&#9733; 4</button>
-            <button type="button" onclick="setModalRating(5)" class="modal-star p-2 rounded-xl bg-amber-500/20 text-amber-500 border border-amber-400 text-sm font-bold">&#9733; 5</button>
+            <button type="button" onclick="setModalRating(5)" class="modal-star p-2 rounded-xl bg-amber-500/20 text-amber-600 border border-amber-400 text-sm font-bold">&#9733; 5</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -222,7 +220,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Mobile / Phone</label>
-            <input type="tel" id="modal-fb-phone" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm" />
+            <input type="tel" id="modal-fb-phone" placeholder="+91 72280 99500" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
@@ -231,9 +229,9 @@
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Feedback / Comments</label>
-          <textarea id="modal-fb-msg" rows="3" required placeholder="Tell us about your valve requirements or experience..." class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
+          <textarea id="modal-fb-msg" rows="3" required placeholder="Tell us about your requirements or experience..." class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white font-semibold text-sm shadow-md transition">
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-800 to-indigo-700 hover:from-blue-700 hover:to-indigo-600 text-white font-semibold text-sm shadow-md transition">
           Submit Feedback
         </button>
       </form>
@@ -244,17 +242,19 @@
   <div id="toast-container" class="fixed top-24 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- RICH 4-COLUMN GLASSMORPHISM FOOTER -->
-  <footer id="global-footer" class="relative z-10 glass-panel border-t border-slate-200 mt-20">
+  <footer id="global-footer" class="relative z-10 glass-panel border-t border-blue-100 mt-auto">
     <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-14 pb-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-200">
-        <!-- Column 1: DS INDUSTRIES -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-blue-100">
         <div class="space-y-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-teal-600/10 border border-teal-300 flex items-center justify-center text-teal-800 font-extrabold text-sm">DS</div>
-            <h3 class="text-base font-extrabold tracking-widest text-slate-900 uppercase">DS INDUSTRIES</h3>
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-800 to-indigo-700 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">J</div>
+            <div>
+              <h3 class="text-base font-extrabold tracking-widest text-slate-900 uppercase leading-none">JASVI INDUSTRIES</h3>
+              <span class="text-[10px] font-mono text-blue-800 font-semibold">AN ISO 9001 : 2015 COMPANY</span>
+            </div>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Premier Indian flow control and heavy process valve manufacturer. Precision engineering for superheated steam, oil &amp; gas, petrochemical, and severe abrasive slurry service.
+            A one stop solution for hydrotest materials — Valves, Flanges, Fasteners, Gaskets &amp; Industrial Hoses. Committed with Performance, Productivity &amp; Delivery.
           </p>
           <div class="pt-1">
             <span class="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5">Connect With Us</span>
@@ -262,59 +262,60 @@
           </div>
         </div>
 
-        <!-- Column 2: VALVE PORTFOLIO -->
         <div>
-          <h4 class="text-xs font-extrabold tracking-widest text-slate-900 uppercase mb-4">VALVE PORTFOLIO</h4>
+          <h4 class="text-xs font-extrabold tracking-widest text-slate-900 uppercase mb-4">PRODUCT PORTFOLIO</h4>
           <ul class="space-y-2.5 text-sm text-slate-600">
-            <li><a href="product-detail.html?slug=ball-valves" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Cast Steel Ball Valves</a></li>
-            <li><a href="product-detail.html?slug=gate-valves" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Flexible Wedge Gate Valves</a></li>
-            <li><a href="product-detail.html?slug=globe-valves" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Globe Steam Throttling Valves</a></li>
-            <li><a href="products.html?category=check" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Dual Plate &amp; Swing Check</a></li>
-            <li><a href="products.html?category=slurry" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Knife Edge &amp; Pulp Valves</a></li>
-            <li><a href="products.html?category=forged" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Forged Valves &amp; Strainers</a></li>
+            <li><a href="product-detail.html?slug=ball-valves" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Ball, Gate &amp; Globe Valves</a></li>
+            <li><a href="product-detail.html?slug=check-valves" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Check &amp; Butterfly Valves</a></li>
+            <li><a href="product-detail.html?slug=strainers" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Industrial Pipeline Strainers</a></li>
+            <li><a href="product-detail.html?slug=flanges" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>ASME / DIN Industrial Flanges</a></li>
+            <li><a href="product-detail.html?slug=fasteners" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>HT &amp; SS Bolts, Studs &amp; Gaskets</a></li>
+            <li><a href="products.html?category=hoses" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Hydraulic &amp; SS Corrugated Hoses</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: ENGINEERING LAB -->
         <div>
           <h4 class="text-xs font-extrabold tracking-widest text-slate-900 uppercase mb-4">ENGINEERING LAB</h4>
           <ul class="space-y-2.5 text-sm text-slate-600">
-            <li><a href="engineering-lab.html#cad-matrix" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>ASME B16.5 CAD Matrix</a></li>
-            <li><a href="engineering-lab.html#sizing-lab" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Cv Flow Sizing Calculator</a></li>
-            <li><a href="engineering-lab.html#testing" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>API 598 Pressure Testing</a></li>
-            <li><a href="about.html" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Ahmedabad Manufacturing Plant</a></li>
-            <li><a href="contact.html?tab=feedback" class="hover:text-teal-700 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>Client Feedback Portal</a></li>
+            <li><a href="engineering-lab.html#cad-matrix" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>ASME Flange &amp; Fastener Matrix</a></li>
+            <li><a href="engineering-lab.html#sizing-lab" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Cv Flow Sizing Calculator</a></li>
+            <li><a href="engineering-lab.html#testing" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>API 598 &amp; RTJ Hardness Chart</a></li>
+            <li><a href="about.html" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Ahmedabad Office &amp; Factory</a></li>
+            <li><a href="contact.html?tab=feedback" class="hover:text-blue-800 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>Client Feedback Portal</a></li>
           </ul>
         </div>
 
-        <!-- Column 4: AHMEDABAD FACILITY -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-extrabold tracking-widest text-slate-900 uppercase mb-4">AHMEDABAD FACILITY</h4>
-          <a id="footer-map-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-sm text-slate-700 hover:text-teal-700 transition leading-relaxed group">
-            <span class="inline-flex items-start gap-2">
-              <svg class="w-4 h-4 text-teal-700 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span id="footer-address-text"></span>
-            </span>
-            <span class="block text-xs text-teal-700 font-semibold mt-1 ml-6 group-hover:underline">Open in Google Maps &rarr;</span>
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold tracking-widest text-slate-900 uppercase mb-3">AHMEDABAD OFFICE &amp; FACTORY</h4>
+          <a id="footer-map-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-xs text-slate-700 hover:text-blue-800 transition leading-relaxed group">
+            <span class="font-mono text-[10px] uppercase text-blue-800 font-bold block">Office:</span>
+            <span id="footer-address-text"></span>
           </a>
-
-          <div class="pt-1 text-sm text-slate-600 space-y-1.5">
+          <a id="footer-factory-map-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-xs text-slate-700 hover:text-blue-800 transition leading-relaxed group pt-1">
+            <span class="font-mono text-[10px] uppercase text-blue-800 font-bold block">Factory:</span>
+            <span id="footer-factory-text"></span>
+          </a>
+          <div class="pt-1.5 text-xs text-slate-600 space-y-1">
             <p>
-              <span class="text-slate-500">Direct:</span>
-              <a id="footer-phone-link" href="#" class="text-slate-900 hover:text-teal-700 font-mono font-semibold transition"></a>
+              <span class="text-slate-500">Phones:</span>
+              <a id="footer-phone-link" href="#" class="text-slate-900 hover:text-blue-800 font-mono font-semibold transition"></a> &bull;
+              <a id="footer-phone2-link" href="#" class="text-slate-900 hover:text-blue-800 font-mono font-semibold transition"></a>
             </p>
             <p>
               <span class="text-slate-500">Email:</span>
-              <a id="footer-email-link" href="#" class="text-slate-900 hover:text-teal-700 transition"></a>
+              <a id="footer-email-link" href="#" class="text-slate-900 hover:text-blue-800 transition"></a>
+            </p>
+            <p>
+              <span class="text-slate-500">Sales:</span>
+              <a id="footer-email2-link" href="#" class="text-slate-900 hover:text-blue-800 transition"></a>
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Copyright Strip -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-        <p>&copy; 2026 DS Industries (Jasvi Industries Engineering Ecosystem). All Rights Reserved.</p>
-        <p class="text-slate-600">Industrial &amp; High Pressure Valve Solutions &bull; <a href="index.html" class="text-teal-700 hover:underline">www.jasviindustries.in</a></p>
+        <p>&copy; 2026 Jasvi Industries (An ISO 9001 : 2015 Company). All Rights Reserved.</p>
+        <p class="text-slate-600">A One Stop Solution for Hydrotest Materials &bull; <a href="index.html" class="text-blue-800 hover:underline">www.jasviindustries.in</a></p>
       </div>
     </div>
   </footer>
@@ -330,8 +331,8 @@
         <button onclick="setCategoryFilter('${cat.id}')"
           class="cat-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
             activeCategory === cat.id
-              ? 'bg-gradient-to-r from-teal-700 to-cyan-600 text-white border-teal-500 shadow-md'
-              : 'glass-panel text-slate-700 hover:text-slate-950 border-slate-300'
+              ? 'bg-gradient-to-r from-blue-800 to-indigo-700 text-white border-blue-600 shadow-md'
+              : 'glass-panel text-slate-700 hover:text-blue-900 border-blue-200'
           }">
           ${cat.name}
         </button>
@@ -356,16 +357,23 @@
         const matchMat = mat === 'all' || p.materials.some(m => {
           const ml = m.toLowerCase();
           const target = mat.toLowerCase();
+          if (target === 'wcb') return ml.includes('wcb') || ml.includes('a105') || ml.includes('carbon');
           if (target === 'cf8') return ml === 'cf8' || ml.includes('304');
           if (target === 'cf8m') return ml === 'cf8m' || ml.includes('316');
           return ml.includes(target);
         });
-        const matchEnd = end === 'all' || p.endConnections.some(e => e.toLowerCase().includes(end.toLowerCase()));
+        const matchEnd = end === 'all' || p.endConnections.some(e => {
+          const el = e.toLowerCase();
+          const t = end.toLowerCase();
+          if (t === 'flanged') return el.includes('flang') || el.includes('rf') || el.includes('sorf') || el.includes('wnrf') || el.includes('swrf');
+          return el.includes(t);
+        });
         const matchSearch = !q ||
           p.name.toLowerCase().includes(q) ||
           p.subtitle.toLowerCase().includes(q) ||
           p.standardsBadge.toLowerCase().includes(q) ||
           p.materials.join(' ').toLowerCase().includes(q) ||
+          p.endConnections.join(' ').toLowerCase().includes(q) ||
           p.summary.toLowerCase().includes(q);
 
         return matchCat && matchClass && matchMat && matchEnd && matchSearch;
@@ -380,9 +388,9 @@
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-3xl p-12 text-center">
-            <h3 class="text-xl font-bold text-slate-800">No Matching Valves Found</h3>
-            <p class="text-sm text-slate-500 mt-2">Try clearing one or more filters or search by a broader standard.</p>
-            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-600 shadow-sm transition">
+            <h3 class="text-xl font-bold text-slate-800">No Matching Products Found</h3>
+            <p class="text-sm text-slate-500 mt-2">Try clearing one or more filters or search by a broader standard or material grade.</p>
+            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-blue-800 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm transition">
               Reset Filters
             </button>
           </div>
@@ -404,13 +412,13 @@
 
             <a href="product-detail.html?slug=${p.slug}" class="relative block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-48 flex items-center justify-center overflow-hidden transition">
               <img src="${p.image}" alt="${p.name.replace(/"/g, '&quot;')}" loading="lazy" class="max-h-40 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
-              <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/90 text-slate-700 border border-slate-200/80 shadow-sm">
+              <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/95 text-slate-700 border border-blue-100 shadow-sm">
                 ${photoCount} Photo${photoCount > 1 ? 's' : ''}${hasCad ? ' + CAD' : ''}
               </span>
             </a>
 
             <a href="product-detail.html?slug=${p.slug}" class="block">
-              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition">${p.name}</h3>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-800 transition">${p.name}</h3>
               <p class="text-xs ${theme.accentText} font-semibold mt-0.5">${p.subtitle}</p>
             </a>
 
@@ -422,21 +430,21 @@
                 <span class="font-mono text-slate-800 font-semibold">${p.sizeRange}</span>
               </div>
               <div>
-                <span class="text-[10px] text-slate-400 uppercase block">Pressure Class</span>
-                <span class="font-mono ${theme.accentText} font-semibold">${p.pressureClasses.join(' / ')}</span>
+                <span class="text-[10px] text-slate-400 uppercase block">Class / Spec</span>
+                <span class="font-mono ${theme.accentText} font-semibold">${p.pressureClasses.slice(0, 3).join(' / ')}</span>
               </div>
             </div>
 
             <div class="flex flex-wrap gap-1.5 mt-3">
-              ${p.materials.map(m => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-medium">${m}</span>`).join('')}
+              ${p.materials.slice(0, 6).map(m => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50/70 text-blue-900 border border-blue-200/70 font-medium">${m}</span>`).join('')}
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 mt-6 pt-4 border-t border-slate-100">
-            <a href="product-detail.html?slug=${p.slug}" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold text-center border border-slate-200 transition">
+            <a href="product-detail.html?slug=${p.slug}" class="py-2.5 px-3 rounded-xl bg-blue-50/70 hover:bg-blue-100 text-blue-900 text-xs font-semibold text-center border border-blue-200 transition">
               Specs &amp; Dimensions
             </a>
-            <a href="contact.html?product=${encodeURIComponent(p.name)}&nps=${encodeURIComponent(p.sizeRange)}&class=${encodeURIComponent(p.pressureClasses.join('/'))}&material=${encodeURIComponent(p.materials.join('/'))}&source=catalog" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-teal-700 to-cyan-600 hover:from-teal-600 hover:to-cyan-500 text-white text-xs font-semibold text-center shadow-sm transition">
+            <a href="contact.html?product=${encodeURIComponent(p.name)}&nps=${encodeURIComponent(p.sizeRange)}&class=${encodeURIComponent(p.pressureClasses.join('/'))}&material=${encodeURIComponent(p.materials.join('/'))}&source=catalog" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-800 to-indigo-700 hover:from-blue-700 hover:to-indigo-600 text-white text-xs font-semibold text-center shadow-sm transition">
               Request Quote
             </a>
           </div>
