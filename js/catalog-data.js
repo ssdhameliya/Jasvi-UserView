@@ -32,9 +32,13 @@ const SITE_CONFIG = {
     directInquiryLabel: 'WhatsApp Connect',
     directInquiryEnabled: true,
     youtube: '',
+    youtubeEnabled: true,
     instagram: '',
+    instagramEnabled: true,
     facebook: '',
-    indiamart: ''
+    facebookEnabled: true,
+    indiamart: '',
+    indiamartEnabled: true
   },
   heroSlides: [
     {
@@ -1194,14 +1198,14 @@ function renderSocialIconsHTML(sizeClass = 'w-9 h-9') {
       </a>`);
   }
   const extraSocials = [
-    { key: 'youtube', label: 'YouTube', hover: 'hover:bg-red-50 hover:border-red-300 hover:text-red-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>' },
-    { key: 'instagram', label: 'Instagram', hover: 'hover:bg-pink-50 hover:border-pink-300 hover:text-pink-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 01-1.4-.9 3.9 3.9 0 01-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 5.8a4 4 0 100 8 4 4 0 000-8zm5.3-.3a1 1 0 11-2 0 1 1 0 012 0z"/></svg>' },
-    { key: 'facebook', label: 'Facebook', hover: 'hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3C0 23.4.6 24 1.3 24H12.8v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.4h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>' },
-    { key: 'indiamart', label: 'Trade Portal', hover: 'hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700', svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>' }
+    { key: 'youtube', enabledKey: 'youtubeEnabled', label: 'YouTube', hover: 'hover:bg-red-50 hover:border-red-300 hover:text-red-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>' },
+    { key: 'instagram', enabledKey: 'instagramEnabled', label: 'Instagram', hover: 'hover:bg-pink-50 hover:border-pink-300 hover:text-pink-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 01-1.4-.9 3.9 3.9 0 01-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 5.8a4 4 0 100 8 4 4 0 000-8zm5.3-.3a1 1 0 11-2 0 1 1 0 012 0z"/></svg>' },
+    { key: 'facebook', enabledKey: 'facebookEnabled', label: 'Facebook', hover: 'hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3C0 23.4.6 24 1.3 24H12.8v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.4h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>' },
+    { key: 'indiamart', enabledKey: 'indiamartEnabled', label: 'Trade Portal', hover: 'hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700', svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>' }
   ];
   extraSocials.forEach(item => {
     const href = String(s[item.key] || '').trim();
-    if (href) {
+    if (s[item.enabledKey] !== false && href) {
       parts.push(`
         <a href="${escapeShowcaseAttr(href)}" target="_blank" rel="noopener noreferrer" title="${item.label} (${escapeShowcaseAttr(SITE_CONFIG.companyName)})"
            class="${sizeClass} rounded-xl bg-white ${item.hover} border border-slate-200 flex items-center justify-center text-slate-600 shadow-sm transition">
@@ -1504,16 +1508,20 @@ function initializeSharedPageElements() {
   }
 
   const floatingWa = document.getElementById('floating-whatsapp-btn');
-  if (floatingWa && !floatingWa.dataset.jasviBound) {
-    floatingWa.dataset.jasviBound = 'true';
-    floatingWa.href = '#';
-    floatingWa.removeAttribute('target');
-    floatingWa.removeAttribute('rel');
-    floatingWa.title = 'Quick Inquiry — Connect on WhatsApp or Email';
-    floatingWa.addEventListener('click', evt => {
-      evt.preventDefault();
-      openDirectAdminInquiryModal();
-    });
+  if (floatingWa) {
+    const directEnabled = (SITE_CONFIG.socials || {}).directInquiryEnabled !== false;
+    floatingWa.classList.toggle('hidden', !directEnabled);
+    floatingWa.title = (SITE_CONFIG.socials || {}).directInquiryLabel || 'Quick Inquiry — Connect on WhatsApp or Email';
+    if (!floatingWa.dataset.jasviBound) {
+      floatingWa.dataset.jasviBound = 'true';
+      floatingWa.href = '#';
+      floatingWa.removeAttribute('target');
+      floatingWa.removeAttribute('rel');
+      floatingWa.addEventListener('click', evt => {
+        evt.preventDefault();
+        openDirectAdminInquiryModal();
+      });
+    }
   }
 
   const footerMap = document.getElementById('footer-map-link');
