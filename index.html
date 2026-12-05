@@ -467,6 +467,11 @@
       const container = document.getElementById('hero-3d-container');
       if (!container) return;
 
+      const safeSlideHref = (raw) => {
+        const clean = String(raw || '#').trim();
+        return /^(javascript|data|vbscript):/i.test(clean) ? '#' : escapeShowcaseAttr(clean);
+      };
+
       const slides = SITE_CONFIG.heroSlides;
       container.innerHTML = slides.map((slide, idx) => `
         <div class="hero-3d-slide ${idx === 0 ? 'active' : 'next'}" data-index="${idx}">
@@ -475,32 +480,32 @@
             <div class="lg:col-span-6 space-y-3 sm:space-y-4">
               <div class="stagger-item stagger-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-mono font-bold">
                 <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-                <span>${slide.badge}</span>
+                <span>${escapeShowcaseAttr(slide.badge)}</span>
               </div>
 
               <h1 class="stagger-item stagger-2 text-2xl sm:text-3xl lg:text-[2.5rem] font-black text-white leading-[1.12] tracking-tight">
-                ${slide.title}
+                ${escapeShowcaseAttr(slide.title)}
               </h1>
 
               <p class="stagger-item stagger-3 text-xs sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
-                ${slide.subtitle}
+                ${escapeShowcaseAttr(slide.subtitle)}
               </p>
 
               <div class="stagger-item stagger-4 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xl pt-1">
-                ${slide.stats.map(st => `
+                ${(slide.stats || []).map(st => `
                   <div class="rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 bg-white/15 border border-white/25 backdrop-blur-md text-white">
-                    <span class="block text-[9px] sm:text-[10px] font-mono uppercase text-blue-100">${st.label}</span>
-                    <span class="block text-xs sm:text-sm font-mono font-bold text-white mt-0.5">${st.value}</span>
+                    <span class="block text-[9px] sm:text-[10px] font-mono uppercase text-blue-100">${escapeShowcaseAttr(st.label)}</span>
+                    <span class="block text-xs sm:text-sm font-mono font-bold text-white mt-0.5">${escapeShowcaseAttr(st.value)}</span>
                   </div>
                 `).join('')}
               </div>
 
               <div class="stagger-item stagger-5 flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
-                <a href="${slide.ctaPrimaryLink}" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-blue-50 text-blue-950 font-bold text-xs sm:text-sm shadow-lg shadow-black/25 transition transform hover:-translate-y-0.5">
-                  ${slide.ctaPrimaryText} &rarr;
+                <a href="${safeSlideHref(slide.ctaPrimaryLink)}" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-blue-50 text-blue-950 font-bold text-xs sm:text-sm shadow-lg shadow-black/25 transition transform hover:-translate-y-0.5">
+                  ${escapeShowcaseAttr(slide.ctaPrimaryText)} &rarr;
                 </a>
-                <a href="${slide.ctaSecondaryLink}" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/35 transition">
-                  ${slide.ctaSecondaryText}
+                <a href="${safeSlideHref(slide.ctaSecondaryLink)}" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/35 transition">
+                  ${escapeShowcaseAttr(slide.ctaSecondaryText)}
                 </a>
               </div>
             </div>
@@ -509,15 +514,15 @@
             <div class="lg:col-span-6 relative flex items-center justify-center h-[230px] sm:h-[290px] lg:h-[430px]">
               <div class="tilt-stage relative w-full h-full flex items-center justify-center rounded-3xl bg-white shadow-2xl overflow-hidden">
                 <div class="hardware-float relative w-[94%] h-[90%] flex items-center justify-center">
-                  <img src="${resolveShowcaseAssetUrl(slide.heroImage)}" alt="${(slide.heroImageAlt || slide.title || '').replace(/"/g, '&quot;')}" class="h-48 sm:h-64 lg:h-[355px] w-auto max-w-full object-contain select-none" />
+                  <img src="${escapeShowcaseAttr(resolveShowcaseAssetUrl(slide.heroImage))}" alt="${escapeShowcaseAttr(slide.heroImageAlt || slide.title || '')}" class="h-48 sm:h-64 lg:h-[355px] w-auto max-w-full object-contain select-none" />
                 </div>
                 <div class="hidden sm:block absolute bottom-5 w-60 h-5 rounded-full bg-blue-950/15 blur-md pointer-events-none"></div>
 
                 <div class="chip-float hidden sm:block absolute top-4 right-4 sm:right-5 z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-blue-200 shadow-lg text-[11px] font-mono font-bold text-blue-900">
-                  &#9679; ${slide.chipTop || 'ISO 9001 : 2015'}
+                  &#9679; ${escapeShowcaseAttr(slide.chipTop || 'ISO 9001 : 2015')}
                 </div>
                 <div class="chip-float hidden sm:block absolute bottom-4 left-4 sm:left-5 z-20 px-3.5 py-1.5 rounded-xl bg-blue-900 text-white shadow-lg text-[11px] font-mono font-bold border border-blue-400/30" style="animation-delay: 1.2s;">
-                  ${slide.chipBottom || 'API / ASME'}
+                  ${escapeShowcaseAttr(slide.chipBottom || 'API / ASME')}
                 </div>
               </div>
             </div>

@@ -493,7 +493,15 @@
       e.preventDefault();
       const email = document.getElementById('email').value;
       const fb = document.getElementById('feedback');
-      fb.innerHTML = `<span style="color:#4ade80;">✔ Thank you! We will notify <b>${email}</b> as soon as we launch.</span>`;
+      fb.textContent = '';
+      const span = document.createElement('span');
+      span.style.color = '#4ade80';
+      span.appendChild(document.createTextNode('✔ Thank you! We will notify '));
+      const b = document.createElement('b');
+      b.textContent = email;
+      span.appendChild(b);
+      span.appendChild(document.createTextNode(' as soon as we launch.'));
+      fb.appendChild(span);
       document.getElementById('email').value = '';
     });
   </script>
