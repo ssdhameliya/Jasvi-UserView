@@ -77,68 +77,107 @@ body {
   border-color: #DBEAFE !important;
 }
 
-/* 3D Perspective Slider Stage */
+/* 3D Perspective Kinetic Slider Stage (60fps Composite-Only) */
 .perspective-stage {
-  perspective: 1400px;
+  perspective: 1500px;
   transform-style: preserve-3d;
 }
 
 .hero-3d-slide {
   position: absolute;
   inset: 0;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
   transform-style: preserve-3d;
-  will-change: transform, opacity;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .hero-3d-slide.active {
   opacity: 1;
-  z-index: 30;
-  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-  filter: blur(0px);
+  z-index: 20;
+  transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
 }
 
 .hero-3d-slide.prev {
-  opacity: 0.32;
-  z-index: 20;
-  transform: translate3d(-62%, 0, -240px) rotateY(22deg) scale(0.84);
-  filter: blur(2px);
+  opacity: 0;
+  z-index: 10;
+  transform: translate3d(-44px, 0, -90px) rotateY(8deg) scale(0.96);
   pointer-events: none;
 }
 
 .hero-3d-slide.next {
-  opacity: 0.32;
-  z-index: 20;
-  transform: translate3d(62%, 0, -240px) rotateY(-22deg) scale(0.84);
-  filter: blur(2px);
+  opacity: 0;
+  z-index: 10;
+  transform: translate3d(44px, 0, -90px) rotateY(-8deg) scale(0.96);
   pointer-events: none;
 }
 
 .hero-3d-slide.hidden-back {
   opacity: 0;
-  z-index: 10;
-  transform: translate3d(0, 0, -420px) rotateY(0deg) scale(0.7);
+  z-index: 5;
+  transform: translate3d(0, 0, -140px) scale(0.94);
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .hero-3d-slide.prev {
-    transform: translate3d(-105%, 0, -120px) rotateY(15deg) scale(0.88);
-    opacity: 0;
-  }
-  .hero-3d-slide.next {
-    transform: translate3d(105%, 0, -120px) rotateY(-15deg) scale(0.88);
-    opacity: 0;
-  }
+.stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+}
+.hero-3d-slide.active .stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.hero-3d-slide.active .stagger-1 { transition-delay: 0.04s; }
+.hero-3d-slide.active .stagger-2 { transition-delay: 0.10s; }
+.hero-3d-slide.active .stagger-3 { transition-delay: 0.16s; }
+.hero-3d-slide.active .stagger-4 { transition-delay: 0.22s; }
+.hero-3d-slide.active .stagger-5 { transition-delay: 0.28s; }
+
+@keyframes orbitSpinCw { to { transform: rotate(360deg); } }
+@keyframes orbitSpinCcw { to { transform: rotate(-360deg); } }
+@keyframes heroHardwareFloat {
+  0%, 100% { transform: translate3d(0, 0px, 24px); }
+  50% { transform: translate3d(0, -10px, 34px); }
+}
+@keyframes heroChipFloat {
+  0%, 100% { transform: translate3d(0, 0px, 40px); }
+  50% { transform: translate3d(0, -6px, 48px); }
+}
+@keyframes heroProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.ring-orbit-cw { animation: orbitSpinCw 28s linear infinite; }
+.ring-orbit-ccw { animation: orbitSpinCcw 20s linear infinite; }
+.hardware-float {
+  animation: heroHardwareFloat 5s ease-in-out infinite;
+  mix-blend-mode: multiply;
+}
+.chip-float { animation: heroChipFloat 4.2s ease-in-out infinite; }
+.progress-bar-active {
+  transform-origin: left center;
+  animation: heroProgressFill 4.5s linear forwards;
+}
+.tilt-stage {
+  transition: transform 0.18s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-3d-slide {
-    transition: opacity 0.2s ease;
+  .hero-3d-slide,
+  .stagger-item {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
   }
-  .animate-float {
-    animation: none;
+  .animate-float,
+  .ring-orbit-cw,
+  .ring-orbit-ccw,
+  .hardware-float,
+  .chip-float,
+  .progress-bar-active {
+    animation: none !important;
   }
 }
 
