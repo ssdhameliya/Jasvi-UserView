@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload UserView Assets to UAT
         run: |
-          tar -czf /tmp/userview_uat.tar.gz --exclude='.git' --exclude='.github' .
+          tar -czf /tmp/userview_uat.tar.gz --exclude='.git' --exclude='.github' --exclude='*.md' --exclude='*.bat' --exclude='.gitignore' .
           scp /tmp/userview_uat.tar.gz ${{ secrets.DSE_UAT_SSH_USER }}@${{ secrets.DSE_UAT_SSH_HOST }}:/tmp/userview_uat.tar.gz
           
           ssh ${{ secrets.DSE_UAT_SSH_USER }}@${{ secrets.DSE_UAT_SSH_HOST }} '
@@ -128,7 +128,7 @@ jobs:
             echo "=========================================================="
             echo " Deploying FULL DYNAMIC 3D SHOWCASE to PROD"
             echo "=========================================================="
-            tar -czf /tmp/userview_prod.tar.gz --exclude='.git' --exclude='.github' .
+            tar -czf /tmp/userview_prod.tar.gz --exclude='.git' --exclude='.github' --exclude='*.md' --exclude='*.bat' --exclude='.gitignore' .
             scp /tmp/userview_prod.tar.gz ${{ secrets.DSE_PROD_SSH_USER }}@${{ secrets.DSE_PROD_SSH_HOST }}:/tmp/userview_prod.tar.gz
             
             ssh ${{ secrets.DSE_PROD_SSH_USER }}@${{ secrets.DSE_PROD_SSH_HOST }} '
