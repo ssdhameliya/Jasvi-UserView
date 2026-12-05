@@ -113,8 +113,8 @@
           </div>
 
           <!-- Unified Bottom Glass Switcher Bar -->
-          <div id="hero-control-bar" class="relative z-30 border-t border-blue-700/40 bg-blue-950/75 backdrop-blur-md px-5 sm:px-10 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div id="hero-dock-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1 max-w-3xl"></div>
+          <div id="hero-control-bar" class="relative z-30 border-t border-blue-700/40 bg-blue-950/75 backdrop-blur-md px-5 sm:px-10 py-2.5 flex items-center justify-between gap-3">
+            <div id="hero-dock-dots" class="flex items-center gap-2"></div>
             <div class="flex items-center justify-end gap-2 shrink-0">
               <span id="hero-slide-counter" class="text-xs font-mono font-bold text-blue-200 px-2.5">01 / 04</span>
               <button onclick="stepSlide(-1)" aria-label="Previous Slide" class="w-9 h-9 rounded-xl bg-white hover:bg-blue-50 border border-blue-200 text-blue-950 flex items-center justify-center shadow-sm transition hover:-translate-x-0.5">
@@ -507,14 +507,6 @@
             <!-- Right 50% Enlarged 3D Orbital Hardware Pedestal -->
             <div class="lg:col-span-6 relative flex items-center justify-center h-[230px] sm:h-[290px] lg:h-[430px]">
               <div class="tilt-stage relative w-full h-full flex items-center justify-center rounded-3xl bg-gradient-to-br from-white via-blue-50/90 to-indigo-50 border-2 border-blue-300/40 shadow-2xl overflow-hidden">
-                <svg class="ring-orbit-cw absolute w-[220px] h-[220px] sm:w-[310px] sm:h-[310px] lg:w-[390px] lg:h-[390px] opacity-55 pointer-events-none" viewBox="0 0 260 260" fill="none">
-                  <circle cx="130" cy="130" r="120" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="10 8"/>
-                  <circle cx="130" cy="130" r="98" stroke="#1E40AF" stroke-width="0.9" stroke-dasharray="4 10"/>
-                </svg>
-                <svg class="ring-orbit-ccw absolute w-[180px] h-[180px] sm:w-[250px] sm:h-[250px] lg:w-[320px] lg:h-[320px] opacity-35 pointer-events-none" viewBox="0 0 220 220" fill="none">
-                  <circle cx="110" cy="110" r="102" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="36 22" stroke-linecap="round"/>
-                </svg>
-
                 <div class="hardware-float relative w-[94%] h-[90%] flex items-center justify-center">
                   <img src="${resolveShowcaseAssetUrl(slide.heroImage)}" alt="${(slide.heroImageAlt || slide.title || '').replace(/"/g, '&quot;')}" class="h-48 sm:h-64 lg:h-[355px] w-auto max-w-full object-contain select-none"
                        style="-webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 55%, transparent 92%); mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 55%, transparent 92%);" />
@@ -541,25 +533,24 @@
     }
 
     function renderHeroDock() {
-      const dock = document.getElementById('hero-dock-tabs');
+      const dots = document.getElementById('hero-dock-dots');
       const counter = document.getElementById('hero-slide-counter');
       const slides = SITE_CONFIG.heroSlides;
       if (counter) counter.textContent = `0${heroCurrentIndex + 1} / 0${slides.length}`;
-      if (!dock) return;
-
-      dock.innerHTML = slides.map((s, idx) => {
-        const isActive = idx === heroCurrentIndex;
-        return `
-          <button onclick="goToSlide(${idx})" class="relative overflow-hidden text-left px-3 py-2 rounded-xl border transition ${
-            isActive
-              ? 'bg-blue-700/60 border-blue-400/60 text-white shadow-sm'
-              : 'bg-white/5 border-white/10 text-blue-200/80 hover:bg-white/10'
-          }">
-            <span class="block text-[11px] font-mono font-bold truncate">${s.tabLabel || ('0' + (idx + 1) + ' Series')}</span>
-            ${isActive ? '<span class="progress-bar-active absolute bottom-0 left-0 right-0 h-[3px] bg-sky-300"></span>' : ''}
-          </button>
-        `;
-      }).join('');
+      if (dots) {
+        dots.innerHTML = slides.map((s, idx) => {
+          const isActive = idx === heroCurrentIndex;
+          return `
+            <button onclick="goToSlide(${idx})" aria-label="Go to slide ${idx + 1}" class="relative overflow-hidden h-2.5 rounded-full transition-all ${
+              isActive
+                ? 'w-10 bg-blue-400/35 border border-sky-300/60'
+                : 'w-2.5 bg-white/25 hover:bg-white/45'
+            }">
+              ${isActive ? '<span class="progress-bar-active absolute inset-0 rounded-full bg-sky-300"></span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
       initProductCardSliders(flagshipContainer);
     }
 

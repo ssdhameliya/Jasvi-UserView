@@ -135,8 +135,6 @@ body {
 .hero-3d-slide.active .stagger-4 { transition-delay: 0.22s; }
 .hero-3d-slide.active .stagger-5 { transition-delay: 0.28s; }
 
-@keyframes orbitSpinCw { to { transform: rotate(360deg); } }
-@keyframes orbitSpinCcw { to { transform: rotate(-360deg); } }
 @keyframes heroHardwareFloat {
   0%, 100% { transform: translate3d(0, 0px, 24px); }
   50% { transform: translate3d(0, -10px, 34px); }
@@ -150,8 +148,6 @@ body {
   to { transform: scaleX(1); }
 }
 
-.ring-orbit-cw { animation: orbitSpinCw 28s linear infinite; }
-.ring-orbit-ccw { animation: orbitSpinCcw 20s linear infinite; }
 .hardware-float {
   animation: heroHardwareFloat 5s ease-in-out infinite;
   mix-blend-mode: multiply;
@@ -206,8 +202,6 @@ body {
     transform: none !important;
   }
   .animate-float,
-  .ring-orbit-cw,
-  .ring-orbit-ccw,
   .hardware-float,
   .chip-float,
   .progress-bar-active,
