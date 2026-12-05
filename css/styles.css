@@ -165,9 +165,43 @@ body {
   transition: transform 0.18s ease-out;
 }
 
+/* Product Card & Detail Multi-Image Sliders */
+.product-card-slider {
+  touch-action: pan-y;
+}
+.product-card-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.product-card-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+.product-card-img-blend {
+  mix-blend-mode: multiply;
+}
+@keyframes detailProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.detail-progress-bar {
+  transform-origin: left center;
+  animation: detailProgressFill 3s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-3d-slide,
-  .stagger-item {
+  .stagger-item,
+  .product-card-slide {
     transition: opacity 0.2s ease !important;
     transform: none !important;
   }
@@ -176,7 +210,8 @@ body {
   .ring-orbit-ccw,
   .hardware-float,
   .chip-float,
-  .progress-bar-active {
+  .progress-bar-active,
+  .detail-progress-bar {
     animation: none !important;
   }
 }
