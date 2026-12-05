@@ -1457,16 +1457,24 @@ function initializeSharedPageElements() {
     badge.textContent = String((CATALOG_DATA.products || []).length);
   });
 
-  // Dynamic Favicon if custom logo or favicon set
-  const iconHref = resolveShowcaseAssetUrl(SITE_CONFIG.faviconUrl || SITE_CONFIG.brandLogoUrl);
-  if (iconHref) {
-    let link = document.querySelector('link[rel="icon"]');
-    if (!link) {
-      link = document.createElement('link');
-      link.rel = 'icon';
-      document.head.appendChild(link);
-    }
+  // Dynamic Favicon synced with Desktop (falls back cleanly to default orbital J SVG)
+  const iconHref = resolveShowcaseAssetUrl(SITE_CONFIG.faviconUrl || SITE_CONFIG.brandLogoUrl) || 'assets/images/favicon.svg';
+  const iconLinks = document.querySelectorAll('link[rel*="icon"]');
+  if (iconLinks.length) {
+    iconLinks.forEach(link => {
+      link.href = iconHref;
+      if (iconHref.endsWith('.svg')) {
+        link.type = 'image/svg+xml';
+      } else {
+        link.removeAttribute('type');
+      }
+    });
+  } else {
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    if (iconHref.endsWith('.svg')) link.type = 'image/svg+xml';
     link.href = iconHref;
+    document.head.appendChild(link);
   }
 
   const footerEl = document.getElementById('global-footer') || document.querySelector('footer');
