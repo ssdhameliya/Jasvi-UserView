@@ -9,7 +9,11 @@ const SITE_CONFIG = {
   isoBadge: 'AN ISO 9001 : 2015 COMPANY',
   heroSlogan: 'A ONE STOP SOLUTION FOR HYDROTEST MATERIALS',
   tagline: 'Committed with Performance • Productivity • Delivery',
+  footerSummary: 'A one stop solution for hydrotest materials — Valves, Flanges, Fasteners, Gaskets & Industrial Hoses. Committed with Performance, Productivity & Delivery.',
+  copyrightYear: '2026',
   website: 'www.jasviindustries.in',
+  brandLogoUrl: '',
+  faviconUrl: '',
   phoneDisplay: '+91 72280 99500',
   phoneRaw: '+917228099500',
   phoneSecondaryDisplay: '+91 81281 84625',
@@ -24,7 +28,13 @@ const SITE_CONFIG = {
   googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Nikol%20Naroda%20Road%20Ahmedabad%20382345&t=&z=14&ie=UTF8&iwloc=&output=embed',
   socials: {
     linkedin: 'https://www.linkedin.com/company/jasvi-industries',
-    directInquiryLabel: 'WhatsApp Connect'
+    linkedinEnabled: true,
+    directInquiryLabel: 'WhatsApp Connect',
+    directInquiryEnabled: true,
+    youtube: '',
+    instagram: '',
+    facebook: '',
+    indiamart: ''
   },
   heroSlides: [
     {
@@ -1157,17 +1167,57 @@ function showToast(title, message, type = 'info') {
   }, 4200);
 }
 
+function escapeShowcaseAttr(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function resolveShowcaseAssetUrl(url) {
+  const clean = String(url == null ? '' : url).trim();
+  if (!clean) return '';
+  if (/^https?:\/\//i.test(clean) || clean.startsWith('data:')) return clean;
+  if (clean.startsWith('/api/')) return getErpApiBase() + clean;
+  return clean;
+}
+
 function renderSocialIconsHTML(sizeClass = 'w-9 h-9') {
-  return `
-    <a href="${SITE_CONFIG.socials.linkedin}" target="_blank" rel="noopener noreferrer" title="LinkedIn (${SITE_CONFIG.companyName})"
-       class="${sizeClass} rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 flex items-center justify-center text-slate-600 hover:text-blue-700 shadow-sm transition">
-      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-    </a>
-    <button type="button" onclick="openDirectAdminInquiryModal()" title="Quick Inquiry (WhatsApp & Email Connect)" aria-label="Open quick inquiry form"
-       class="${sizeClass} rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-center text-slate-600 hover:text-emerald-600 shadow-sm transition cursor-pointer">
-      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-    </button>
-  `;
+  const s = SITE_CONFIG.socials || {};
+  const parts = [];
+  if (s.linkedinEnabled !== false && s.linkedin) {
+    parts.push(`
+      <a href="${escapeShowcaseAttr(s.linkedin)}" target="_blank" rel="noopener noreferrer" title="LinkedIn (${escapeShowcaseAttr(SITE_CONFIG.companyName)})"
+         class="${sizeClass} rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 flex items-center justify-center text-slate-600 hover:text-blue-700 shadow-sm transition">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      </a>`);
+  }
+  const extraSocials = [
+    { key: 'youtube', label: 'YouTube', hover: 'hover:bg-red-50 hover:border-red-300 hover:text-red-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>' },
+    { key: 'instagram', label: 'Instagram', hover: 'hover:bg-pink-50 hover:border-pink-300 hover:text-pink-600', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 01-1.4-.9 3.9 3.9 0 01-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 5.8a4 4 0 100 8 4 4 0 000-8zm5.3-.3a1 1 0 11-2 0 1 1 0 012 0z"/></svg>' },
+    { key: 'facebook', label: 'Facebook', hover: 'hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700', svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3C0 23.4.6 24 1.3 24H12.8v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.4h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>' },
+    { key: 'indiamart', label: 'Trade Portal', hover: 'hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700', svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>' }
+  ];
+  extraSocials.forEach(item => {
+    const href = String(s[item.key] || '').trim();
+    if (href) {
+      parts.push(`
+        <a href="${escapeShowcaseAttr(href)}" target="_blank" rel="noopener noreferrer" title="${item.label} (${escapeShowcaseAttr(SITE_CONFIG.companyName)})"
+           class="${sizeClass} rounded-xl bg-white ${item.hover} border border-slate-200 flex items-center justify-center text-slate-600 shadow-sm transition">
+          ${item.svg}
+        </a>`);
+    }
+  });
+  if (s.directInquiryEnabled !== false) {
+    const tip = s.directInquiryLabel || 'Quick Inquiry (WhatsApp & Email Connect)';
+    parts.push(`
+      <button type="button" onclick="openDirectAdminInquiryModal()" title="${escapeShowcaseAttr(tip)}" aria-label="Open quick inquiry form"
+         class="${sizeClass} rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-center text-slate-600 hover:text-emerald-600 shadow-sm transition cursor-pointer">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      </button>`);
+  }
+  return parts.join('');
 }
 
 function ensureDirectAdminInquiryDialog() {
@@ -1368,6 +1418,19 @@ async function handleQuickFeedbackSubmit(e) {
   }
 }
 
+function hydrateBrandLogoSlot(containerEl, imageUrl, fallbackHtml) {
+  if (!containerEl) return;
+  if (!containerEl.dataset.defaultBrandHtml) {
+    containerEl.dataset.defaultBrandHtml = fallbackHtml || containerEl.innerHTML;
+  }
+  const resolved = resolveShowcaseAssetUrl(imageUrl);
+  if (resolved) {
+    containerEl.innerHTML = `<img src="${escapeShowcaseAttr(resolved)}" alt="${escapeShowcaseAttr(SITE_CONFIG.companyName)}" class="w-full h-full object-contain rounded-xl p-1 bg-white" />`;
+  } else {
+    containerEl.innerHTML = containerEl.dataset.defaultBrandHtml;
+  }
+}
+
 function initializeSharedPageElements() {
   const headerIcons = document.getElementById('header-social-icons');
   if (headerIcons) headerIcons.innerHTML = renderSocialIconsHTML('w-8 h-8');
@@ -1378,8 +1441,63 @@ function initializeSharedPageElements() {
   const footerIcons = document.getElementById('footer-social-icons');
   if (footerIcons) footerIcons.innerHTML = renderSocialIconsHTML('w-9 h-9');
 
+  // Dynamic Brand Identity & Logo across Navbar + Footer
+  const headerBrandAnchor = document.querySelector('header a[href="index.html"]');
+  if (headerBrandAnchor) {
+    const logoBadge = headerBrandAnchor.querySelector('div:first-child');
+    const titleSpan = headerBrandAnchor.querySelector('div:last-child span');
+    const subPara = headerBrandAnchor.querySelector('div:last-child p');
+    hydrateBrandLogoSlot(logoBadge, SITE_CONFIG.brandLogoUrl);
+    if (titleSpan && SITE_CONFIG.companyName) titleSpan.textContent = SITE_CONFIG.companyName;
+    if (subPara && SITE_CONFIG.isoBadge) subPara.textContent = SITE_CONFIG.isoBadge;
+  }
+
+  // Dynamic Products count pill in Navbar
+  document.querySelectorAll('header nav a[href="products.html"] span').forEach(badge => {
+    badge.textContent = String((CATALOG_DATA.products || []).length);
+  });
+
+  // Dynamic Favicon if custom logo or favicon set
+  const iconHref = resolveShowcaseAssetUrl(SITE_CONFIG.faviconUrl || SITE_CONFIG.brandLogoUrl);
+  if (iconHref) {
+    let link = document.querySelector('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = iconHref;
+  }
+
+  const footerEl = document.getElementById('global-footer') || document.querySelector('footer');
+  if (footerEl) {
+    const fCol1 = footerEl.querySelector('.grid > div:first-child');
+    if (fCol1) {
+      const fLogo = fCol1.querySelector('div > div:first-child');
+      const fTitle = fCol1.querySelector('h3');
+      const fIso = fCol1.querySelector('h3 + span');
+      const fBio = fCol1.querySelector('p');
+      hydrateBrandLogoSlot(fLogo, SITE_CONFIG.brandLogoUrl);
+      if (fTitle && SITE_CONFIG.companyName) fTitle.textContent = SITE_CONFIG.companyName;
+      if (fIso && SITE_CONFIG.isoBadge) fIso.textContent = SITE_CONFIG.isoBadge;
+      if (fBio && SITE_CONFIG.footerSummary) fBio.textContent = SITE_CONFIG.footerSummary;
+    }
+    const bottomStrip = footerEl.querySelector('.pt-6');
+    if (bottomStrip) {
+      const paras = bottomStrip.querySelectorAll('p');
+      if (paras[0]) {
+        paras[0].textContent = `© ${SITE_CONFIG.copyrightYear || '2026'} ${SITE_CONFIG.companyName} (${SITE_CONFIG.isoBadge}). All Rights Reserved.`;
+      }
+      if (paras[1]) {
+        const domain = SITE_CONFIG.website || 'www.jasviindustries.in';
+        paras[1].innerHTML = `${escapeShowcaseAttr(SITE_CONFIG.heroSlogan || '')} &bull; <a href="index.html" class="text-blue-800 hover:underline">${escapeShowcaseAttr(domain)}</a>`;
+      }
+    }
+  }
+
   const floatingWa = document.getElementById('floating-whatsapp-btn');
-  if (floatingWa) {
+  if (floatingWa && !floatingWa.dataset.jasviBound) {
+    floatingWa.dataset.jasviBound = 'true';
     floatingWa.href = '#';
     floatingWa.removeAttribute('target');
     floatingWa.removeAttribute('rel');
@@ -1425,4 +1543,101 @@ function initializeSharedPageElements() {
     footerEmail2.href = 'mailto:' + SITE_CONFIG.emailSecondary;
     footerEmail2.textContent = SITE_CONFIG.emailSecondary;
   }
+
+  // Contact page cards hydration when present
+  const cp1 = document.getElementById('contact-phone1-link');
+  const cp1t = document.getElementById('contact-phone1-text');
+  if (cp1) cp1.href = 'tel:' + SITE_CONFIG.phoneRaw;
+  if (cp1t) cp1t.textContent = SITE_CONFIG.phoneDisplay;
+
+  const cp2 = document.getElementById('contact-phone2-link');
+  const cp2t = document.getElementById('contact-phone2-text');
+  if (cp2) cp2.href = 'tel:' + SITE_CONFIG.phoneSecondaryRaw;
+  if (cp2t) cp2t.textContent = SITE_CONFIG.phoneSecondaryDisplay;
+
+  const ce1 = document.getElementById('contact-email1-link');
+  const ce1t = document.getElementById('contact-email1-text');
+  if (ce1) ce1.href = 'mailto:' + SITE_CONFIG.email;
+  if (ce1t) ce1t.textContent = SITE_CONFIG.email;
+
+  const ce2 = document.getElementById('contact-email2-link');
+  const ce2t = document.getElementById('contact-email2-text');
+  if (ce2) ce2.href = 'mailto:' + SITE_CONFIG.emailSecondary;
+  if (ce2t) ce2t.textContent = SITE_CONFIG.emailSecondary;
+
+  const cln = document.getElementById('contact-linkedin-link');
+  if (cln) {
+    const lnUrl = (SITE_CONFIG.socials || {}).linkedin || '';
+    if (lnUrl && (SITE_CONFIG.socials || {}).linkedinEnabled !== false) {
+      cln.href = lnUrl;
+      cln.classList.remove('hidden');
+    } else {
+      cln.classList.add('hidden');
+    }
+  }
+
+  const cof = document.getElementById('contact-office-link');
+  const coft = document.getElementById('contact-office-text');
+  if (cof && SITE_CONFIG.googleMapsUrl) cof.href = SITE_CONFIG.googleMapsUrl;
+  if (coft && SITE_CONFIG.officeAddress) coft.textContent = SITE_CONFIG.officeAddress;
+
+  const cfa = document.getElementById('contact-factory-link');
+  const cfat = document.getElementById('contact-factory-text');
+  if (cfa && SITE_CONFIG.factoryMapsUrl) cfa.href = SITE_CONFIG.factoryMapsUrl;
+  if (cfat && SITE_CONFIG.factoryAddress) cfat.textContent = SITE_CONFIG.factoryAddress;
+
+  const cmap = document.getElementById('contact-map-iframe');
+  if (cmap && SITE_CONFIG.googleMapsEmbedUrl && cmap.src !== SITE_CONFIG.googleMapsEmbedUrl) {
+    cmap.src = SITE_CONFIG.googleMapsEmbedUrl;
+  }
 }
+
+let __jasviShowcaseLoadPromise = null;
+function loadDynamicShowcaseData() {
+  if (__jasviShowcaseLoadPromise) return __jasviShowcaseLoadPromise;
+  const endpoint = getErpApiBase() + '/api/public/showcase';
+  __jasviShowcaseLoadPromise = (async () => {
+    try {
+      const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.products) || data.products.length === 0) return null;
+
+      if (data.siteConfig && typeof data.siteConfig === 'object') {
+        const mergedSocials = Object.assign({}, SITE_CONFIG.socials, data.siteConfig.socials || {});
+        Object.assign(SITE_CONFIG, data.siteConfig);
+        SITE_CONFIG.socials = mergedSocials;
+      }
+      if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) {
+        const activeSlides = data.heroSlides.filter(s => s && s.active !== false);
+        if (activeSlides.length > 0) SITE_CONFIG.heroSlides = activeSlides;
+      }
+      const activeProducts = data.products.filter(p => p && p.active !== false);
+      if (activeProducts.length > 0) {
+        CATALOG_DATA.products = activeProducts;
+        const baseCats = Array.isArray(data.categories) && data.categories.length
+          ? data.categories.filter(c => c && c.id && c.id !== 'all')
+          : CATALOG_DATA.categories.filter(c => c.id !== 'all');
+        CATALOG_DATA.categories = [
+          { id: 'all', name: `All Products (${activeProducts.length})` },
+          ...baseCats.map(c => {
+            const count = activeProducts.filter(p => p.category === c.id).length;
+            const cleanTitle = String(c.name || c.id).replace(/\s*\(\d+\)\s*$/, '');
+            return { id: c.id, name: `${cleanTitle} (${count})`, count };
+          })
+        ];
+      }
+
+      initializeSharedPageElements();
+      document.dispatchEvent(new CustomEvent('jasvi:showcase-hydrated', { detail: data }));
+      return data;
+    } catch (_) {
+      return null;
+    }
+  })();
+  return __jasviShowcaseLoadPromise;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadDynamicShowcaseData();
+});

@@ -516,7 +516,7 @@
                 </svg>
 
                 <div class="hardware-float relative w-[94%] h-[90%] flex items-center justify-center">
-                  <img src="${slide.heroImage}" alt="${slide.heroImageAlt.replace(/"/g, '&quot;')}" class="h-48 sm:h-64 lg:h-[355px] w-auto max-w-full object-contain select-none"
+                  <img src="${resolveShowcaseAssetUrl(slide.heroImage)}" alt="${(slide.heroImageAlt || slide.title || '').replace(/"/g, '&quot;')}" class="h-48 sm:h-64 lg:h-[355px] w-auto max-w-full object-contain select-none"
                        style="-webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 55%, transparent 92%); mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 55%, transparent 92%);" />
                 </div>
                 <div class="hidden sm:block absolute bottom-5 w-60 h-5 rounded-full bg-blue-950/15 blur-md pointer-events-none"></div>
@@ -692,10 +692,11 @@
     function renderPreviews() {
       const flagshipContainer = document.getElementById('flagship-cards-container');
       if (!flagshipContainer) return;
+      const markedFlagship = CATALOG_DATA.products.filter(p => p && p.flagship === true);
       const featuredSlugs = ['ball-valves', 'flanges', 'gaskets'];
-      const flagship = featuredSlugs
-        .map(slug => CATALOG_DATA.products.find(p => p.slug === slug))
-        .filter(Boolean);
+      const flagship = markedFlagship.length
+        ? markedFlagship.slice(0, 3)
+        : featuredSlugs.map(slug => CATALOG_DATA.products.find(p => p.slug === slug)).filter(Boolean);
       const cards = flagship.length ? flagship : CATALOG_DATA.products.slice(0, 3);
 
       flagshipContainer.innerHTML = cards.map(p => {
@@ -708,7 +709,7 @@
               <span class="text-xs font-mono text-slate-500 font-semibold">#${p.id < 10 ? '0' + p.id : p.id}</span>
             </div>
             <a href="product-detail.html?slug=${p.slug}" class="block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-44 flex items-center justify-center overflow-hidden transition">
-              <img src="${p.image}" alt="${p.name.replace(/"/g, '&quot;')}" class="max-h-36 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
+              <img src="${resolveShowcaseAssetUrl(p.image)}" alt="${p.name.replace(/"/g, '&quot;')}" class="max-h-36 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
             </a>
             <a href="product-detail.html?slug=${p.slug}">
               <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-800 transition">${p.name}</h3>
@@ -741,6 +742,12 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initializeSharedPageElements();
+      renderHeroSlides();
+      renderPreviews();
+    });
+
+    document.addEventListener('jasvi:showcase-hydrated', () => {
+      heroCurrentIndex = 0;
       renderHeroSlides();
       renderPreviews();
     });

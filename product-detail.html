@@ -457,7 +457,7 @@
         if (item.type === 'svg') {
           stage.innerHTML = getValveSchematicSVG(activeProduct.schematic, 'w-full h-44');
         } else {
-          stage.innerHTML = `<img src="${item.src}" alt="${(activeProduct.name + ' - ' + item.label).replace(/"/g, '&quot;')}" class="max-h-56 w-auto object-contain drop-shadow-md transition duration-300" />`;
+          stage.innerHTML = `<img src="${resolveShowcaseAssetUrl(item.src)}" alt="${(activeProduct.name + ' - ' + item.label).replace(/"/g, '&quot;')}" class="max-h-56 w-auto object-contain drop-shadow-md transition duration-300" />`;
         }
       }
 
@@ -632,6 +632,11 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initializeSharedPageElements();
+      initProductDetails();
+    });
+
+    document.addEventListener('jasvi:showcase-hydrated', () => {
+      activeDimIndex = 0;
       initProductDetails();
     });
   </script>
