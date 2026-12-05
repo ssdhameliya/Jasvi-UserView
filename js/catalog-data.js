@@ -1638,6 +1638,197 @@ function loadDynamicShowcaseData() {
   return __jasviShowcaseLoadPromise;
 }
 
+function getProductMediaSlides(product) {
+  const p = product || {};
+  const slides = [];
+  const seen = new Set();
+  const pushItem = (src, label, kind) => {
+    const clean = String(src || '').trim();
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    slides.push({ src: clean, label: String(label || p.name || ''), kind });
+  };
+  if (Array.isArray(p.images) && p.images.length) {
+    p.images.forEach(img => pushItem(img && img.src, img && img.label, 'photo'));
+  }
+  if (p.image) {
+    pushItem(p.image, p.name, 'photo');
+  }
+  if (Array.isArray(p.cadImages) && p.cadImages.length) {
+    p.cadImages.forEach(cad => pushItem(cad && cad.src, cad && cad.label, 'cad'));
+  }
+  if (!slides.length) {
+    slides.push({ src: 'assets/images/products/ball-valve-gear.png', label: p.name || 'Product', kind: 'photo' });
+  }
+  return slides;
+}
+
+function renderProductCardMediaSlider(product, theme, opts = {}) {
+  const slides = getProductMediaSlides(product);
+  const heightClass = opts.heightClass || 'h-48';
+  const imgClass = opts.imgClass || 'max-h-40';
+  const href = `product-detail.html?slug=${encodeURIComponent(product.slug)}`;
+  const multi = slides.length > 1;
+  const firstSlide = slides[0];
+
+  return `
+    <div class="product-card-slider relative block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} ${heightClass} overflow-hidden transition"
+         data-slide-count="${slides.length}" data-slide-index="0">
+      <a href="${href}" class="relative w-full h-full flex items-center justify-center pb-3">
+        ${slides.map((s, idx) => `
+          <div class="product-card-slide ${idx === 0 ? 'is-active' : ''}" data-card-slide="${idx}" data-kind="${s.kind}" data-label="${escapeShowcaseAttr(s.label)}">
+            <img src="${escapeShowcaseAttr(resolveShowcaseAssetUrl(s.src))}"
+                 alt="${escapeShowcaseAttr((product.name || '') + ' - ' + (s.label || ''))}"
+                 loading="${idx === 0 ? 'eager' : 'lazy'}"
+                 class="product-card-img-blend ${imgClass} w-auto max-w-[85%] object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+        `).join('')}
+      </a>
+      ${multi ? `
+        <button type="button" onclick="stepCardSlider(event, this, -1)" aria-label="Previous image"
+                class="no-print absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-blue-800 text-blue-900 hover:text-white border border-blue-200 shadow-md flex items-center justify-center transition sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" onclick="stepCardSlider(event, this, 1)" aria-label="Next image"
+                class="no-print absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-blue-800 text-blue-900 hover:text-white border border-blue-200 shadow-md flex items-center justify-center transition sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="no-print absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
+          <span class="card-slide-badge text-[10px] font-mono px-2 py-0.5 rounded-md ${firstSlide.kind === 'cad' ? 'bg-indigo-700 text-white border-indigo-600' : 'bg-white/95 text-slate-700 border-blue-100'} border shadow-sm truncate max-w-[54%]">
+            ${firstSlide.kind === 'cad' ? 'CAD' : escapeShowcaseAttr(firstSlide.label)}
+          </span>
+          <div class="flex items-center gap-1 pointer-events-auto bg-white/90 px-1.5 py-1 rounded-full border border-blue-100 shadow-sm">
+            ${slides.map((_, idx) => `
+              <button type="button" onclick="goCardSlider(event, this, ${idx})" aria-label="View image ${idx + 1}"
+                      class="card-slide-dot h-1.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-3.5 bg-blue-800' : 'w-1.5 bg-blue-200 hover:bg-blue-400'}"></button>
+            `).join('')}
+          </div>
+          <span class="card-slide-counter text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-blue-900 text-white shadow-sm shrink-0">
+            1 / ${slides.length}
+          </span>
+        </div>
+      ` : `
+        <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/95 text-slate-700 border border-blue-100 shadow-sm">
+          1 Photo
+        </span>
+      `}
+    </div>
+  `;
+}
+
+function setCardSliderIndex(slider, targetIdx) {
+  if (!slider) return;
+  const slideEls = slider.querySelectorAll('.product-card-slide');
+  const count = slideEls.length;
+  if (count <= 1) return;
+
+  const idx = ((targetIdx % count) + count) % count;
+  slider.dataset.slideIndex = String(idx);
+
+  slideEls.forEach((el, i) => {
+    el.classList.toggle('is-active', i === idx);
+  });
+
+  const activeSlide = slideEls[idx];
+  const kind = activeSlide?.dataset.kind || 'photo';
+  const label = activeSlide?.dataset.label || '';
+  const badge = slider.querySelector('.card-slide-badge');
+  if (badge) {
+    badge.textContent = kind === 'cad' ? 'CAD Blueprint' : label;
+    badge.className = `card-slide-badge text-[10px] font-mono px-2 py-0.5 rounded-md border shadow-sm truncate max-w-[54%] ${
+      kind === 'cad' ? 'bg-indigo-700 text-white border-indigo-600' : 'bg-white/95 text-slate-700 border-blue-100'
+    }`;
+  }
+
+  const counter = slider.querySelector('.card-slide-counter');
+  if (counter) counter.textContent = `${idx + 1} / ${count}`;
+
+  slider.querySelectorAll('.card-slide-dot').forEach((dot, i) => {
+    dot.className = `card-slide-dot h-1.5 rounded-full transition-all cursor-pointer ${
+      i === idx ? 'w-3.5 bg-blue-800' : 'w-1.5 bg-blue-200 hover:bg-blue-400'
+    }`;
+  });
+}
+
+function stepCardSlider(event, triggerEl, delta) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  const slider = triggerEl?.closest('.product-card-slider');
+  if (!slider) return;
+  const cur = parseInt(slider.dataset.slideIndex || '0', 10);
+  setCardSliderIndex(slider, cur + delta);
+}
+
+function goCardSlider(event, triggerEl, idx) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  const slider = triggerEl?.closest('.product-card-slider');
+  if (!slider) return;
+  setCardSliderIndex(slider, idx);
+}
+
+let __jasviCardSliderTimers = [];
+let __jasviCardObserver = null;
+
+function initProductCardSliders(rootEl = document) {
+  __jasviCardSliderTimers.forEach(t => clearInterval(t));
+  __jasviCardSliderTimers = [];
+  if (__jasviCardObserver) {
+    __jasviCardObserver.disconnect();
+    __jasviCardObserver = null;
+  }
+
+  const scope = rootEl || document;
+  const sliders = Array.from(scope.querySelectorAll('.product-card-slider')).filter(
+    s => parseInt(s.dataset.slideCount || '1', 10) > 1
+  );
+  if (!sliders.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const visibleMap = new WeakMap();
+
+  if ('IntersectionObserver' in window) {
+    __jasviCardObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => visibleMap.set(entry.target, entry.isIntersecting));
+    }, { threshold: 0.25 });
+  }
+
+  sliders.forEach((slider, idx) => {
+    visibleMap.set(slider, true);
+    if (__jasviCardObserver) __jasviCardObserver.observe(slider);
+
+    let touchX = 0;
+    slider.addEventListener('touchstart', e => {
+      slider.dataset.paused = 'true';
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    slider.addEventListener('touchend', e => {
+      slider.dataset.paused = 'false';
+      const diff = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(diff) > 36) stepCardSlider(null, slider, diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    slider.addEventListener('mouseenter', () => { slider.dataset.paused = 'true'; });
+    slider.addEventListener('mouseleave', () => { slider.dataset.paused = 'false'; });
+
+    if (!reduceMotion) {
+      const delayMs = 3000 + (idx % 3) * 450;
+      const timer = setInterval(() => {
+        if (!slider.isConnected) return;
+        if (slider.dataset.paused === 'true' || document.hidden) return;
+        if (visibleMap.get(slider) === false) return;
+        const cur = parseInt(slider.dataset.slideIndex || '0', 10);
+        setCardSliderIndex(slider, cur + 1);
+      }, delayMs);
+      __jasviCardSliderTimers.push(timer);
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   loadDynamicShowcaseData();
 });

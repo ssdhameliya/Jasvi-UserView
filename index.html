@@ -560,6 +560,7 @@
           </button>
         `;
       }).join('');
+      initProductCardSliders(flagshipContainer);
     }
 
     function updateSlideClasses() {
@@ -708,9 +709,7 @@
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg ${theme.badgeClass} font-semibold border">${p.standardsBadge}</span>
               <span class="text-xs font-mono text-slate-500 font-semibold">#${p.id < 10 ? '0' + p.id : p.id}</span>
             </div>
-            <a href="product-detail.html?slug=${p.slug}" class="block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-44 flex items-center justify-center overflow-hidden transition">
-              <img src="${resolveShowcaseAssetUrl(p.image)}" alt="${p.name.replace(/"/g, '&quot;')}" class="max-h-36 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
-            </a>
+            ${renderProductCardMediaSlider(p, theme, { heightClass: 'h-44', imgClass: 'max-h-36' })}
             <a href="product-detail.html?slug=${p.slug}">
               <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-800 transition">${p.name}</h3>
               <p class="text-xs ${theme.accentText} font-semibold mt-0.5">${p.subtitle}</p>
@@ -738,6 +737,7 @@
         </article>
       `;
       }).join('');
+      initProductCardSliders(flagshipContainer);
     }
 
     document.addEventListener('DOMContentLoaded', () => {

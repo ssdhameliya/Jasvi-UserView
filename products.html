@@ -317,8 +317,6 @@
 
       grid.innerHTML = filtered.map(p => {
         const theme = getCategoryTheme(p.category);
-        const photoCount = (p.images ? p.images.length : 1);
-        const hasCad = p.cadImages && p.cadImages.length > 0;
         return `
         <article class="glass-card rounded-3xl p-6 flex flex-col justify-between group">
           <div>
@@ -327,12 +325,7 @@
               <span class="text-xs font-mono text-slate-500 font-semibold">#${p.id < 10 ? '0' + p.id : p.id}</span>
             </div>
 
-            <a href="product-detail.html?slug=${p.slug}" class="relative block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} h-48 flex items-center justify-center overflow-hidden transition">
-              <img src="${resolveShowcaseAssetUrl(p.image)}" alt="${p.name.replace(/"/g, '&quot;')}" loading="lazy" class="max-h-40 w-auto object-contain group-hover:scale-105 transition duration-300 drop-shadow-md" />
-              <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/95 text-slate-700 border border-blue-100 shadow-sm">
-                ${photoCount} Photo${photoCount > 1 ? 's' : ''}${hasCad ? ' + CAD' : ''}
-              </span>
-            </a>
+            ${renderProductCardMediaSlider(p, theme, { heightClass: 'h-48', imgClass: 'max-h-40' })}
 
             <a href="product-detail.html?slug=${p.slug}" class="block">
               <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-800 transition">${p.name}</h3>
@@ -368,6 +361,7 @@
         </article>
       `;
       }).join('');
+      initProductCardSliders(grid);
     }
 
     function initUrlParams() {

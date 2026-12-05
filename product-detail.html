@@ -118,7 +118,19 @@
               <span id="product-visual-caption">JASVI INDUSTRIES // HARDWARE</span>
               <span id="product-badge-cad" class="text-blue-800 font-bold">API 6D</span>
             </div>
-            <div id="product-schematic-large" class="w-full h-56 sm:h-64 rounded-xl bg-white border border-blue-100 p-4 flex items-center justify-center shadow-inner overflow-hidden"></div>
+            <div class="relative w-full h-56 sm:h-64 rounded-xl bg-gradient-to-br from-white via-blue-50/60 to-indigo-50/70 border border-blue-100 p-4 flex items-center justify-center shadow-inner overflow-hidden">
+              <div id="product-schematic-large" class="w-full h-full flex items-center justify-center"></div>
+              <button type="button" id="detail-prev-btn" onclick="stepProductVisual(-1)" aria-label="Previous image" class="no-print hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-blue-800 text-blue-900 hover:text-white border border-blue-200 shadow-md flex items-center justify-center transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" id="detail-next-btn" onclick="stepProductVisual(1)" aria-label="Next image" class="no-print hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-blue-800 text-blue-900 hover:text-white border border-blue-200 shadow-md flex items-center justify-center transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <span id="detail-slide-counter" class="no-print hidden absolute top-2.5 right-2.5 z-10 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-blue-900 text-white shadow-sm">1 / 1</span>
+              <div id="detail-progress-track" class="no-print hidden absolute bottom-0 inset-x-0 h-1 bg-blue-100 overflow-hidden">
+                <div id="detail-progress-fill" class="h-full w-full bg-gradient-to-r from-blue-700 to-indigo-600 detail-progress-bar"></div>
+              </div>
+            </div>
             <div id="product-thumbnails" class="w-full flex flex-wrap items-center justify-center gap-2 mt-3 no-print"></div>
             <div class="w-full grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-blue-100 text-xs font-mono">
               <div><span class="text-slate-500 block text-[10px]">SIZE RANGE</span><span id="product-size-range" class="text-slate-900 font-bold">NPS 2" – 24"</span></div>
@@ -424,6 +436,8 @@
     let activeDimIndex = 0;
     let visualGalleryItems = [];
     let activeVisualIndex = 0;
+    let detailSlideTimer = null;
+    let detailPaused = false;
 
     function resolveLegacySlug(slug) {
       const aliases = {
@@ -444,9 +458,44 @@
       return aliases[slug] || slug;
     }
 
-    function selectProductVisual(idx) {
-      activeVisualIndex = idx;
-      const item = visualGalleryItems[idx];
+    function restartDetailProgressBar() {
+      const fill = document.getElementById('detail-progress-fill');
+      const track = document.getElementById('detail-progress-track');
+      if (!fill || !track) return;
+      if (visualGalleryItems.length <= 1) {
+        track.classList.add('hidden');
+        return;
+      }
+      track.classList.remove('hidden');
+      fill.classList.remove('detail-progress-bar');
+      void fill.offsetWidth;
+      fill.classList.add('detail-progress-bar');
+    }
+
+    function resetVisualAutoTimer() {
+      if (detailSlideTimer) {
+        clearInterval(detailSlideTimer);
+        detailSlideTimer = null;
+      }
+      restartDetailProgressBar();
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || visualGalleryItems.length <= 1) return;
+      detailSlideTimer = setInterval(() => {
+        if (detailPaused || document.hidden) return;
+        selectProductVisual(activeVisualIndex + 1, false);
+      }, 3000);
+    }
+
+    function stepProductVisual(delta) {
+      selectProductVisual(activeVisualIndex + delta, true);
+    }
+
+    function selectProductVisual(idx, resetTimer = true) {
+      if (!visualGalleryItems.length) return;
+      const count = visualGalleryItems.length;
+      const normalized = ((idx % count) + count) % count;
+      activeVisualIndex = normalized;
+      const item = visualGalleryItems[normalized];
       if (!item) return;
 
       const stage = document.getElementById('product-schematic-large');
@@ -457,17 +506,26 @@
         if (item.type === 'svg') {
           stage.innerHTML = getValveSchematicSVG(activeProduct.schematic, 'w-full h-44');
         } else {
-          stage.innerHTML = `<img src="${resolveShowcaseAssetUrl(item.src)}" alt="${(activeProduct.name + ' - ' + item.label).replace(/"/g, '&quot;')}" class="max-h-56 w-auto object-contain drop-shadow-md transition duration-300" />`;
+          stage.innerHTML = `<img src="${resolveShowcaseAssetUrl(item.src)}" alt="${(activeProduct.name + ' - ' + item.label).replace(/"/g, '&quot;')}" class="product-card-img-blend max-h-52 w-auto max-w-[90%] object-contain transition duration-300" />`;
         }
       }
 
+      const counterEl = document.getElementById('detail-slide-counter');
+      if (counterEl) counterEl.textContent = `${normalized + 1} / ${count}`;
+
       document.querySelectorAll('.visual-thumb-btn').forEach((btn, bIdx) => {
-        if (bIdx === idx) {
+        if (bIdx === normalized) {
           btn.className = 'visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition bg-blue-800 text-white border-blue-700 shadow-sm flex items-center gap-1.5';
         } else {
           btn.className = 'visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition bg-white text-slate-700 hover:text-blue-800 border-blue-200 flex items-center gap-1.5';
         }
       });
+
+      if (resetTimer) {
+        resetVisualAutoTimer();
+      } else {
+        restartDetailProgressBar();
+      }
     }
 
     function initProductDetails() {
@@ -526,12 +584,33 @@
       const thumbsEl = document.getElementById('product-thumbnails');
       if (thumbsEl) {
         thumbsEl.innerHTML = visualGalleryItems.map((item, idx) => `
-          <button type="button" onclick="selectProductVisual(${idx})" class="visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition">
+          <button type="button" onclick="selectProductVisual(${idx}, true)" class="visual-thumb-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition">
             <span>${item.kind === 'cad' ? 'CAD' : 'Photo'} ${idx + 1}</span>
           </button>
         `).join('');
       }
-      selectProductVisual(0);
+      const multi = visualGalleryItems.length > 1;
+      document.getElementById('detail-prev-btn')?.classList.toggle('hidden', !multi);
+      document.getElementById('detail-next-btn')?.classList.toggle('hidden', !multi);
+      document.getElementById('detail-slide-counter')?.classList.toggle('hidden', !multi);
+
+      const visualStageEl = document.getElementById('product-visual-stage');
+      if (visualStageEl && !visualStageEl.dataset.sliderBound) {
+        visualStageEl.dataset.sliderBound = 'true';
+        visualStageEl.addEventListener('mouseenter', () => { detailPaused = true; });
+        visualStageEl.addEventListener('mouseleave', () => { detailPaused = false; });
+        let detailTouchX = 0;
+        visualStageEl.addEventListener('touchstart', e => {
+          detailPaused = true;
+          detailTouchX = e.touches[0].clientX;
+        }, { passive: true });
+        visualStageEl.addEventListener('touchend', e => {
+          detailPaused = false;
+          const diff = e.changedTouches[0].clientX - detailTouchX;
+          if (Math.abs(diff) > 36) stepProductVisual(diff < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      selectProductVisual(0, true);
 
       document.getElementById('btn-inquire-form').href = `contact.html?product=${encodeURIComponent(activeProduct.name)}&nps=${encodeURIComponent(activeProduct.sizeRange)}&class=${encodeURIComponent(activeProduct.pressureClasses.join('/'))}&material=${encodeURIComponent(activeProduct.materials.join('/'))}&source=product-detail`;
 
