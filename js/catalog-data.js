@@ -29,6 +29,9 @@ const SITE_CONFIG = {
   heroSlides: [
     {
       id: 'slide-1',
+      tabLabel: '01 Valves',
+      chipTop: 'ISO 9001 : 2015',
+      chipBottom: 'API 6D / API 598',
       badge: 'AN ISO 9001 : 2015 COMPANY • HYDROTEST MATERIALS',
       title: 'A One Stop Solution for Hydrotest Materials',
       subtitle: 'Precision-engineered Cast Carbon, Stainless & Alloy Steel Ball, Gate, Globe, Check, Butterfly Valves & Strainers built for zero-leakage industrial performance.',
@@ -48,6 +51,9 @@ const SITE_CONFIG = {
     },
     {
       id: 'slide-2',
+      tabLabel: '02 Flanges',
+      chipTop: '1/2" × 48" NB',
+      chipBottom: '150#–2500# / PN100',
       badge: 'ASME B16.5 • B16.47 SERIES A & B • EN 1092 • DIN',
       title: 'Forged & Precision Machined Industrial Flanges',
       subtitle: 'Socket Weld (SWRF), Slip On (SORF), Blind (BLRF/BLRTJ), Weld Neck (WNRF/WNRTJ), Ring Type & Special Flanges in A105, LF2, F11, F22, F91, F304 & F316L.',
@@ -67,6 +73,9 @@ const SITE_CONFIG = {
     },
     {
       id: 'slide-3',
+      tabLabel: '03 Fasteners & Gaskets',
+      chipTop: 'ASME B16.20',
+      chipBottom: 'Max Stud 3000 mm',
       badge: 'ASME B16.20 • STUD BOLTS M3–M120 • RTJ HARDNESS',
       title: 'High-Tensile Fasteners & Industrial Gaskets',
       subtitle: 'Complete hydrotest bolting & sealing supply: HT Hex Bolts, Studs up to 3000 mm, Socket Allen Bolts paired with Spiral Wound, Champion & RTJ Gaskets.',
@@ -86,6 +95,9 @@ const SITE_CONFIG = {
     },
     {
       id: 'slide-4',
+      tabLabel: '04 Hose Pipes',
+      chipTop: '1/4" – 12" NB',
+      chipBottom: 'PTFE & O2 Cleaned',
       badge: 'EN 853 1SN–4SH • SAE 100R13/R15 • SS 1/4"–12"',
       title: 'High-Pressure Hydraulic & SS Corrugated Hoses',
       subtitle: 'Four-spiral high tensile hydraulic hose assemblies (-40°C to +100°C) and single/double braided SS 304/316 annular corrugated hoses for extreme service.',
