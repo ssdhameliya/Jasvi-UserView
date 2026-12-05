@@ -1672,7 +1672,7 @@ function renderProductCardMediaSlider(product, theme, opts = {}) {
   const firstSlide = slides[0];
 
   return `
-    <div class="product-card-slider relative block ${theme.stageBg} rounded-2xl p-4 mb-4 border ${theme.stageBorder} ${heightClass} overflow-hidden transition"
+    <div class="product-card-slider relative block bg-white rounded-2xl p-4 mb-4 ${heightClass} overflow-hidden transition"
          data-slide-count="${slides.length}" data-slide-index="0">
       <a href="${href}" class="relative w-full h-full flex items-center justify-center pb-3">
         ${slides.map((s, idx) => `
