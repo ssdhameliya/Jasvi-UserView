@@ -95,69 +95,15 @@
   <main class="relative z-10 flex-grow">
     <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-12">
       <!-- Page Title & Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-blue-800 font-bold">Official Product Catalogue &bull; Pages 2–9</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Valves, Flanges, Fasteners, Gaskets &amp; Hoses</h1>
-          <p class="text-sm text-slate-600 mt-1">Showing <strong id="product-count" class="text-blue-800 font-mono">11</strong> core product lines manufactured to API 6D, API 600, ASME B16.5/B16.47, ASME B16.20 &amp; EN 853.</p>
-        </div>
-        <button onclick="resetFilters()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-white hover:bg-blue-50 text-xs font-mono text-slate-700 hover:text-blue-900 border border-blue-200 shadow-sm transition">
-          Reset All Filters
-        </button>
+      <div class="mb-7">
+        <span class="text-xs font-mono uppercase tracking-widest text-blue-800 font-bold">Official Product Catalogue &bull; Pages 2–9</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Valves, Flanges, Fasteners, Gaskets &amp; Hoses</h1>
+        <p class="text-sm text-slate-600 mt-1">Showing <strong id="product-count" class="text-blue-800 font-mono">11</strong> core product lines manufactured to API 6D, API 600, ASME B16.5/B16.47, ASME B16.20 &amp; EN 853.</p>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6" id="category-tabs-container">
+      <!-- Category Division Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-8" id="category-tabs-container">
         <!-- Injected via JavaScript -->
-      </div>
-
-      <!-- Advanced Filter Attributes Bar -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-8 border border-blue-100 shadow-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">Keyword / Standard / Alloy</label>
-            <input type="text" id="cat-search-input" oninput="applyFilters()"
-              placeholder="e.g., API 607, WNRF, B8M, RTJ, EN 853..." class="w-full px-3.5 py-2 rounded-xl glass-input text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">Class / Specification</label>
-            <select id="filter-class" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
-              <option value="all">All Classes (150# – 2500# / PN100)</option>
-              <option value="150#">ASME Class 150#</option>
-              <option value="300#">ASME Class 300#</option>
-              <option value="600#">ASME Class 600#</option>
-              <option value="900#">ASME Class 900#</option>
-              <option value="1500#">ASME Class 1500#</option>
-              <option value="2500#">ASME Class 2500#</option>
-              <option value="PN">PN 06 – PN 100</option>
-              <option value="EN 853">EN 853 / SAE 100R</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">Material / Alloy Grade</label>
-            <select id="filter-material" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
-              <option value="all">All Materials</option>
-              <option value="WCB">Carbon Steel (WCB / A105)</option>
-              <option value="CF8">SS 304 (CF8 / F304)</option>
-              <option value="CF8M">SS 316 (CF8M / F316)</option>
-              <option value="Alloy Steel">Alloy Steel (F11 / F22 / F91)</option>
-              <option value="Duplex">Duplex / Super Duplex</option>
-              <option value="Rubber">Synthetic Rubber / PTFE</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-mono text-slate-500 mb-1">End / Configuration</label>
-            <select id="filter-end" onchange="applyFilters()" class="w-full px-3.5 py-2 rounded-xl glass-input text-sm">
-              <option value="all">All End Configurations</option>
-              <option value="Flanged">Flanged (RF / WNRF / SORF / SWRF)</option>
-              <option value="RTJ">Ring Type Joint (RTJ)</option>
-              <option value="Butt Weld">Butt Weld (BW)</option>
-              <option value="Threaded">Threaded (NPT / BSP)</option>
-              <option value="Wafer">Wafer / Lugged</option>
-              <option value="Spiral">Spiral Wound / Champion</option>
-            </select>
-          </div>
-        </div>
       </div>
 
       <!-- Product Cards Grid -->
@@ -346,38 +292,9 @@
     }
 
     function applyFilters() {
-      const q = (document.getElementById('cat-search-input')?.value || '').trim().toLowerCase();
-      const pClass = document.getElementById('filter-class')?.value || 'all';
-      const mat = document.getElementById('filter-material')?.value || 'all';
-      const end = document.getElementById('filter-end')?.value || 'all';
-
-      const filtered = CATALOG_DATA.products.filter(p => {
-        const matchCat = activeCategory === 'all' || p.category === activeCategory;
-        const matchClass = pClass === 'all' || p.pressureClasses.some(c => c.toLowerCase().includes(pClass.toLowerCase()));
-        const matchMat = mat === 'all' || p.materials.some(m => {
-          const ml = m.toLowerCase();
-          const target = mat.toLowerCase();
-          if (target === 'wcb') return ml.includes('wcb') || ml.includes('a105') || ml.includes('carbon');
-          if (target === 'cf8') return ml === 'cf8' || ml.includes('304');
-          if (target === 'cf8m') return ml === 'cf8m' || ml.includes('316');
-          return ml.includes(target);
-        });
-        const matchEnd = end === 'all' || p.endConnections.some(e => {
-          const el = e.toLowerCase();
-          const t = end.toLowerCase();
-          if (t === 'flanged') return el.includes('flang') || el.includes('rf') || el.includes('sorf') || el.includes('wnrf') || el.includes('swrf');
-          return el.includes(t);
-        });
-        const matchSearch = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.subtitle.toLowerCase().includes(q) ||
-          p.standardsBadge.toLowerCase().includes(q) ||
-          p.materials.join(' ').toLowerCase().includes(q) ||
-          p.endConnections.join(' ').toLowerCase().includes(q) ||
-          p.summary.toLowerCase().includes(q);
-
-        return matchCat && matchClass && matchMat && matchEnd && matchSearch;
-      });
+      const filtered = CATALOG_DATA.products.filter(p => (
+        activeCategory === 'all' || p.category === activeCategory
+      ));
 
       const countEl = document.getElementById('product-count');
       if (countEl) countEl.textContent = filtered.length;
@@ -389,9 +306,9 @@
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-3xl p-12 text-center">
             <h3 class="text-xl font-bold text-slate-800">No Matching Products Found</h3>
-            <p class="text-sm text-slate-500 mt-2">Try clearing one or more filters or search by a broader standard or material grade.</p>
-            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-blue-800 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm transition">
-              Reset Filters
+            <p class="text-sm text-slate-500 mt-2">Select All Divisions to view the complete hydrotest catalog.</p>
+            <button onclick="setCategoryFilter('all')" class="mt-5 px-5 py-2.5 rounded-xl bg-blue-800 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm transition">
+              Show All Divisions
             </button>
           </div>
         `;
@@ -453,37 +370,12 @@
       }).join('');
     }
 
-    function resetFilters() {
-      activeCategory = 'all';
-      const searchInp = document.getElementById('cat-search-input');
-      if (searchInp) searchInp.value = '';
-      const fClass = document.getElementById('filter-class');
-      if (fClass) fClass.value = 'all';
-      const fMat = document.getElementById('filter-material');
-      if (fMat) fMat.value = 'all';
-      const fEnd = document.getElementById('filter-end');
-      if (fEnd) fEnd.value = 'all';
-
-      renderCategoryTabs();
-      applyFilters();
-    }
-
     function initUrlParams() {
       const params = new URLSearchParams(window.location.search);
       const catParam = params.get('category');
-      const classParam = params.get('class');
-      const matParam = params.get('material');
 
       if (catParam && CATALOG_DATA.categories.some(c => c.id === catParam)) {
         activeCategory = catParam;
-      }
-      if (classParam) {
-        const sel = document.getElementById('filter-class');
-        if (sel) sel.value = classParam;
-      }
-      if (matParam) {
-        const sel = document.getElementById('filter-material');
-        if (sel) sel.value = matParam;
       }
     }
 

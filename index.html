@@ -99,7 +99,7 @@
   <!-- MAIN VIEWPORT -->
   <main class="relative z-10 flex-grow">
     <!-- HERO 3D KINETIC SPLIT NAVY SHOWCASE -->
-    <section class="relative pt-6 pb-10 sm:pt-9 sm:pb-12 overflow-hidden">
+    <section class="relative pt-6 pb-12 sm:pt-9 sm:pb-16 overflow-hidden">
       <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-12">
         <div id="hero-shell" class="relative rounded-[2.25rem] overflow-hidden shadow-2xl border border-blue-400/30 bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 select-none">
           <!-- Cursor Cobalt Spotlight Overlay -->
@@ -125,59 +125,6 @@
               </button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE QUICK SPEC FINDER BAR -->
-    <section class="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-12 -mt-4 mb-16">
-      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-xl">
-        <div class="flex flex-col lg:flex-row items-stretch lg:items-end gap-4">
-          <div class="lg:w-1/4">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-blue-800 font-semibold">Quick Spec Finder</span>
-            <h2 class="text-base font-bold text-slate-900 mt-0.5">Filter Hydrotest Catalog</h2>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-grow">
-            <div>
-              <label class="block text-[11px] text-slate-600 mb-1 font-medium">Product Division</label>
-              <select id="quick-cat" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
-                <option value="all">All 11 Catalog Lines</option>
-                <option value="valves">Industrial Valves (6)</option>
-                <option value="flanges">Flanges (1)</option>
-                <option value="fasteners">Fasteners (1)</option>
-                <option value="gaskets">Gaskets (1)</option>
-                <option value="hoses">Hose Pipes (2)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-600 mb-1 font-medium">Class / Specification</label>
-              <select id="quick-class" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
-                <option value="all">Any Pressure / Std</option>
-                <option value="150#">ASME Class 150#</option>
-                <option value="300#">ASME Class 300#</option>
-                <option value="600#">ASME Class 600#</option>
-                <option value="900#">ASME Class 900#</option>
-                <option value="1500#">ASME Class 1500#</option>
-                <option value="2500#">ASME Class 2500#</option>
-                <option value="PN">PN 06 – PN 100</option>
-                <option value="EN 853">EN 853 / SAE 100R</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-600 mb-1 font-medium">Material / Alloy Grade</label>
-              <select id="quick-mat" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm">
-                <option value="all">All Material Grades</option>
-                <option value="WCB">Carbon Steel (WCB / A105)</option>
-                <option value="CF8">Stainless Steel 304 (CF8)</option>
-                <option value="CF8M">Stainless Steel 316 (CF8M)</option>
-                <option value="Alloy Steel">Alloy Steel (F11 / F22 / F91)</option>
-                <option value="Duplex">Duplex / Super Duplex</option>
-              </select>
-            </div>
-          </div>
-          <button onclick="handleQuickFinderSearch()" class="px-6 py-2.5 h-[42px] rounded-xl bg-gradient-to-r from-blue-800 to-indigo-700 hover:from-blue-700 hover:to-indigo-600 text-white font-semibold text-sm shadow-md shrink-0 transition">
-            Search Catalog &rarr;
-          </button>
         </div>
       </div>
     </section>
@@ -740,13 +687,6 @@
         const diff = e.changedTouches[0].clientX - startX;
         if (Math.abs(diff) > 45) stepSlide(diff < 0 ? 1 : -1);
       }, { passive: true });
-    }
-
-    function handleQuickFinderSearch() {
-      const cat = document.getElementById('quick-cat').value;
-      const cls = document.getElementById('quick-class').value;
-      const mat = document.getElementById('quick-mat').value;
-      window.location.href = `products.html?category=${encodeURIComponent(cat)}&class=${encodeURIComponent(cls)}&material=${encodeURIComponent(mat)}`;
     }
 
     function renderPreviews() {
