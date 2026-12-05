@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="jasviBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#jasviBg)"/>
+  <circle cx="32" cy="32" r="22" stroke="#93C5FD" stroke-width="2.4" stroke-dasharray="96 30" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="15.5" stroke="#DBEAFE" stroke-width="2" stroke-dasharray="55 24" stroke-linecap="round"/>
+  <path d="M35.5 17.5V37.5C35.5 42.5 31.4 46.5 26.4 46.5C23.6 46.5 21.2 45.2 19.7 43.1" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+  <circle cx="35.5" cy="17.5" r="2.8" fill="#60A5FA"/>
+</svg>
