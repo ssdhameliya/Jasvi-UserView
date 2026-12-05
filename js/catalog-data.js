@@ -131,8 +131,8 @@ const SITE_CONFIG = {
 const CATEGORY_THEMES = {
   valves: {
     name: 'Industrial Valves',
-    stageBg: 'bg-gradient-to-br from-blue-50/90 via-indigo-50/45 to-slate-50',
-    stageBorder: 'border-blue-200/80 hover:border-blue-400',
+    stageBg: 'bg-white',
+    stageBorder: 'border-0',
     badgeClass: 'bg-blue-50 text-blue-900 border-blue-200',
     accentText: 'text-blue-800',
     pillBg: 'bg-blue-600/10 text-blue-900 border-blue-200',
@@ -140,8 +140,8 @@ const CATEGORY_THEMES = {
   },
   flanges: {
     name: 'Flanges',
-    stageBg: 'bg-gradient-to-br from-indigo-50/90 via-blue-50/45 to-slate-50',
-    stageBorder: 'border-indigo-200/80 hover:border-indigo-400',
+    stageBg: 'bg-white',
+    stageBorder: 'border-0',
     badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200',
     accentText: 'text-indigo-800',
     pillBg: 'bg-indigo-600/10 text-indigo-900 border-indigo-200',
@@ -149,8 +149,8 @@ const CATEGORY_THEMES = {
   },
   fasteners: {
     name: 'Fasteners',
-    stageBg: 'bg-gradient-to-br from-sky-50/90 via-blue-50/45 to-slate-50',
-    stageBorder: 'border-sky-200/80 hover:border-sky-400',
+    stageBg: 'bg-white',
+    stageBorder: 'border-0',
     badgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
     accentText: 'text-sky-800',
     pillBg: 'bg-sky-600/10 text-sky-900 border-sky-200',
@@ -158,8 +158,8 @@ const CATEGORY_THEMES = {
   },
   gaskets: {
     name: 'Gaskets',
-    stageBg: 'bg-gradient-to-br from-cyan-50/85 via-blue-50/40 to-slate-50',
-    stageBorder: 'border-cyan-200/80 hover:border-blue-400',
+    stageBg: 'bg-white',
+    stageBorder: 'border-0',
     badgeClass: 'bg-cyan-50 text-blue-900 border-blue-200',
     accentText: 'text-blue-800',
     pillBg: 'bg-blue-600/10 text-blue-900 border-blue-200',
@@ -167,8 +167,8 @@ const CATEGORY_THEMES = {
   },
   hoses: {
     name: 'Hose Pipes',
-    stageBg: 'bg-gradient-to-br from-slate-100/90 via-blue-50/50 to-slate-50',
-    stageBorder: 'border-blue-200/80 hover:border-blue-400',
+    stageBg: 'bg-white',
+    stageBorder: 'border-0',
     badgeClass: 'bg-slate-100 text-blue-900 border-blue-200',
     accentText: 'text-blue-800',
     pillBg: 'bg-blue-700/10 text-blue-900 border-blue-200',

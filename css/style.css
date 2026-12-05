@@ -865,17 +865,18 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, #FFFFFF 0%, #F8FAFC 100%);
+  background: #FFFFFF;
   border-radius: var(--radius-sm);
   margin-bottom: 18px;
   overflow: hidden;
-  border: 1px solid rgba(226, 232, 240, 0.6);
+  border: none;
 }
 
 .card-valve-img {
   max-height: 85%;
   max-width: 85%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 0.4s var(--ease-spring);
 }
 
